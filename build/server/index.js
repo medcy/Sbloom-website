@@ -3764,11 +3764,11 @@ var WhyBetter = () => {
 						}), /* @__PURE__ */ jsxs("h2", {
 							className: "why-better-title",
 							children: [
-								"Why We Beat Every Other ",
+								"Why We Beat Every Traditional ",
 								/* @__PURE__ */ jsx("br", {}),
 								/* @__PURE__ */ jsx("span", {
 									className: "why-title-serif",
-									children: "Digital Marketing Agency."
+									children: "Marketing Agency."
 								})
 							]
 						})]
@@ -4438,7 +4438,7 @@ var HomePage = () => {
 								}),
 								/* @__PURE__ */ jsx("p", {
 									className: "hero-final-desc",
-									children: "Not with vanity likes or meaningless views. We bring real, paying customers to your business—in person and online."
+									children: "We bring real, paying customers to your business through on-ground field sales, trusted affiliate networks, Google Maps search dominance, and creator partnerships."
 								}),
 								/* @__PURE__ */ jsxs("div", {
 									className: "hero-final-buttons",
@@ -5466,7 +5466,7 @@ var SolutionsOverviewPage = ({ initialSection }) => {
 							}),
 							/* @__PURE__ */ jsx("p", {
 								className: "sol-hero-desc",
-								children: "Not vanity likes or meaningless views. We bring real, paying customers to your business—in person and online. Choose any single service or combine all four."
+								children: "We bring real, paying customers to your business through on-ground field sales, affiliate referral networks, Google Maps search dominance, and creator partnerships. Choose any single service or combine all four."
 							})
 						]
 					})
@@ -9059,7 +9059,7 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/home-CN1vnkno.js",
+			"module": "/assets/home-CtugXAC5.js",
 			"imports": [
 				"/assets/jsx-runtime-BZFlhNN9.js",
 				"/assets/ScrollReveal-Dr9ZMo9Z.js",
@@ -9194,10 +9194,10 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/solutions-Wyutuvji.js",
+			"module": "/assets/solutions-pSd-fZTE.js",
 			"imports": [
 				"/assets/jsx-runtime-BZFlhNN9.js",
-				"/assets/SolutionsOverviewPage-iiCJTsJ5.js",
+				"/assets/SolutionsOverviewPage-0iMKi3tl.js",
 				"/assets/proxy-uf-nINbG.js",
 				"/assets/AnimatePresence-DjRHQz1_.js",
 				"/assets/globe-txhNG0Bi.js",
@@ -9231,10 +9231,10 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/build-C4bU40W1.js",
+			"module": "/assets/build-B8nkxf6m.js",
 			"imports": [
 				"/assets/jsx-runtime-BZFlhNN9.js",
-				"/assets/SolutionsOverviewPage-iiCJTsJ5.js",
+				"/assets/SolutionsOverviewPage-0iMKi3tl.js",
 				"/assets/proxy-uf-nINbG.js",
 				"/assets/AnimatePresence-DjRHQz1_.js",
 				"/assets/globe-txhNG0Bi.js",
@@ -9268,10 +9268,10 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/create-xciGvYhz.js",
+			"module": "/assets/create-DlCuYM-l.js",
 			"imports": [
 				"/assets/jsx-runtime-BZFlhNN9.js",
-				"/assets/SolutionsOverviewPage-iiCJTsJ5.js",
+				"/assets/SolutionsOverviewPage-0iMKi3tl.js",
 				"/assets/proxy-uf-nINbG.js",
 				"/assets/AnimatePresence-DjRHQz1_.js",
 				"/assets/globe-txhNG0Bi.js",
@@ -9305,10 +9305,10 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/promote-B6mOHjoB.js",
+			"module": "/assets/promote-C6OYO1nW.js",
 			"imports": [
 				"/assets/jsx-runtime-BZFlhNN9.js",
-				"/assets/SolutionsOverviewPage-iiCJTsJ5.js",
+				"/assets/SolutionsOverviewPage-0iMKi3tl.js",
 				"/assets/proxy-uf-nINbG.js",
 				"/assets/AnimatePresence-DjRHQz1_.js",
 				"/assets/globe-txhNG0Bi.js",
@@ -9519,8 +9519,8 @@ var server_manifest_default = {
 			"hydrateFallbackModule": void 0
 		}
 	},
-	"url": "/assets/manifest-ad4b82a7.js",
-	"version": "ad4b82a7",
+	"url": "/assets/manifest-93ad321e.js",
+	"version": "93ad321e",
 	"sri": void 0
 };
 // \0virtual:react-router/server-build

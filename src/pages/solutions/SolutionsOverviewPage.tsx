@@ -317,7 +317,7 @@ export const SolutionsOverviewPage: React.FC<SolutionsPageProps> = ({ initialSec
               <span className="sol-title-accent">generate more revenue.</span>
             </h1>
             <p className="sol-hero-desc">
-              Not vanity likes or meaningless views. We bring real, paying customers to your business—in person and online. Choose any single service or combine all four.
+              We bring real, paying customers to your business through on-ground field sales, affiliate referral networks, Google Maps search dominance, and creator partnerships. Choose any single service or combine all four.
             </p>
           </ScrollReveal>
         </div>

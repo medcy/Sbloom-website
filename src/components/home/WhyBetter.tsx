@@ -56,8 +56,8 @@ export const WhyBetter: React.FC = () => {
             </div>
 
             <h2 className="why-better-title">
-              Why We Beat Every Other <br />
-              <span className="why-title-serif">Digital Marketing Agency.</span>
+              Why We Beat Every Traditional <br />
+              <span className="why-title-serif">Marketing Agency.</span>
             </h2>
           </ScrollReveal>
         </div>

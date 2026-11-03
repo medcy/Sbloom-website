@@ -81,7 +81,7 @@ export const HomePage: React.FC = () => {
             </h1>
 
             <p className="hero-final-desc">
-              Not with vanity likes or meaningless views. We bring real, paying customers to your business—in person and online.
+              We bring real, paying customers to your business through on-ground field sales, trusted affiliate networks, Google Maps search dominance, and creator partnerships.
             </p>
 
             <div className="hero-final-buttons">
