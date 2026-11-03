@@ -5,7 +5,7 @@ import { isbot } from "isbot";
 import { renderToPipeableStream } from "react-dom/server";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { createContext, useCallback, useEffect, useRef, useState } from "react";
-import { AlertCircle, ArrowLeft, ArrowRight, Award, BarChart3, BookOpen, Bot, Briefcase, Building2, Calendar, Camera, Check, CheckCircle2, CheckSquare, ChevronDown, ChevronUp, Code2, Coins, Compass, Crown, FileText, Film, Gift, Globe, Globe2, GraduationCap, Handshake, Heart, Image, LayoutGrid, Lightbulb, Link2, Mail, MapPin, Megaphone, Menu, MessageCircle, MessageSquare, Monitor, MonitorSmartphone, Palette, PenTool, Phone, PhoneCall, Play, Rocket, Search, Send, ShieldCheck, Smartphone, Sparkles, Square, Star, Target, TrendingUp, User, UserCheck, UserPlus, Users, Users2, Volume2, VolumeX, Wallet, X, Zap } from "lucide-react";
+import { AlertCircle, ArrowLeft, ArrowRight, Award, BarChart3, BookOpen, Bot, Briefcase, Building2, Calendar, Camera, Check, CheckCircle2, CheckSquare, ChevronDown, ChevronUp, Code2, Coins, Compass, Crown, FileText, Film, Gift, Globe, Globe2, GraduationCap, Handshake, Heart, Image, LayoutGrid, Lightbulb, Link2, Mail, MapPin, Megaphone, Menu, MessageCircle, MessageSquare, Monitor, MonitorSmartphone, Palette, PenTool, Phone, PhoneCall, Play, Rocket, Search, ShieldCheck, Smartphone, Sparkles, Square, Star, Target, TrendingUp, User, UserCheck, UserPlus, Users, Users2, Volume2, VolumeX, Wallet, X, Zap } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 // \0rolldown/runtime.js
 var __defProp = Object.defineProperty;
@@ -5247,69 +5247,71 @@ var STAGES = [
 		label: "FIELD SALES (FSM)",
 		shortLabel: "Field Sales",
 		category: "In-Person · Internal Team Support",
-		tagline: "Internal Feet-on-the-Street",
-		titlePrimary: "Train and equip your team to",
-		titleAccent: "close more on-ground deals.",
+		headline: "Train and equip your team to close more on-ground deals.",
 		lead: "We embed with your internal sales and field staff, giving them pitch coaching, objection-handling scripts, and structured outreach routines to bring in paying clients.",
 		ctaText: "Inquire for Field Sales Support",
 		ctaLink: "/contact?service=fsm",
-		services: [
+		bullets: [
 			{
-				title: "Sales Team Field Coaching",
-				desc: "Battle-tested pitch decks, live objection drills, and on-ground presentation coaching.",
+				title: "Sales Team Pitch Coaching",
+				text: "Battle-tested presentation decks and live coaching so your reps pitch with confidence.",
 				icon: Users
 			},
 			{
-				title: "Outreach & Territory Playbooks",
-				desc: "Daily target mapping, structured visit schedules, and geographic follow-up routines.",
+				title: "Daily Outreach Playbooks",
+				text: "Target territory mapping and daily visit schedules so staff know exactly who to visit.",
 				icon: Target
 			},
 			{
 				title: "Objection-Handling Scripts",
-				desc: "Proven answers to tough buyer doubts, pricing questions, and trust hurdles.",
+				text: "Proven answers to tough buyer doubts, pricing questions, and trust hurdles.",
 				icon: ShieldCheck
-			},
-			{
-				title: "Commission Incentive Structures",
-				desc: "Clear performance tier rewards designed to motivate your staff to close aggressively.",
-				icon: BarChart3
 			}
-		]
+		],
+		summaryBadge: "IN-PERSON SALES ENGINE",
+		keyFeatures: [
+			"Battle-Tested Pitch Decks",
+			"Daily Target Visit Routines",
+			"Objection Handling Scripts",
+			"Performance Commission Tiers"
+		],
+		takeaway: "We train your internal team until on-ground visits convert into predictable, closed revenue."
 	},
 	{
 		id: "advisors",
 		num: "02",
 		label: "AFFILIATE MARKETING",
 		shortLabel: "Affiliate Marketing",
-		category: "Referral & Commission System",
-		tagline: "External Warm Connectors & Affiliates",
-		titlePrimary: "Trusted community leaders sending you",
-		titleAccent: "warm paying clients.",
-		lead: "A curated network of respected doctors, educators, executives, and community connectors who introduce warm referrals from their network for a commission.",
+		category: "In-Person & Referral · Affiliate Network",
+		headline: "Trusted community leaders sending you warm paying clients.",
+		lead: "A curated network of respected doctors, educators, and community connectors who introduce warm referrals from their network on a commission model.",
 		ctaText: "Go to Affiliate Provider Portal",
 		ctaLink: "https://sbloom.ottobon.in/provider",
-		services: [
+		bullets: [
 			{
-				title: "Local Affiliate Recruitment",
-				desc: "Identify and onboard respected local authorities, doctors, professors, and professionals.",
+				title: "Respected Local Connectors",
+				text: "Doctors, professors, and executives who interact with your target buyers every single day.",
 				icon: UserCheck
 			},
 			{
-				title: "Zero Technical Selling Burden",
-				desc: "Affiliates introduce warm leads based on personal trust; your team handles the closing.",
-				icon: Heart
+				title: "Zero Technical Pitching Burden",
+				text: "Affiliates make warm introductions based on personal trust; your team closes the deal.",
+				icon: Sparkles
 			},
 			{
-				title: "Automated Lead Attribution",
-				desc: "Transparent tracking via sbloom.ottobon.in/provider with real-time payout visibility.",
-				icon: Search
-			},
-			{
-				title: "Commission Payout Management",
-				desc: "Seamless, structured revenue-share disbursements that keep your affiliate partners loyal.",
+				title: "Pay Strictly on Closed Revenue",
+				text: "Transparent tracking via our Provider Portal. You only disburse commissions when a sale closes.",
 				icon: Award
 			}
-		]
+		],
+		summaryBadge: "AFFILIATE REFERRAL ENGINE",
+		keyFeatures: [
+			"Respected Doctor & Educator Connectors",
+			"100% Warm Introductions",
+			"Zero Cold Calling",
+			"Provider Portal Payout Tracking"
+		],
+		takeaway: "Leverage established community trust. Connectors make the warm introduction; you welcome the customer."
 	},
 	{
 		id: "digital",
@@ -5317,34 +5319,35 @@ var STAGES = [
 		label: "WEBSITE & GOOGLE",
 		shortLabel: "Website & Google",
 		category: "Digital · Internal Conversion Assets",
-		tagline: "Inbound Local Dominance",
-		titlePrimary: "Turn people searching for you into",
-		titleAccent: "paying customers.",
-		lead: "A conversion-engineered website, Top 3 ranking on Google Maps (GBP), and active social media proof designed to capture every local search inquiry.",
-		ctaText: "Inquire for Website & Google Dominance",
+		headline: "Turn people searching for you into paying customers.",
+		lead: "A high-converting website and Google Maps (GBP) Top 3 ranking engineered to capture every high-intent local search inquiry.",
+		ctaText: "Inquire for Website & GBP",
 		ctaLink: "/contact?service=digital",
-		services: [
+		bullets: [
 			{
 				title: "High-Conversion Website",
-				desc: "Fast, mobile-first design built specifically to drive phone calls and consultation bookings.",
+				text: "Fast, clean, mobile-first design built specifically to drive phone calls and consultation bookings.",
 				icon: Globe
 			},
 			{
-				title: "Google Business Profile (Map Pack Top 3)",
-				desc: "Rank #1–3 on Google Maps when high-intent local buyers search for your services.",
+				title: "Google Maps Top 3 (GBP)",
+				text: "Rank in the top 3 on Google Maps when high-intent local customers search for your services.",
 				icon: MapPin
 			},
 			{
-				title: "Active Social Media Authority",
-				desc: "Consistent proof, patient/student case studies, and answers to common buying doubts.",
+				title: "Direct WhatsApp & Call Routing",
+				text: "Instant click-to-call and chat buttons routing buyers directly into your front desk.",
 				icon: ShieldCheck
-			},
-			{
-				title: "Direct WhatsApp & Call Funnels",
-				desc: "Frictionless routing from search result directly to your intake desk or sales line.",
-				icon: PhoneCall
 			}
-		]
+		],
+		summaryBadge: "INBOUND LOCAL DOMINANCE",
+		keyFeatures: [
+			"Fast Mobile-First Website",
+			"Google Maps Top 3 Ranking",
+			"Direct Phone & WhatsApp Desks",
+			"Review & Reputation Proof"
+		],
+		takeaway: "Capture customers actively searching for your service right now before they call a competitor."
 	},
 	{
 		id: "influencers",
@@ -5352,34 +5355,35 @@ var STAGES = [
 		label: "INFLUENCER REACH",
 		shortLabel: "Influencer Reach",
 		category: "Digital · External Creator Amplification",
-		tagline: "Targeted Niche Creators",
-		titlePrimary: "Trusted domain voices telling their audience to",
-		titleAccent: "choose your business.",
-		lead: "Targeted domain and local creators sharing authentic recommendations and walkthroughs that direct pre-warmed followers straight to your consultation desk.",
-		ctaText: "Inquire for Influencer Partnerships",
+		headline: "Trusted domain voices telling their audience to choose you.",
+		lead: "Targeted domain and local creators sharing authentic recommendations and walkthroughs that direct pre-warmed followers straight to your desk.",
+		ctaText: "Inquire for Influencers",
 		ctaLink: "/contact?service=influencers",
-		services: [
+		bullets: [
 			{
-				title: "Matching Respected Voices",
-				desc: "Curated niche domain creators whose audience matches your exact target customer profile.",
-				icon: Megaphone
+				title: "Matching Domain Creators",
+				text: "Vetted local creators whose follower base matches your exact ideal customer profile.",
+				icon: Users
 			},
 			{
-				title: "Authentic Educational Storytelling",
-				desc: "Real walkthroughs and experience reviews instead of scripted, unconvincing ad reads.",
-				icon: Film
+				title: "Authentic Video Walkthroughs",
+				text: "Genuine experience storytelling and reviews instead of scripted, unconvincing ad banners.",
+				icon: Sparkles
 			},
 			{
-				title: "Campaign Tracking & Attribution",
-				desc: "Dedicated landing links, promo codes, and real-time inquiry attribution tracking.",
+				title: "Direct Booking Funnels",
+				text: "Followers are guided straight from video view to your registration desk via tracked links.",
 				icon: Target
-			},
-			{
-				title: "Direct Consultation Booking Funnels",
-				desc: "Channel followers straight from video view to your booking or inquiry desk.",
-				icon: Send
 			}
-		]
+		],
+		summaryBadge: "CREATOR AMPLIFICATION",
+		keyFeatures: [
+			"Niche Domain Match",
+			"Real Video Walkthroughs",
+			"Pre-Warmed Qualified Buyers",
+			"Tracked Consultation Links"
+		],
+		takeaway: "Gain immediate credibility through respected creators who show their followers why they should choose you."
 	}
 ];
 var SolutionsOverviewPage = ({ initialSection }) => {
@@ -5452,7 +5456,7 @@ var SolutionsOverviewPage = ({ initialSection }) => {
 							/* @__PURE__ */ jsxs("h1", {
 								className: "sol-hero-title",
 								children: [
-									"Four distinct services built to",
+									"Simple services built to",
 									" ",
 									/* @__PURE__ */ jsx("span", {
 										className: "sol-title-accent",
@@ -5525,16 +5529,14 @@ var SolutionsOverviewPage = ({ initialSection }) => {
 										custom: direction,
 										variants: {
 											enter: (dir) => ({
-												y: dir > 0 ? 18 : -18,
-												opacity: 0,
-												scale: .99
+												y: dir > 0 ? 14 : -14,
+												opacity: 0
 											}),
 											center: {
 												y: 0,
 												opacity: 1,
-												scale: 1,
 												transition: {
-													duration: .32,
+													duration: .28,
 													ease: [
 														.16,
 														1,
@@ -5544,11 +5546,10 @@ var SolutionsOverviewPage = ({ initialSection }) => {
 												}
 											},
 											exit: (dir) => ({
-												y: dir > 0 ? -18 : 18,
+												y: dir > 0 ? -14 : 14,
 												opacity: 0,
-												scale: .99,
 												transition: {
-													duration: .22,
+													duration: .18,
 													ease: [
 														.16,
 														1,
@@ -5588,16 +5589,9 @@ var SolutionsOverviewPage = ({ initialSection }) => {
 															})
 														]
 													}),
-													/* @__PURE__ */ jsxs("h2", {
+													/* @__PURE__ */ jsx("h2", {
 														className: "sol-card-headline",
-														children: [
-															activeStage.titlePrimary,
-															" ",
-															/* @__PURE__ */ jsx("span", {
-																className: "sol-card-headline-accent",
-																children: activeStage.titleAccent
-															})
-														]
+														children: activeStage.headline
 													}),
 													/* @__PURE__ */ jsx("p", {
 														className: "sol-card-lead",
@@ -5605,8 +5599,8 @@ var SolutionsOverviewPage = ({ initialSection }) => {
 													}),
 													/* @__PURE__ */ jsx("div", {
 														className: "sol-service-list",
-														children: activeStage.services.map((svc, i) => {
-															const IconComp = svc.icon;
+														children: activeStage.bullets.map((bullet, i) => {
+															const IconComp = bullet.icon;
 															return /* @__PURE__ */ jsxs("div", {
 																className: "sol-service-item",
 																children: [/* @__PURE__ */ jsx("div", {
@@ -5619,515 +5613,194 @@ var SolutionsOverviewPage = ({ initialSection }) => {
 																	className: "sol-service-text-wrap",
 																	children: [/* @__PURE__ */ jsx("h3", {
 																		className: "sol-service-title",
-																		children: svc.title
+																		children: bullet.title
 																	}), /* @__PURE__ */ jsx("p", {
 																		className: "sol-service-desc",
-																		children: svc.desc
+																		children: bullet.text
 																	})]
 																})]
 															}, i);
 														})
 													}),
-													activeStage.ctaLink.startsWith("http") ? /* @__PURE__ */ jsxs("a", {
-														href: activeStage.ctaLink,
-														className: "sol-card-cta-btn",
-														target: "_blank",
-														rel: "noopener noreferrer",
-														children: [/* @__PURE__ */ jsx("span", { children: activeStage.ctaText }), /* @__PURE__ */ jsx(ArrowRight, {
-															size: 16,
-															strokeWidth: 2.4
-														})]
-													}) : /* @__PURE__ */ jsxs(Link, {
-														to: activeStage.ctaLink,
-														className: "sol-card-cta-btn",
-														children: [/* @__PURE__ */ jsx("span", { children: activeStage.ctaText }), /* @__PURE__ */ jsx(ArrowRight, {
-															size: 16,
-															strokeWidth: 2.4
-														})]
+													/* @__PURE__ */ jsx("div", {
+														className: "sol-card-cta-row",
+														children: activeStage.ctaLink.startsWith("http") ? /* @__PURE__ */ jsxs("a", {
+															href: activeStage.ctaLink,
+															className: "sol-card-cta-btn",
+															target: "_blank",
+															rel: "noopener noreferrer",
+															children: [/* @__PURE__ */ jsx("span", { children: activeStage.ctaText }), /* @__PURE__ */ jsx(ArrowRight, {
+																size: 16,
+																strokeWidth: 2.4
+															})]
+														}) : /* @__PURE__ */ jsxs(Link, {
+															to: activeStage.ctaLink,
+															className: "sol-card-cta-btn",
+															children: [/* @__PURE__ */ jsx("span", { children: activeStage.ctaText }), /* @__PURE__ */ jsx(ArrowRight, {
+																size: 16,
+																strokeWidth: 2.4
+															})]
+														})
 													})
 												]
 											}), /* @__PURE__ */ jsxs("div", {
 												className: "sol-card-visual-wrap",
 												children: [
 													activeStage.id === "fsm" && /* @__PURE__ */ jsxs("div", {
-														className: "sol-mock-fsm",
-														children: [/* @__PURE__ */ jsxs("div", {
-															className: "sol-fsm-card",
-															children: [
-																/* @__PURE__ */ jsxs("div", {
-																	className: "sol-fsm-header",
-																	children: [/* @__PURE__ */ jsxs("div", {
-																		className: "sol-fsm-header-left",
-																		children: [/* @__PURE__ */ jsx("div", {
-																			className: "sol-fsm-icon-badge",
-																			children: /* @__PURE__ */ jsx(Users, { size: 16 })
-																		}), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("div", {
-																			className: "sol-fsm-title",
-																			children: "Field Sales Pipeline"
-																		}), /* @__PURE__ */ jsx("div", {
-																			className: "sol-fsm-subtitle",
-																			children: "In-Person Ground Execution"
-																		})] })]
-																	}), /* @__PURE__ */ jsx("span", {
-																		className: "sol-fsm-status-tag",
-																		children: "Daily Routine Active"
-																	})]
-																}),
-																/* @__PURE__ */ jsxs("div", {
-																	className: "sol-fsm-kpi-row",
-																	children: [
-																		/* @__PURE__ */ jsxs("div", {
-																			className: "sol-fsm-kpi",
-																			children: [/* @__PURE__ */ jsx("span", {
-																				className: "sol-kpi-val",
-																				children: "48"
-																			}), /* @__PURE__ */ jsx("span", {
-																				className: "sol-kpi-lbl",
-																				children: "Target Accounts"
-																			})]
-																		}),
-																		/* @__PURE__ */ jsxs("div", {
-																			className: "sol-fsm-kpi",
-																			children: [/* @__PURE__ */ jsx("span", {
-																				className: "sol-kpi-val",
-																				children: "24"
-																			}), /* @__PURE__ */ jsx("span", {
-																				className: "sol-kpi-lbl",
-																				children: "On-Site Pitches"
-																			})]
-																		}),
-																		/* @__PURE__ */ jsxs("div", {
-																			className: "sol-fsm-kpi highlight",
-																			children: [
-																				/* @__PURE__ */ jsx("span", {
-																					className: "sol-kpi-val",
-																					children: "11"
-																				}),
-																				/* @__PURE__ */ jsx("span", {
-																					className: "sol-kpi-lbl",
-																					children: "Deals Closed"
-																				}),
-																				/* @__PURE__ */ jsx("span", {
-																					className: "sol-kpi-trend",
-																					children: "↑ 38%"
-																				})
-																			]
-																		})
-																	]
-																}),
-																/* @__PURE__ */ jsxs("div", {
-																	className: "sol-fsm-playbook-box",
-																	children: [
-																		/* @__PURE__ */ jsxs("div", {
-																			className: "sol-fsm-playbook-head",
-																			children: [/* @__PURE__ */ jsx(ShieldCheck, {
-																				size: 14,
-																				className: "sol-fsm-gold-icon"
-																			}), /* @__PURE__ */ jsx("span", { children: "Equipped Sales Playbook" })]
-																		}),
-																		/* @__PURE__ */ jsxs("div", {
-																			className: "sol-fsm-playbook-item",
-																			children: [/* @__PURE__ */ jsx("span", { className: "sol-dot-bullet" }), /* @__PURE__ */ jsx("span", { children: "Objection: \"Why switch from existing setup?\" → Handled with ROI card" })]
-																		}),
-																		/* @__PURE__ */ jsxs("div", {
-																			className: "sol-fsm-playbook-item",
-																			children: [/* @__PURE__ */ jsx("span", { className: "sol-dot-bullet" }), /* @__PURE__ */ jsx("span", { children: "Territory map: 6 high-density visits per rep/day with instant logging" })]
-																		})
-																	]
-																})
-															]
-														}), /* @__PURE__ */ jsxs(motion.div, {
-															className: "sol-float-rep-badge",
-															animate: { y: [
-																0,
-																-4,
-																0
-															] },
-															transition: {
-																duration: 4.2,
-																repeat: Infinity,
-																ease: "easeInOut"
-															},
-															children: [/* @__PURE__ */ jsx("div", {
-																className: "sol-rep-avatar-icon",
-																children: /* @__PURE__ */ jsx(Target, { size: 15 })
-															}), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("div", {
-																className: "sol-rep-name",
-																children: "Internal Team Coaching"
-															}), /* @__PURE__ */ jsx("div", {
-																className: "sol-rep-sub",
-																children: "Scripts · Objections · Performance Tiers"
-															})] })]
-														})]
+														className: "sol-clean-visual-card",
+														children: [
+															/* @__PURE__ */ jsx("div", {
+																className: "sol-cv-badge",
+																children: activeStage.summaryBadge
+															}),
+															/* @__PURE__ */ jsx("h3", {
+																className: "sol-cv-title",
+																children: "Turn Field Visits into Signed Contracts"
+															}),
+															/* @__PURE__ */ jsx("p", {
+																className: "sol-cv-desc",
+																children: activeStage.takeaway
+															}),
+															/* @__PURE__ */ jsx("div", {
+																className: "sol-cv-pill-list",
+																children: activeStage.keyFeatures.map((feat, idx) => /* @__PURE__ */ jsxs("span", {
+																	className: "sol-cv-pill",
+																	children: [/* @__PURE__ */ jsx(CheckCircle2, {
+																		size: 13,
+																		className: "sol-cv-check"
+																	}), /* @__PURE__ */ jsx("span", { children: feat })]
+																}, idx))
+															}),
+															/* @__PURE__ */ jsxs("div", {
+																className: "sol-cv-footer",
+																children: [/* @__PURE__ */ jsx("span", {
+																	className: "sol-cv-highlight",
+																	children: "✦ 100% On-Ground Support"
+																}), /* @__PURE__ */ jsx("span", {
+																	className: "sol-cv-subtext",
+																	children: "Internal Staff Training"
+																})]
+															})
+														]
 													}),
 													activeStage.id === "advisors" && /* @__PURE__ */ jsxs("div", {
-														className: "sol-mock-advisors",
-														children: [/* @__PURE__ */ jsxs("div", {
-															className: "sol-adv-card",
-															children: [
-																/* @__PURE__ */ jsxs("div", {
-																	className: "sol-adv-header",
-																	children: [/* @__PURE__ */ jsxs("div", {
-																		className: "sol-adv-header-left",
-																		children: [/* @__PURE__ */ jsx("div", {
-																			className: "sol-adv-icon-badge",
-																			children: /* @__PURE__ */ jsx(UserCheck, { size: 16 })
-																		}), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("div", {
-																			className: "sol-adv-title",
-																			children: "Warm Referral Attribution"
-																		}), /* @__PURE__ */ jsx("div", {
-																			className: "sol-adv-subtitle",
-																			children: "Community Connectors Desk"
-																		})] })]
-																	}), /* @__PURE__ */ jsx("span", {
-																		className: "sol-adv-status-tag",
-																		children: "100% Warm Referrals"
-																	})]
-																}),
-																/* @__PURE__ */ jsxs("div", {
-																	className: "sol-adv-referrals-list",
-																	children: [
-																		/* @__PURE__ */ jsxs("div", {
-																			className: "sol-adv-row",
-																			children: [
-																				/* @__PURE__ */ jsx("div", {
-																					className: "sol-adv-avatar",
-																					children: "DR"
-																				}),
-																				/* @__PURE__ */ jsxs("div", {
-																					className: "sol-adv-info",
-																					children: [/* @__PURE__ */ jsxs("div", {
-																						className: "sol-adv-name",
-																						children: ["Dr. R. Sharma ", /* @__PURE__ */ jsx("span", {
-																							className: "sol-adv-role",
-																							children: "(Senior Physician)"
-																						})]
-																					}), /* @__PURE__ */ jsx("div", {
-																						className: "sol-adv-meta",
-																						children: "4 Warm Patient Referrals"
-																					})]
-																				}),
-																				/* @__PURE__ */ jsx("div", {
-																					className: "sol-adv-status success",
-																					children: "Attributed"
-																				})
-																			]
-																		}),
-																		/* @__PURE__ */ jsxs("div", {
-																			className: "sol-adv-row",
-																			children: [
-																				/* @__PURE__ */ jsx("div", {
-																					className: "sol-adv-avatar edu",
-																					children: "ED"
-																				}),
-																				/* @__PURE__ */ jsxs("div", {
-																					className: "sol-adv-info",
-																					children: [/* @__PURE__ */ jsxs("div", {
-																						className: "sol-adv-name",
-																						children: ["Prof. Priya K. ", /* @__PURE__ */ jsx("span", {
-																							className: "sol-adv-role",
-																							children: "(Dean / Academic)"
-																						})]
-																					}), /* @__PURE__ */ jsx("div", {
-																						className: "sol-adv-meta",
-																						children: "8 Qualified Enrollments"
-																					})]
-																				}),
-																				/* @__PURE__ */ jsx("div", {
-																					className: "sol-adv-status success",
-																					children: "Attributed"
-																				})
-																			]
-																		}),
-																		/* @__PURE__ */ jsxs("div", {
-																			className: "sol-adv-row",
-																			children: [
-																				/* @__PURE__ */ jsx("div", {
-																					className: "sol-adv-avatar biz",
-																					children: "EX"
-																				}),
-																				/* @__PURE__ */ jsxs("div", {
-																					className: "sol-adv-info",
-																					children: [/* @__PURE__ */ jsxs("div", {
-																						className: "sol-adv-name",
-																						children: ["A. Sengupta ", /* @__PURE__ */ jsx("span", {
-																							className: "sol-adv-role",
-																							children: "(Industry Executive)"
-																						})]
-																					}), /* @__PURE__ */ jsx("div", {
-																						className: "sol-adv-meta",
-																						children: "2 Enterprise Introductions"
-																					})]
-																				}),
-																				/* @__PURE__ */ jsx("div", {
-																					className: "sol-adv-status pending",
-																					children: "In Progress"
-																				})
-																			]
-																		})
-																	]
-																}),
-																/* @__PURE__ */ jsxs("div", {
-																	className: "sol-adv-footer-bar",
-																	children: [/* @__PURE__ */ jsxs("div", {
-																		className: "sol-adv-metric",
-																		children: [/* @__PURE__ */ jsx("span", {
-																			className: "sol-adv-m-lbl",
-																			children: "Commission Model:"
-																		}), /* @__PURE__ */ jsx("span", {
-																			className: "sol-adv-m-val",
-																			children: "Strictly on Closed Revenue"
-																		})]
-																	}), /* @__PURE__ */ jsx("span", {
-																		className: "sol-adv-zero-cold",
-																		children: "Zero Cold Calling"
-																	})]
-																})
-															]
-														}), /* @__PURE__ */ jsxs(motion.div, {
-															className: "sol-float-trust-badge",
-															animate: { y: [
-																0,
-																4,
-																0
-															] },
-															transition: {
-																duration: 4.6,
-																repeat: Infinity,
-																ease: "easeInOut",
-																delay: .5
-															},
-															children: [/* @__PURE__ */ jsx("div", {
-																className: "sol-trust-star",
-																children: "★"
-															}), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("div", {
-																className: "sol-trust-title",
-																children: "High-Trust Introductions"
-															}), /* @__PURE__ */ jsx("div", {
-																className: "sol-trust-desc",
-																children: "Connectors recommend · You close"
-															})] })]
-														})]
+														className: "sol-clean-visual-card",
+														children: [
+															/* @__PURE__ */ jsx("div", {
+																className: "sol-cv-badge",
+																children: activeStage.summaryBadge
+															}),
+															/* @__PURE__ */ jsx("h3", {
+																className: "sol-cv-title",
+																children: "Warm Referrals from Respected Connectors"
+															}),
+															/* @__PURE__ */ jsx("p", {
+																className: "sol-cv-desc",
+																children: activeStage.takeaway
+															}),
+															/* @__PURE__ */ jsx("div", {
+																className: "sol-cv-pill-list",
+																children: activeStage.keyFeatures.map((feat, idx) => /* @__PURE__ */ jsxs("span", {
+																	className: "sol-cv-pill",
+																	children: [/* @__PURE__ */ jsx(CheckCircle2, {
+																		size: 13,
+																		className: "sol-cv-check"
+																	}), /* @__PURE__ */ jsx("span", { children: feat })]
+																}, idx))
+															}),
+															/* @__PURE__ */ jsxs("div", {
+																className: "sol-cv-footer",
+																children: [/* @__PURE__ */ jsxs("a", {
+																	href: "https://sbloom.ottobon.in/provider",
+																	target: "_blank",
+																	rel: "noopener noreferrer",
+																	className: "sol-cv-link",
+																	children: [/* @__PURE__ */ jsx("span", { children: "Provider Portal: sbloom.ottobon.in/provider" }), /* @__PURE__ */ jsx(ArrowRight, { size: 13 })]
+																}), /* @__PURE__ */ jsx("span", {
+																	className: "sol-cv-subtext",
+																	children: "Zero Cold Calling"
+																})]
+															})
+														]
 													}),
 													activeStage.id === "digital" && /* @__PURE__ */ jsxs("div", {
-														className: "sol-mock-build",
+														className: "sol-clean-visual-card",
 														children: [
-															/* @__PURE__ */ jsxs("div", {
-																className: "sol-browser-card",
-																children: [/* @__PURE__ */ jsxs("div", {
-																	className: "sol-browser-bar",
-																	children: [/* @__PURE__ */ jsxs("div", {
-																		className: "sol-dot-group",
-																		children: [
-																			/* @__PURE__ */ jsx("span", { className: "sol-dot dot-red" }),
-																			/* @__PURE__ */ jsx("span", { className: "sol-dot dot-yellow" }),
-																			/* @__PURE__ */ jsx("span", { className: "sol-dot dot-green" })
-																		]
-																	}), /* @__PURE__ */ jsxs("div", {
-																		className: "sol-browser-nav",
-																		children: [
-																			/* @__PURE__ */ jsx("span", {
-																				className: "nav-item active",
-																				children: "Home"
-																			}),
-																			/* @__PURE__ */ jsx("span", {
-																				className: "nav-item",
-																				children: "Services"
-																			}),
-																			/* @__PURE__ */ jsx("span", {
-																				className: "nav-item",
-																				children: "Proof"
-																			}),
-																			/* @__PURE__ */ jsx("span", {
-																				className: "nav-item",
-																				children: "Book Direct"
-																			})
-																		]
-																	})]
-																}), /* @__PURE__ */ jsxs("div", {
-																	className: "sol-browser-body",
-																	children: [/* @__PURE__ */ jsxs("div", {
-																		className: "sol-browser-left",
-																		children: [
-																			/* @__PURE__ */ jsx("h4", {
-																				className: "sol-browser-heading",
-																				children: "Conversion-Ready Web"
-																			}),
-																			/* @__PURE__ */ jsx("div", { className: "sol-wire-line w-85" }),
-																			/* @__PURE__ */ jsx("div", { className: "sol-wire-line w-65" }),
-																			/* @__PURE__ */ jsx("div", { className: "sol-wire-line w-45" }),
-																			/* @__PURE__ */ jsx("div", { className: "sol-browser-btn-pill" })
-																		]
-																	}), /* @__PURE__ */ jsx("div", { className: "sol-browser-preview-box" })]
-																})]
+															/* @__PURE__ */ jsx("div", {
+																className: "sol-cv-badge",
+																children: activeStage.summaryBadge
 															}),
-															/* @__PURE__ */ jsxs(motion.div, {
-																className: "sol-float-gbp",
-																animate: { y: [
-																	0,
-																	-4,
-																	0
-																] },
-																transition: {
-																	duration: 4.5,
-																	repeat: Infinity,
-																	ease: "easeInOut"
-																},
+															/* @__PURE__ */ jsxs("div", {
+																className: "sol-cv-gbp-box",
 																children: [
-																	/* @__PURE__ */ jsxs("div", {
-																		className: "sol-gbp-header",
-																		children: [/* @__PURE__ */ jsx("div", {
-																			className: "sol-google-icon-wrap",
-																			children: /* @__PURE__ */ jsxs("svg", {
-																				viewBox: "0 0 24 24",
-																				width: "18",
-																				height: "18",
-																				children: [
-																					/* @__PURE__ */ jsx("path", {
-																						fill: "#4285F4",
-																						d: "M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"
-																					}),
-																					/* @__PURE__ */ jsx("path", {
-																						fill: "#34A853",
-																						d: "M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.24v3.15C3.26 21.4 7.33 24 12 24z"
-																					}),
-																					/* @__PURE__ */ jsx("path", {
-																						fill: "#FBBC05",
-																						d: "M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.24C.45 8.16 0 9.94 0 12s.45 3.84 1.24 5.42l4.04-3.15z"
-																					}),
-																					/* @__PURE__ */ jsx("path", {
-																						fill: "#EA4335",
-																						d: "M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.6 1.24 6.58l4.04 3.15c.95-2.83 3.6-4.98 6.72-4.98z"
-																					})
-																				]
-																			})
-																		}), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("div", {
-																			className: "sol-gbp-title",
-																			children: "Google Maps Top 3"
-																		}), /* @__PURE__ */ jsxs("div", {
-																			className: "sol-gbp-rating",
-																			children: [
-																				/* @__PURE__ */ jsx("span", {
-																					className: "sol-gbp-num",
-																					children: "4.9"
-																				}),
-																				/* @__PURE__ */ jsx("span", {
-																					className: "sol-gbp-stars",
-																					children: "★★★★★"
-																				}),
-																				/* @__PURE__ */ jsx("span", {
-																					className: "sol-gbp-reviews",
-																					children: "(140+ reviews)"
-																				})
-																			]
-																		})] })]
+																	/* @__PURE__ */ jsx("div", {
+																		className: "sol-cv-gbp-stars",
+																		children: "★★★★★"
 																	}),
-																	/* @__PURE__ */ jsxs("div", {
-																		className: "sol-gbp-row",
-																		children: [/* @__PURE__ */ jsx(MapPin, {
-																			size: 13,
-																			className: "sol-gbp-icon"
-																		}), /* @__PURE__ */ jsx("div", { className: "sol-wire-line w-75" })]
+																	/* @__PURE__ */ jsx("div", {
+																		className: "sol-cv-gbp-rating",
+																		children: "4.9 Google Maps Rating"
 																	}),
-																	/* @__PURE__ */ jsxs("div", {
-																		className: "sol-gbp-row",
-																		children: [/* @__PURE__ */ jsx(Globe, {
-																			size: 13,
-																			className: "sol-gbp-icon"
-																		}), /* @__PURE__ */ jsx("div", { className: "sol-wire-line w-55" })]
+																	/* @__PURE__ */ jsx("div", {
+																		className: "sol-cv-gbp-sub",
+																		children: "Ranked in Top 3 Local Map Pack"
 																	})
 																]
 															}),
-															/* @__PURE__ */ jsxs(motion.div, {
-																className: "sol-float-vis",
-																animate: { y: [
-																	0,
-																	4,
-																	0
-																] },
-																transition: {
-																	duration: 4.8,
-																	repeat: Infinity,
-																	ease: "easeInOut",
-																	delay: .6
-																},
-																children: [/* @__PURE__ */ jsx("div", {
-																	className: "sol-vis-icon-wrap",
-																	children: /* @__PURE__ */ jsx(BarChart3, {
-																		size: 18,
-																		strokeWidth: 2.4
-																	})
-																}), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("div", {
-																	className: "sol-vis-label",
-																	children: "Local Search Inquiries"
+															/* @__PURE__ */ jsx("div", {
+																className: "sol-cv-pill-list",
+																children: activeStage.keyFeatures.map((feat, idx) => /* @__PURE__ */ jsxs("span", {
+																	className: "sol-cv-pill",
+																	children: [/* @__PURE__ */ jsx(CheckCircle2, {
+																		size: 13,
+																		className: "sol-cv-check"
+																	}), /* @__PURE__ */ jsx("span", { children: feat })]
+																}, idx))
+															}),
+															/* @__PURE__ */ jsxs("div", {
+																className: "sol-cv-footer",
+																children: [/* @__PURE__ */ jsx("span", {
+																	className: "sol-cv-highlight",
+																	children: "↗ Active Local Inbound"
 																}), /* @__PURE__ */ jsx("span", {
-																	className: "sol-vis-arrow",
-																	children: "↗ +145%"
-																})] })]
+																	className: "sol-cv-subtext",
+																	children: "Capture Direct Calls"
+																})]
 															})
 														]
 													}),
 													activeStage.id === "influencers" && /* @__PURE__ */ jsx("div", {
-														className: "sol-mock-promote sol-video-only-view",
+														className: "sol-clean-visual-card sol-cv-video-card",
 														children: /* @__PURE__ */ jsxs("div", {
 															className: "sol-promote-video-box",
 															onClick: togglePromotePlay,
 															title: isPromotePlaying ? "Click to pause" : "Click to play",
 															style: { cursor: "pointer" },
-															children: [
-																/* @__PURE__ */ jsx("video", {
-																	ref: promoteVideoRef,
-																	src: "/IMG_3694.mp4",
-																	autoPlay: true,
-																	muted: isPromoteMuted,
-																	loop: true,
-																	playsInline: true,
-																	className: "sol-promote-video-element"
-																}),
-																/* @__PURE__ */ jsxs("div", {
-																	className: "sol-video-top-overlay",
-																	children: [/* @__PURE__ */ jsxs("div", {
-																		className: "sol-video-live-badge",
-																		children: [/* @__PURE__ */ jsx("span", { className: "sol-video-rec-dot" }), /* @__PURE__ */ jsx("span", { children: "CREATOR AMPLIFICATION" })]
-																	}), /* @__PURE__ */ jsx("div", {
-																		className: "sol-video-controls-group",
-																		children: /* @__PURE__ */ jsx("button", {
-																			type: "button",
-																			onClick: togglePromoteMute,
-																			className: "sol-video-mini-btn",
-																			"aria-label": isPromoteMuted ? "Unmute audio" : "Mute audio",
-																			title: isPromoteMuted ? "Unmute" : "Mute",
-																			children: isPromoteMuted ? /* @__PURE__ */ jsx(VolumeX, { size: 13 }) : /* @__PURE__ */ jsx(Volume2, { size: 13 })
-																		})
-																	})]
-																}),
-																/* @__PURE__ */ jsxs("div", {
-																	className: "sol-video-metrics-bar",
-																	children: [
-																		/* @__PURE__ */ jsxs("div", {
-																			className: "sol-video-stat",
-																			children: [/* @__PURE__ */ jsx("span", {
-																				className: "sol-v-label",
-																				children: "Target Audience"
-																			}), /* @__PURE__ */ jsx("span", {
-																				className: "sol-v-val",
-																				children: "100% Niche Match"
-																			})]
-																		}),
-																		/* @__PURE__ */ jsx("div", { className: "sol-v-divider" }),
-																		/* @__PURE__ */ jsxs("div", {
-																			className: "sol-video-stat",
-																			children: [/* @__PURE__ */ jsx("span", {
-																				className: "sol-v-label",
-																				children: "Inquiry Funnel"
-																			}), /* @__PURE__ */ jsx("span", {
-																				className: "sol-v-val",
-																				children: "Direct Consultation"
-																			})]
-																		})
-																	]
-																})
-															]
+															children: [/* @__PURE__ */ jsx("video", {
+																ref: promoteVideoRef,
+																src: "/IMG_3694.mp4",
+																autoPlay: true,
+																muted: isPromoteMuted,
+																loop: true,
+																playsInline: true,
+																className: "sol-promote-video-element"
+															}), /* @__PURE__ */ jsxs("div", {
+																className: "sol-video-top-overlay",
+																children: [/* @__PURE__ */ jsxs("div", {
+																	className: "sol-video-live-badge",
+																	children: [/* @__PURE__ */ jsx("span", { className: "sol-video-rec-dot" }), /* @__PURE__ */ jsx("span", { children: "CREATOR AMPLIFICATION" })]
+																}), /* @__PURE__ */ jsx("div", {
+																	className: "sol-video-controls-group",
+																	children: /* @__PURE__ */ jsx("button", {
+																		type: "button",
+																		onClick: togglePromoteMute,
+																		className: "sol-video-mini-btn",
+																		"aria-label": isPromoteMuted ? "Unmute audio" : "Mute audio",
+																		title: isPromoteMuted ? "Unmute" : "Mute",
+																		children: isPromoteMuted ? /* @__PURE__ */ jsx(VolumeX, { size: 13 }) : /* @__PURE__ */ jsx(Volume2, { size: 13 })
+																	})
+																})]
+															})]
 														})
 													})
 												]
@@ -6180,164 +5853,31 @@ var SolutionsOverviewPage = ({ initialSection }) => {
 					children: /* @__PURE__ */ jsx(ScrollReveal, {
 						delay: 0,
 						children: /* @__PURE__ */ jsxs("div", {
-							className: "sol-modular-card",
-							children: [
-								/* @__PURE__ */ jsxs("div", {
-									className: "sol-modular-header",
-									children: [
-										/* @__PURE__ */ jsxs("div", {
-											className: "sol-eyebrow-wrap",
-											children: [
-												/* @__PURE__ */ jsx("span", { className: "sol-eyebrow-line" }),
-												/* @__PURE__ */ jsx("span", {
-													className: "sol-eyebrow",
-													children: "MODULAR FREEDOM"
-												}),
-												/* @__PURE__ */ jsx("span", { className: "sol-eyebrow-line" })
-											]
-										}),
-										/* @__PURE__ */ jsxs("h2", {
-											className: "sol-modular-title",
-											children: ["Choose Any Single Service. ", /* @__PURE__ */ jsx("span", {
-												className: "sol-title-accent",
-												children: "Or Combine All 4."
-											})]
-										}),
-										/* @__PURE__ */ jsx("p", {
-											className: "sol-modular-desc",
-											children: "You are never locked into an expensive, bloated marketing package. Take the exact channel your business needs today, and expand only when revenue justifies it."
-										})
-									]
-								}),
-								/* @__PURE__ */ jsxs("div", {
-									className: "sol-modular-grid",
-									children: [
-										/* @__PURE__ */ jsxs("div", {
-											className: "sol-mod-box",
-											children: [
-												/* @__PURE__ */ jsx("div", {
-													className: "sol-mod-box-num",
-													children: "01"
-												}),
-												/* @__PURE__ */ jsx("h3", {
-													className: "sol-mod-box-title",
-													children: "Field Sales (FSM)"
-												}),
-												/* @__PURE__ */ jsx("span", {
-													className: "sol-mod-pill in-person",
-													children: "In-Person · Internal"
-												}),
-												/* @__PURE__ */ jsx("p", {
-													className: "sol-mod-box-p",
-													children: "For businesses needing feet on the ground to pitch, overcome doubts, and sign customers directly."
-												}),
-												/* @__PURE__ */ jsx(Link, {
-													to: "/contact?service=fsm",
-													className: "sol-mod-link",
-													children: "Inquire for FSM →"
-												})
-											]
-										}),
-										/* @__PURE__ */ jsxs("div", {
-											className: "sol-mod-box",
-											children: [
-												/* @__PURE__ */ jsx("div", {
-													className: "sol-mod-box-num",
-													children: "02"
-												}),
-												/* @__PURE__ */ jsx("h3", {
-													className: "sol-mod-box-title",
-													children: "Affiliate Marketing"
-												}),
-												/* @__PURE__ */ jsx("span", {
-													className: "sol-mod-pill in-person",
-													children: "Referral & Commission"
-												}),
-												/* @__PURE__ */ jsx("p", {
-													className: "sol-mod-box-p",
-													children: "For organizations where credibility, prestige, and doctor/educator referrals drive high-ticket choices."
-												}),
-												/* @__PURE__ */ jsx("a", {
-													href: "https://sbloom.ottobon.in/provider",
-													className: "sol-mod-link",
-													target: "_blank",
-													rel: "noopener noreferrer",
-													children: "Affiliate Provider Portal →"
-												})
-											]
-										}),
-										/* @__PURE__ */ jsxs("div", {
-											className: "sol-mod-box",
-											children: [
-												/* @__PURE__ */ jsx("div", {
-													className: "sol-mod-box-num",
-													children: "03"
-												}),
-												/* @__PURE__ */ jsx("h3", {
-													className: "sol-mod-box-title",
-													children: "Website & Google"
-												}),
-												/* @__PURE__ */ jsx("span", {
-													className: "sol-mod-pill digital",
-													children: "Digital · Internal"
-												}),
-												/* @__PURE__ */ jsx("p", {
-													className: "sol-mod-box-p",
-													children: "For capturing active, high-intent local searchers looking for your services on Google Maps right now."
-												}),
-												/* @__PURE__ */ jsx(Link, {
-													to: "/contact?service=digital",
-													className: "sol-mod-link",
-													children: "Inquire Website & GBP →"
-												})
-											]
-										}),
-										/* @__PURE__ */ jsxs("div", {
-											className: "sol-mod-box",
-											children: [
-												/* @__PURE__ */ jsx("div", {
-													className: "sol-mod-box-num",
-													children: "04"
-												}),
-												/* @__PURE__ */ jsx("h3", {
-													className: "sol-mod-box-title",
-													children: "Influencer Reach"
-												}),
-												/* @__PURE__ */ jsx("span", {
-													className: "sol-mod-pill digital",
-													children: "Digital · External"
-												}),
-												/* @__PURE__ */ jsx("p", {
-													className: "sol-mod-box-p",
-													children: "For fast audience trust through credible domain creators who recommend your business to their followers."
-												}),
-												/* @__PURE__ */ jsx(Link, {
-													to: "/contact?service=influencers",
-													className: "sol-mod-link",
-													children: "Inquire Influencers →"
-												})
-											]
-										})
-									]
-								}),
-								/* @__PURE__ */ jsxs("div", {
-									className: "sol-modular-cta-bar",
-									children: [/* @__PURE__ */ jsxs("div", {
-										className: "sol-mod-cta-text",
-										children: [/* @__PURE__ */ jsx("div", {
-											className: "sol-mod-cta-headline",
-											children: "Ready to solve your revenue bottlenecks?"
-										}), /* @__PURE__ */ jsx("div", {
-											className: "sol-mod-cta-sub",
-											children: "Let's find the exact combination that brings paying clients to your door."
+							className: "sol-simple-callout",
+							children: [/* @__PURE__ */ jsxs("div", {
+								className: "sol-simple-callout-text",
+								children: [
+									/* @__PURE__ */ jsx("span", {
+										className: "sol-eyebrow",
+										children: "MODULAR FREEDOM"
+									}),
+									/* @__PURE__ */ jsxs("h2", {
+										className: "sol-simple-callout-title",
+										children: ["Choose Any 1 Service. ", /* @__PURE__ */ jsx("span", {
+											className: "sol-title-accent",
+											children: "Or Combine All 4."
 										})]
-									}), /* @__PURE__ */ jsxs(Link, {
-										to: "/contact",
-										className: "sol-mod-cta-btn",
-										children: [/* @__PURE__ */ jsx("span", { children: "Talk to sBLOOM" }), /* @__PURE__ */ jsx(ArrowRight, { size: 16 })]
-									})]
-								})
-							]
+									}),
+									/* @__PURE__ */ jsx("p", {
+										className: "sol-simple-callout-desc",
+										children: "Start with the single channel that solves your biggest bottleneck today. Expand only when revenue justifies it—no forced bundles, no locked contracts, and zero bloated agency retainers."
+									})
+								]
+							}), /* @__PURE__ */ jsxs(Link, {
+								to: "/contact",
+								className: "sol-simple-callout-btn",
+								children: [/* @__PURE__ */ jsx("span", { children: "Talk to sBLOOM" }), /* @__PURE__ */ jsx(ArrowRight, { size: 16 })]
+							})]
 						})
 					})
 				})
@@ -9519,7 +9059,7 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/home-BVhYRz-W.js",
+			"module": "/assets/home-CN1vnkno.js",
 			"imports": [
 				"/assets/jsx-runtime-BZFlhNN9.js",
 				"/assets/ScrollReveal-Dr9ZMo9Z.js",
@@ -9530,12 +9070,12 @@ var server_manifest_default = {
 				"/assets/arrow-right-Cl5AYK_d.js",
 				"/assets/circle-check-CYhHGz0j.js",
 				"/assets/trending-up-64ekS1ep.js",
-				"/assets/sparkles-6_G4ry2S.js",
+				"/assets/sparkles-BunwYh8j.js",
 				"/assets/target-KmnvxZFv.js",
+				"/assets/compass-C1QpGQtx.js",
 				"/assets/volume-x-Bb8zO00q.js",
 				"/assets/building-complex-DzDecIgU.js",
 				"/assets/monitor-pUfR_kSf.js",
-				"/assets/shield-check-6pjTqh8l.js",
 				"/assets/camera-BgMS1sGX.js",
 				"/assets/film-DpaZWU5H.js",
 				"/assets/file-text-Bj5uJ28h.js",
@@ -9623,7 +9163,7 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/professional-services-Dd7LdSuR.js",
+			"module": "/assets/professional-services-D8ZhxBCG.js",
 			"imports": [
 				"/assets/jsx-runtime-BZFlhNN9.js",
 				"/assets/ScrollReveal-Dr9ZMo9Z.js",
@@ -9632,8 +9172,8 @@ var server_manifest_default = {
 				"/assets/building-complex-DzDecIgU.js",
 				"/assets/arrow-right-Cl5AYK_d.js",
 				"/assets/circle-check-CYhHGz0j.js",
-				"/assets/shield-check-6pjTqh8l.js",
-				"/assets/sparkles-6_G4ry2S.js"
+				"/assets/sparkles-BunwYh8j.js",
+				"/assets/compass-C1QpGQtx.js"
 			],
 			"css": ["/assets/professional-services-Dp8oGgwr.css", "/assets/IndustryPage-DaNxJRA9.css"],
 			"clientActionModule": void 0,
@@ -9654,30 +9194,25 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/solutions-e19FwaZN.js",
+			"module": "/assets/solutions-Wyutuvji.js",
 			"imports": [
 				"/assets/jsx-runtime-BZFlhNN9.js",
-				"/assets/SolutionsOverviewPage-CJ9MhVRU.js",
+				"/assets/SolutionsOverviewPage-iiCJTsJ5.js",
 				"/assets/proxy-uf-nINbG.js",
 				"/assets/AnimatePresence-DjRHQz1_.js",
 				"/assets/globe-txhNG0Bi.js",
 				"/assets/map-pin-CUeHt76c.js",
-				"/assets/search-u_YLnStI.js",
-				"/assets/shield-check-6pjTqh8l.js",
-				"/assets/film-DpaZWU5H.js",
-				"/assets/megaphone-CU2GvR3-.js",
+				"/assets/sparkles-BunwYh8j.js",
 				"/assets/target-KmnvxZFv.js",
-				"/assets/chart-column-B1_kgjRj.js",
 				"/assets/users-B26spZE3.js",
 				"/assets/arrow-right-Cl5AYK_d.js",
 				"/assets/arrow-left-BMECI4P1.js",
-				"/assets/heart-e7iAjvly.js",
-				"/assets/phone-call-1Q7KoSlY.js",
 				"/assets/volume-x-Bb8zO00q.js",
 				"/assets/createLucideIcon-P2EIkAA3.js",
+				"/assets/circle-check-CYhHGz0j.js",
 				"/assets/ScrollReveal-Dr9ZMo9Z.js"
 			],
-			"css": ["/assets/SolutionsOverviewPage-D2bMYNVo.css"],
+			"css": ["/assets/SolutionsOverviewPage-TOZePVRo.css"],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
 			"clientMiddlewareModule": void 0,
@@ -9696,30 +9231,25 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/build-yYwEmGOy.js",
+			"module": "/assets/build-C4bU40W1.js",
 			"imports": [
 				"/assets/jsx-runtime-BZFlhNN9.js",
-				"/assets/SolutionsOverviewPage-CJ9MhVRU.js",
+				"/assets/SolutionsOverviewPage-iiCJTsJ5.js",
 				"/assets/proxy-uf-nINbG.js",
 				"/assets/AnimatePresence-DjRHQz1_.js",
 				"/assets/globe-txhNG0Bi.js",
 				"/assets/map-pin-CUeHt76c.js",
-				"/assets/search-u_YLnStI.js",
-				"/assets/shield-check-6pjTqh8l.js",
-				"/assets/film-DpaZWU5H.js",
-				"/assets/megaphone-CU2GvR3-.js",
+				"/assets/sparkles-BunwYh8j.js",
 				"/assets/target-KmnvxZFv.js",
-				"/assets/chart-column-B1_kgjRj.js",
 				"/assets/users-B26spZE3.js",
 				"/assets/arrow-right-Cl5AYK_d.js",
 				"/assets/arrow-left-BMECI4P1.js",
-				"/assets/heart-e7iAjvly.js",
-				"/assets/phone-call-1Q7KoSlY.js",
 				"/assets/volume-x-Bb8zO00q.js",
 				"/assets/createLucideIcon-P2EIkAA3.js",
+				"/assets/circle-check-CYhHGz0j.js",
 				"/assets/ScrollReveal-Dr9ZMo9Z.js"
 			],
-			"css": ["/assets/SolutionsOverviewPage-D2bMYNVo.css"],
+			"css": ["/assets/SolutionsOverviewPage-TOZePVRo.css"],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
 			"clientMiddlewareModule": void 0,
@@ -9738,30 +9268,25 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/create-BWwQ_3jD.js",
+			"module": "/assets/create-xciGvYhz.js",
 			"imports": [
 				"/assets/jsx-runtime-BZFlhNN9.js",
-				"/assets/SolutionsOverviewPage-CJ9MhVRU.js",
+				"/assets/SolutionsOverviewPage-iiCJTsJ5.js",
 				"/assets/proxy-uf-nINbG.js",
 				"/assets/AnimatePresence-DjRHQz1_.js",
 				"/assets/globe-txhNG0Bi.js",
 				"/assets/map-pin-CUeHt76c.js",
-				"/assets/search-u_YLnStI.js",
-				"/assets/shield-check-6pjTqh8l.js",
-				"/assets/film-DpaZWU5H.js",
-				"/assets/megaphone-CU2GvR3-.js",
+				"/assets/sparkles-BunwYh8j.js",
 				"/assets/target-KmnvxZFv.js",
-				"/assets/chart-column-B1_kgjRj.js",
 				"/assets/users-B26spZE3.js",
 				"/assets/arrow-right-Cl5AYK_d.js",
 				"/assets/arrow-left-BMECI4P1.js",
-				"/assets/heart-e7iAjvly.js",
-				"/assets/phone-call-1Q7KoSlY.js",
 				"/assets/volume-x-Bb8zO00q.js",
 				"/assets/createLucideIcon-P2EIkAA3.js",
+				"/assets/circle-check-CYhHGz0j.js",
 				"/assets/ScrollReveal-Dr9ZMo9Z.js"
 			],
-			"css": ["/assets/SolutionsOverviewPage-D2bMYNVo.css"],
+			"css": ["/assets/SolutionsOverviewPage-TOZePVRo.css"],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
 			"clientMiddlewareModule": void 0,
@@ -9780,30 +9305,25 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/promote-Utd2PNDn.js",
+			"module": "/assets/promote-B6mOHjoB.js",
 			"imports": [
 				"/assets/jsx-runtime-BZFlhNN9.js",
-				"/assets/SolutionsOverviewPage-CJ9MhVRU.js",
+				"/assets/SolutionsOverviewPage-iiCJTsJ5.js",
 				"/assets/proxy-uf-nINbG.js",
 				"/assets/AnimatePresence-DjRHQz1_.js",
 				"/assets/globe-txhNG0Bi.js",
 				"/assets/map-pin-CUeHt76c.js",
-				"/assets/search-u_YLnStI.js",
-				"/assets/shield-check-6pjTqh8l.js",
-				"/assets/film-DpaZWU5H.js",
-				"/assets/megaphone-CU2GvR3-.js",
+				"/assets/sparkles-BunwYh8j.js",
 				"/assets/target-KmnvxZFv.js",
-				"/assets/chart-column-B1_kgjRj.js",
 				"/assets/users-B26spZE3.js",
 				"/assets/arrow-right-Cl5AYK_d.js",
 				"/assets/arrow-left-BMECI4P1.js",
-				"/assets/heart-e7iAjvly.js",
-				"/assets/phone-call-1Q7KoSlY.js",
 				"/assets/volume-x-Bb8zO00q.js",
 				"/assets/createLucideIcon-P2EIkAA3.js",
+				"/assets/circle-check-CYhHGz0j.js",
 				"/assets/ScrollReveal-Dr9ZMo9Z.js"
 			],
-			"css": ["/assets/SolutionsOverviewPage-D2bMYNVo.css"],
+			"css": ["/assets/SolutionsOverviewPage-TOZePVRo.css"],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
 			"clientMiddlewareModule": void 0,
@@ -9971,7 +9491,7 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/proof-of-work-Ck6yDGE5.js",
+			"module": "/assets/proof-of-work-RzG_jcQK.js",
 			"imports": [
 				"/assets/jsx-runtime-BZFlhNN9.js",
 				"/assets/arrow-right-Cl5AYK_d.js",
@@ -9988,7 +9508,6 @@ var server_manifest_default = {
 				"/assets/heart-e7iAjvly.js",
 				"/assets/target-KmnvxZFv.js",
 				"/assets/chart-column-B1_kgjRj.js",
-				"/assets/phone-call-1Q7KoSlY.js",
 				"/assets/proxy-uf-nINbG.js",
 				"/assets/AnimatePresence-DjRHQz1_.js",
 				"/assets/ScrollReveal-Dr9ZMo9Z.js"
@@ -10000,8 +9519,8 @@ var server_manifest_default = {
 			"hydrateFallbackModule": void 0
 		}
 	},
-	"url": "/assets/manifest-2fde2e70.js",
-	"version": "2fde2e70",
+	"url": "/assets/manifest-ad4b82a7.js",
+	"version": "ad4b82a7",
 	"sri": void 0
 };
 // \0virtual:react-router/server-build

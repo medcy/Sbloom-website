@@ -4,22 +4,17 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Globe, 
   MapPin, 
-  Search, 
   ShieldCheck, 
-  Film, 
-  Megaphone, 
   Target, 
-  BarChart3,
   Users, 
   ArrowRight,
   ArrowLeft,
-  Heart,
-  PhoneCall,
-  Award,
-  Send,
   Volume2,
   VolumeX,
   UserCheck,
+  CheckCircle2,
+  Sparkles,
+  Award,
   type LucideIcon
 } from 'lucide-react';
 import { ScrollReveal } from '../../components/ScrollReveal';
@@ -37,17 +32,18 @@ interface StageData {
   label: string;
   shortLabel: string;
   category: string;
-  tagline: string;
-  titlePrimary: string;
-  titleAccent: string;
+  headline: string;
   lead: string;
   ctaText: string;
   ctaLink: string;
-  services: Array<{
+  bullets: Array<{
     title: string;
-    desc: string;
+    text: string;
     icon: LucideIcon;
   }>;
+  summaryBadge: string;
+  keyFeatures: string[];
+  takeaway: string;
 }
 
 const ALIAS_MAP: Record<string, number> = {
@@ -77,69 +73,71 @@ const STAGES: StageData[] = [
     label: 'FIELD SALES (FSM)',
     shortLabel: 'Field Sales',
     category: 'In-Person · Internal Team Support',
-    tagline: 'Internal Feet-on-the-Street',
-    titlePrimary: 'Train and equip your team to',
-    titleAccent: 'close more on-ground deals.',
+    headline: 'Train and equip your team to close more on-ground deals.',
     lead: 'We embed with your internal sales and field staff, giving them pitch coaching, objection-handling scripts, and structured outreach routines to bring in paying clients.',
     ctaText: 'Inquire for Field Sales Support',
     ctaLink: '/contact?service=fsm',
-    services: [
+    bullets: [
       {
-        title: 'Sales Team Field Coaching',
-        desc: 'Battle-tested pitch decks, live objection drills, and on-ground presentation coaching.',
+        title: 'Sales Team Pitch Coaching',
+        text: 'Battle-tested presentation decks and live coaching so your reps pitch with confidence.',
         icon: Users,
       },
       {
-        title: 'Outreach & Territory Playbooks',
-        desc: 'Daily target mapping, structured visit schedules, and geographic follow-up routines.',
+        title: 'Daily Outreach Playbooks',
+        text: 'Target territory mapping and daily visit schedules so staff know exactly who to visit.',
         icon: Target,
       },
       {
         title: 'Objection-Handling Scripts',
-        desc: 'Proven answers to tough buyer doubts, pricing questions, and trust hurdles.',
+        text: 'Proven answers to tough buyer doubts, pricing questions, and trust hurdles.',
         icon: ShieldCheck,
       },
-      {
-        title: 'Commission Incentive Structures',
-        desc: 'Clear performance tier rewards designed to motivate your staff to close aggressively.',
-        icon: BarChart3,
-      },
     ],
+    summaryBadge: 'IN-PERSON SALES ENGINE',
+    keyFeatures: [
+      'Battle-Tested Pitch Decks',
+      'Daily Target Visit Routines',
+      'Objection Handling Scripts',
+      'Performance Commission Tiers',
+    ],
+    takeaway: 'We train your internal team until on-ground visits convert into predictable, closed revenue.',
   },
   {
     id: 'advisors',
     num: '02',
     label: 'AFFILIATE MARKETING',
     shortLabel: 'Affiliate Marketing',
-    category: 'Referral & Commission System',
-    tagline: 'External Warm Connectors & Affiliates',
-    titlePrimary: 'Trusted community leaders sending you',
-    titleAccent: 'warm paying clients.',
-    lead: 'A curated network of respected doctors, educators, executives, and community connectors who introduce warm referrals from their network for a commission.',
+    category: 'In-Person & Referral · Affiliate Network',
+    headline: 'Trusted community leaders sending you warm paying clients.',
+    lead: 'A curated network of respected doctors, educators, and community connectors who introduce warm referrals from their network on a commission model.',
     ctaText: 'Go to Affiliate Provider Portal',
     ctaLink: 'https://sbloom.ottobon.in/provider',
-    services: [
+    bullets: [
       {
-        title: 'Local Affiliate Recruitment',
-        desc: 'Identify and onboard respected local authorities, doctors, professors, and professionals.',
+        title: 'Respected Local Connectors',
+        text: 'Doctors, professors, and executives who interact with your target buyers every single day.',
         icon: UserCheck,
       },
       {
-        title: 'Zero Technical Selling Burden',
-        desc: 'Affiliates introduce warm leads based on personal trust; your team handles the closing.',
-        icon: Heart,
+        title: 'Zero Technical Pitching Burden',
+        text: 'Affiliates make warm introductions based on personal trust; your team closes the deal.',
+        icon: Sparkles,
       },
       {
-        title: 'Automated Lead Attribution',
-        desc: 'Transparent tracking via sbloom.ottobon.in/provider with real-time payout visibility.',
-        icon: Search,
-      },
-      {
-        title: 'Commission Payout Management',
-        desc: 'Seamless, structured revenue-share disbursements that keep your affiliate partners loyal.',
+        title: 'Pay Strictly on Closed Revenue',
+        text: 'Transparent tracking via our Provider Portal. You only disburse commissions when a sale closes.',
         icon: Award,
       },
     ],
+    summaryBadge: 'AFFILIATE REFERRAL ENGINE',
+    keyFeatures: [
+      'Respected Doctor & Educator Connectors',
+      '100% Warm Introductions',
+      'Zero Cold Calling',
+      'Provider Portal Payout Tracking',
+    ],
+    takeaway: 'Leverage established community trust. Connectors make the warm introduction; you welcome the customer.',
   },
   {
     id: 'digital',
@@ -147,34 +145,35 @@ const STAGES: StageData[] = [
     label: 'WEBSITE & GOOGLE',
     shortLabel: 'Website & Google',
     category: 'Digital · Internal Conversion Assets',
-    tagline: 'Inbound Local Dominance',
-    titlePrimary: 'Turn people searching for you into',
-    titleAccent: 'paying customers.',
-    lead: 'A conversion-engineered website, Top 3 ranking on Google Maps (GBP), and active social media proof designed to capture every local search inquiry.',
-    ctaText: 'Inquire for Website & Google Dominance',
+    headline: 'Turn people searching for you into paying customers.',
+    lead: 'A high-converting website and Google Maps (GBP) Top 3 ranking engineered to capture every high-intent local search inquiry.',
+    ctaText: 'Inquire for Website & GBP',
     ctaLink: '/contact?service=digital',
-    services: [
+    bullets: [
       {
         title: 'High-Conversion Website',
-        desc: 'Fast, mobile-first design built specifically to drive phone calls and consultation bookings.',
+        text: 'Fast, clean, mobile-first design built specifically to drive phone calls and consultation bookings.',
         icon: Globe,
       },
       {
-        title: 'Google Business Profile (Map Pack Top 3)',
-        desc: 'Rank #1–3 on Google Maps when high-intent local buyers search for your services.',
+        title: 'Google Maps Top 3 (GBP)',
+        text: 'Rank in the top 3 on Google Maps when high-intent local customers search for your services.',
         icon: MapPin,
       },
       {
-        title: 'Active Social Media Authority',
-        desc: 'Consistent proof, patient/student case studies, and answers to common buying doubts.',
+        title: 'Direct WhatsApp & Call Routing',
+        text: 'Instant click-to-call and chat buttons routing buyers directly into your front desk.',
         icon: ShieldCheck,
       },
-      {
-        title: 'Direct WhatsApp & Call Funnels',
-        desc: 'Frictionless routing from search result directly to your intake desk or sales line.',
-        icon: PhoneCall,
-      },
     ],
+    summaryBadge: 'INBOUND LOCAL DOMINANCE',
+    keyFeatures: [
+      'Fast Mobile-First Website',
+      'Google Maps Top 3 Ranking',
+      'Direct Phone & WhatsApp Desks',
+      'Review & Reputation Proof',
+    ],
+    takeaway: 'Capture customers actively searching for your service right now before they call a competitor.',
   },
   {
     id: 'influencers',
@@ -182,34 +181,35 @@ const STAGES: StageData[] = [
     label: 'INFLUENCER REACH',
     shortLabel: 'Influencer Reach',
     category: 'Digital · External Creator Amplification',
-    tagline: 'Targeted Niche Creators',
-    titlePrimary: 'Trusted domain voices telling their audience to',
-    titleAccent: 'choose your business.',
-    lead: 'Targeted domain and local creators sharing authentic recommendations and walkthroughs that direct pre-warmed followers straight to your consultation desk.',
-    ctaText: 'Inquire for Influencer Partnerships',
+    headline: 'Trusted domain voices telling their audience to choose you.',
+    lead: 'Targeted domain and local creators sharing authentic recommendations and walkthroughs that direct pre-warmed followers straight to your desk.',
+    ctaText: 'Inquire for Influencers',
     ctaLink: '/contact?service=influencers',
-    services: [
+    bullets: [
       {
-        title: 'Matching Respected Voices',
-        desc: 'Curated niche domain creators whose audience matches your exact target customer profile.',
-        icon: Megaphone,
+        title: 'Matching Domain Creators',
+        text: 'Vetted local creators whose follower base matches your exact ideal customer profile.',
+        icon: Users,
       },
       {
-        title: 'Authentic Educational Storytelling',
-        desc: 'Real walkthroughs and experience reviews instead of scripted, unconvincing ad reads.',
-        icon: Film,
+        title: 'Authentic Video Walkthroughs',
+        text: 'Genuine experience storytelling and reviews instead of scripted, unconvincing ad banners.',
+        icon: Sparkles,
       },
       {
-        title: 'Campaign Tracking & Attribution',
-        desc: 'Dedicated landing links, promo codes, and real-time inquiry attribution tracking.',
+        title: 'Direct Booking Funnels',
+        text: 'Followers are guided straight from video view to your registration desk via tracked links.',
         icon: Target,
       },
-      {
-        title: 'Direct Consultation Booking Funnels',
-        desc: 'Channel followers straight from video view to your booking or inquiry desk.',
-        icon: Send,
-      },
     ],
+    summaryBadge: 'CREATOR AMPLIFICATION',
+    keyFeatures: [
+      'Niche Domain Match',
+      'Real Video Walkthroughs',
+      'Pre-Warmed Qualified Buyers',
+      'Tracked Consultation Links',
+    ],
+    takeaway: 'Gain immediate credibility through respected creators who show their followers why they should choose you.',
   },
 ];
 
@@ -275,25 +275,22 @@ export const SolutionsOverviewPage: React.FC<SolutionsPageProps> = ({ initialSec
   // Smooth micro-transition between stages
   const pageVariants = {
     enter: (dir: number) => ({
-      y: dir > 0 ? 18 : -18,
+      y: dir > 0 ? 14 : -14,
       opacity: 0,
-      scale: 0.99,
     }),
     center: {
       y: 0,
       opacity: 1,
-      scale: 1,
       transition: {
-        duration: 0.32,
+        duration: 0.28,
         ease: [0.16, 1, 0.3, 1] as const,
       },
     },
     exit: (dir: number) => ({
-      y: dir > 0 ? -18 : 18,
+      y: dir > 0 ? -14 : 14,
       opacity: 0,
-      scale: 0.99,
       transition: {
-        duration: 0.22,
+        duration: 0.18,
         ease: [0.16, 1, 0.3, 1] as const,
       },
     }),
@@ -305,7 +302,7 @@ export const SolutionsOverviewPage: React.FC<SolutionsPageProps> = ({ initialSec
       <div className="sol-bg-mesh" aria-hidden="true" />
 
       {/* =================================================================
-         1. HERO INTRO — REVENUE FIRST
+         1. HERO INTRO — SIMPLE & DIRECT
          ================================================================= */}
       <section className="sol-hero-intro">
         <div className="sol-container">
@@ -316,7 +313,7 @@ export const SolutionsOverviewPage: React.FC<SolutionsPageProps> = ({ initialSec
               <span className="sol-eyebrow-line" />
             </div>
             <h1 className="sol-hero-title">
-              Four distinct services built to{' '}
+              Simple services built to{' '}
               <span className="sol-title-accent">generate more revenue.</span>
             </h1>
             <p className="sol-hero-desc">
@@ -327,14 +324,12 @@ export const SolutionsOverviewPage: React.FC<SolutionsPageProps> = ({ initialSec
       </section>
 
       {/* =================================================================
-         2. SOLUTIONS PRESENTATION SECTION (IN-PLACE, NO SCROLL HIJACKING)
+         2. SOLUTIONS PRESENTATION SECTION
          ================================================================= */}
       <div className="sol-presentation-wrap">
         <div className="sol-viewport">
           <div className="sol-container">
-            {/* =============================================================
-               3. PILL SWITCHER NAV (FIELD SALES, ADVISORS, WEBSITE, INFLUENCERS)
-               ============================================================= */}
+            {/* 3. PILL SWITCHER NAV */}
             <div className="sol-pill-nav-wrap">
               <div className="sol-pill-nav" role="tablist" aria-label="Revenue Services">
                 {STAGES.map((stg, idx) => {
@@ -374,9 +369,7 @@ export const SolutionsOverviewPage: React.FC<SolutionsPageProps> = ({ initialSec
               </div>
             </div>
 
-            {/* =============================================================
-               4. THE PRESENTATION CARD
-               ============================================================= */}
+            {/* 4. THE PRESENTATION CARD */}
             <div className="sol-page-card-wrapper">
               <AnimatePresence mode="wait" custom={direction}>
                 <motion.div
@@ -391,7 +384,7 @@ export const SolutionsOverviewPage: React.FC<SolutionsPageProps> = ({ initialSec
                   <div className="sol-card-top-bar" aria-hidden="true" />
                   
                   <div className="sol-card-grid">
-                    {/* Left Column: Eyebrow badge, Headline, Lead, 4 Services */}
+                    {/* Left Column: Headline, Lead, 3 Simple Points, CTA */}
                     <div className="sol-card-content">
                       <div className="sol-card-badge-row">
                         <div className="sol-card-step-num">{activeStage.num}</div>
@@ -401,268 +394,133 @@ export const SolutionsOverviewPage: React.FC<SolutionsPageProps> = ({ initialSec
                       </div>
                       
                       <h2 className="sol-card-headline">
-                        {activeStage.titlePrimary}{' '}
-                        <span className="sol-card-headline-accent">{activeStage.titleAccent}</span>
+                        {activeStage.headline}
                       </h2>
                       <p className="sol-card-lead">{activeStage.lead}</p>
 
                       <div className="sol-service-list">
-                        {activeStage.services.map((svc, i) => {
-                          const IconComp = svc.icon;
+                        {activeStage.bullets.map((bullet, i) => {
+                          const IconComp = bullet.icon;
                           return (
                             <div key={i} className="sol-service-item">
                               <div className="sol-service-icon-box">
                                 <IconComp size={16} strokeWidth={2.1} />
                               </div>
                               <div className="sol-service-text-wrap">
-                                <h3 className="sol-service-title">{svc.title}</h3>
-                                <p className="sol-service-desc">{svc.desc}</p>
+                                <h3 className="sol-service-title">{bullet.title}</h3>
+                                <p className="sol-service-desc">{bullet.text}</p>
                               </div>
                             </div>
                           );
                         })}
                       </div>
 
-                      {activeStage.ctaLink.startsWith('http') ? (
-                        <a
-                          href={activeStage.ctaLink}
-                          className="sol-card-cta-btn"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <span>{activeStage.ctaText}</span>
-                          <ArrowRight size={16} strokeWidth={2.4} />
-                        </a>
-                      ) : (
-                        <Link to={activeStage.ctaLink} className="sol-card-cta-btn">
-                          <span>{activeStage.ctaText}</span>
-                          <ArrowRight size={16} strokeWidth={2.4} />
-                        </Link>
-                      )}
+                      <div className="sol-card-cta-row">
+                        {activeStage.ctaLink.startsWith('http') ? (
+                          <a
+                            href={activeStage.ctaLink}
+                            className="sol-card-cta-btn"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <span>{activeStage.ctaText}</span>
+                            <ArrowRight size={16} strokeWidth={2.4} />
+                          </a>
+                        ) : (
+                          <Link to={activeStage.ctaLink} className="sol-card-cta-btn">
+                            <span>{activeStage.ctaText}</span>
+                            <ArrowRight size={16} strokeWidth={2.4} />
+                          </Link>
+                        )}
+                      </div>
                     </div>
 
-                    {/* Right Column: Tailored Pure CSS Visual Panels */}
+                    {/* Right Column: Clean, Light Visual Outcome Panels */}
                     <div className="sol-card-visual-wrap">
                       {/* SERVICE 01 — FIELD SALES (FSM) */}
                       {activeStage.id === 'fsm' && (
-                        <div className="sol-mock-fsm">
-                          <div className="sol-fsm-card">
-                            <div className="sol-fsm-header">
-                              <div className="sol-fsm-header-left">
-                                <div className="sol-fsm-icon-badge">
-                                  <Users size={16} />
-                                </div>
-                                <div>
-                                  <div className="sol-fsm-title">Field Sales Pipeline</div>
-                                  <div className="sol-fsm-subtitle">In-Person Ground Execution</div>
-                                </div>
-                              </div>
-                              <span className="sol-fsm-status-tag">Daily Routine Active</span>
-                            </div>
-
-                            <div className="sol-fsm-kpi-row">
-                              <div className="sol-fsm-kpi">
-                                <span className="sol-kpi-val">48</span>
-                                <span className="sol-kpi-lbl">Target Accounts</span>
-                              </div>
-                              <div className="sol-fsm-kpi">
-                                <span className="sol-kpi-val">24</span>
-                                <span className="sol-kpi-lbl">On-Site Pitches</span>
-                              </div>
-                              <div className="sol-fsm-kpi highlight">
-                                <span className="sol-kpi-val">11</span>
-                                <span className="sol-kpi-lbl">Deals Closed</span>
-                                <span className="sol-kpi-trend">↑ 38%</span>
-                              </div>
-                            </div>
-
-                            <div className="sol-fsm-playbook-box">
-                              <div className="sol-fsm-playbook-head">
-                                <ShieldCheck size={14} className="sol-fsm-gold-icon" />
-                                <span>Equipped Sales Playbook</span>
-                              </div>
-                              <div className="sol-fsm-playbook-item">
-                                <span className="sol-dot-bullet" />
-                                <span>Objection: "Why switch from existing setup?" → Handled with ROI card</span>
-                              </div>
-                              <div className="sol-fsm-playbook-item">
-                                <span className="sol-dot-bullet" />
-                                <span>Territory map: 6 high-density visits per rep/day with instant logging</span>
-                              </div>
-                            </div>
+                        <div className="sol-clean-visual-card">
+                          <div className="sol-cv-badge">{activeStage.summaryBadge}</div>
+                          <h3 className="sol-cv-title">Turn Field Visits into Signed Contracts</h3>
+                          <p className="sol-cv-desc">{activeStage.takeaway}</p>
+                          
+                          <div className="sol-cv-pill-list">
+                            {activeStage.keyFeatures.map((feat, idx) => (
+                              <span key={idx} className="sol-cv-pill">
+                                <CheckCircle2 size={13} className="sol-cv-check" />
+                                <span>{feat}</span>
+                              </span>
+                            ))}
                           </div>
 
-                          {/* Floating Field-Ready Badge */}
-                          <motion.div 
-                            className="sol-float-rep-badge"
-                            animate={{ y: [0, -4, 0] }}
-                            transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
-                          >
-                            <div className="sol-rep-avatar-icon">
-                              <Target size={15} />
-                            </div>
-                            <div>
-                              <div className="sol-rep-name">Internal Team Coaching</div>
-                              <div className="sol-rep-sub">Scripts · Objections · Performance Tiers</div>
-                            </div>
-                          </motion.div>
+                          <div className="sol-cv-footer">
+                            <span className="sol-cv-highlight">✦ 100% On-Ground Support</span>
+                            <span className="sol-cv-subtext">Internal Staff Training</span>
+                          </div>
                         </div>
                       )}
 
-                      {/* SERVICE 02 — ADVISOR NETWORK */}
+                      {/* SERVICE 02 — AFFILIATE MARKETING */}
                       {activeStage.id === 'advisors' && (
-                        <div className="sol-mock-advisors">
-                          <div className="sol-adv-card">
-                            <div className="sol-adv-header">
-                              <div className="sol-adv-header-left">
-                                <div className="sol-adv-icon-badge">
-                                  <UserCheck size={16} />
-                                </div>
-                                <div>
-                                  <div className="sol-adv-title">Warm Referral Attribution</div>
-                                  <div className="sol-adv-subtitle">Community Connectors Desk</div>
-                                </div>
-                              </div>
-                              <span className="sol-adv-status-tag">100% Warm Referrals</span>
-                            </div>
-
-                            <div className="sol-adv-referrals-list">
-                              <div className="sol-adv-row">
-                                <div className="sol-adv-avatar">DR</div>
-                                <div className="sol-adv-info">
-                                  <div className="sol-adv-name">Dr. R. Sharma <span className="sol-adv-role">(Senior Physician)</span></div>
-                                  <div className="sol-adv-meta">4 Warm Patient Referrals</div>
-                                </div>
-                                <div className="sol-adv-status success">Attributed</div>
-                              </div>
-
-                              <div className="sol-adv-row">
-                                <div className="sol-adv-avatar edu">ED</div>
-                                <div className="sol-adv-info">
-                                  <div className="sol-adv-name">Prof. Priya K. <span className="sol-adv-role">(Dean / Academic)</span></div>
-                                  <div className="sol-adv-meta">8 Qualified Enrollments</div>
-                                </div>
-                                <div className="sol-adv-status success">Attributed</div>
-                              </div>
-
-                              <div className="sol-adv-row">
-                                <div className="sol-adv-avatar biz">EX</div>
-                                <div className="sol-adv-info">
-                                  <div className="sol-adv-name">A. Sengupta <span className="sol-adv-role">(Industry Executive)</span></div>
-                                  <div className="sol-adv-meta">2 Enterprise Introductions</div>
-                                </div>
-                                <div className="sol-adv-status pending">In Progress</div>
-                              </div>
-                            </div>
-
-                            <div className="sol-adv-footer-bar">
-                              <div className="sol-adv-metric">
-                                <span className="sol-adv-m-lbl">Commission Model:</span>
-                                <span className="sol-adv-m-val">Strictly on Closed Revenue</span>
-                              </div>
-                              <span className="sol-adv-zero-cold">Zero Cold Calling</span>
-                            </div>
+                        <div className="sol-clean-visual-card">
+                          <div className="sol-cv-badge">{activeStage.summaryBadge}</div>
+                          <h3 className="sol-cv-title">Warm Referrals from Respected Connectors</h3>
+                          <p className="sol-cv-desc">{activeStage.takeaway}</p>
+                          
+                          <div className="sol-cv-pill-list">
+                            {activeStage.keyFeatures.map((feat, idx) => (
+                              <span key={idx} className="sol-cv-pill">
+                                <CheckCircle2 size={13} className="sol-cv-check" />
+                                <span>{feat}</span>
+                              </span>
+                            ))}
                           </div>
 
-                          {/* Floating Trust Metric Badge */}
-                          <motion.div 
-                            className="sol-float-trust-badge"
-                            animate={{ y: [0, 4, 0] }}
-                            transition={{ duration: 4.6, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
-                          >
-                            <div className="sol-trust-star">★</div>
-                            <div>
-                              <div className="sol-trust-title">High-Trust Introductions</div>
-                              <div className="sol-trust-desc">Connectors recommend · You close</div>
-                            </div>
-                          </motion.div>
+                          <div className="sol-cv-footer">
+                            <a 
+                              href="https://sbloom.ottobon.in/provider" 
+                              target="_blank" 
+                              rel="noopener noreferrer" 
+                              className="sol-cv-link"
+                            >
+                              <span>Provider Portal: sbloom.ottobon.in/provider</span>
+                              <ArrowRight size={13} />
+                            </a>
+                            <span className="sol-cv-subtext">Zero Cold Calling</span>
+                          </div>
                         </div>
                       )}
 
                       {/* SERVICE 03 — WEBSITE & GOOGLE */}
                       {activeStage.id === 'digital' && (
-                        <div className="sol-mock-build">
-                          {/* Browser Window Card */}
-                          <div className="sol-browser-card">
-                            <div className="sol-browser-bar">
-                              <div className="sol-dot-group">
-                                <span className="sol-dot dot-red" />
-                                <span className="sol-dot dot-yellow" />
-                                <span className="sol-dot dot-green" />
-                              </div>
-                              <div className="sol-browser-nav">
-                                <span className="nav-item active">Home</span>
-                                <span className="nav-item">Services</span>
-                                <span className="nav-item">Proof</span>
-                                <span className="nav-item">Book Direct</span>
-                              </div>
-                            </div>
-                            <div className="sol-browser-body">
-                              <div className="sol-browser-left">
-                                <h4 className="sol-browser-heading">Conversion-Ready Web</h4>
-                                <div className="sol-wire-line w-85" />
-                                <div className="sol-wire-line w-65" />
-                                <div className="sol-wire-line w-45" />
-                                <div className="sol-browser-btn-pill" />
-                              </div>
-                              <div className="sol-browser-preview-box" />
-                            </div>
+                        <div className="sol-clean-visual-card">
+                          <div className="sol-cv-badge">{activeStage.summaryBadge}</div>
+                          
+                          <div className="sol-cv-gbp-box">
+                            <div className="sol-cv-gbp-stars">★★★★★</div>
+                            <div className="sol-cv-gbp-rating">4.9 Google Maps Rating</div>
+                            <div className="sol-cv-gbp-sub">Ranked in Top 3 Local Map Pack</div>
                           </div>
 
-                          {/* Overlapping Floating Google Business Profile Card */}
-                          <motion.div 
-                            className="sol-float-gbp"
-                            animate={{ y: [0, -4, 0] }}
-                            transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-                          >
-                            <div className="sol-gbp-header">
-                              <div className="sol-google-icon-wrap">
-                                <svg viewBox="0 0 24 24" width="18" height="18">
-                                  <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
-                                  <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.24v3.15C3.26 21.4 7.33 24 12 24z"/>
-                                  <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.24C.45 8.16 0 9.94 0 12s.45 3.84 1.24 5.42l4.04-3.15z"/>
-                                  <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.6 1.24 6.58l4.04 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
-                                </svg>
-                              </div>
-                              <div>
-                                <div className="sol-gbp-title">Google Maps Top 3</div>
-                                <div className="sol-gbp-rating">
-                                  <span className="sol-gbp-num">4.9</span>
-                                  <span className="sol-gbp-stars">★★★★★</span>
-                                  <span className="sol-gbp-reviews">(140+ reviews)</span>
-                                </div>
-                              </div>
-                            </div>
-                            <div className="sol-gbp-row">
-                              <MapPin size={13} className="sol-gbp-icon" />
-                              <div className="sol-wire-line w-75" />
-                            </div>
-                            <div className="sol-gbp-row">
-                              <Globe size={13} className="sol-gbp-icon" />
-                              <div className="sol-wire-line w-55" />
-                            </div>
-                          </motion.div>
+                          <div className="sol-cv-pill-list">
+                            {activeStage.keyFeatures.map((feat, idx) => (
+                              <span key={idx} className="sol-cv-pill">
+                                <CheckCircle2 size={13} className="sol-cv-check" />
+                                <span>{feat}</span>
+                              </span>
+                            ))}
+                          </div>
 
-                          {/* Overlapping Floating Local Visibility Card */}
-                          <motion.div 
-                            className="sol-float-vis"
-                            animate={{ y: [0, 4, 0] }}
-                            transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut', delay: 0.6 }}
-                          >
-                            <div className="sol-vis-icon-wrap">
-                              <BarChart3 size={18} strokeWidth={2.4} />
-                            </div>
-                            <div>
-                              <div className="sol-vis-label">Local Search Inquiries</div>
-                              <span className="sol-vis-arrow">↗ +145%</span>
-                            </div>
-                          </motion.div>
+                          <div className="sol-cv-footer">
+                            <span className="sol-cv-highlight">↗ Active Local Inbound</span>
+                            <span className="sol-cv-subtext">Capture Direct Calls</span>
+                          </div>
                         </div>
                       )}
 
                       {/* SERVICE 04 — INFLUENCER REACH */}
                       {activeStage.id === 'influencers' && (
-                        <div className="sol-mock-promote sol-video-only-view">
+                        <div className="sol-clean-visual-card sol-cv-video-card">
                           <div 
                             className="sol-promote-video-box"
                             onClick={togglePromotePlay}
@@ -696,18 +554,6 @@ export const SolutionsOverviewPage: React.FC<SolutionsPageProps> = ({ initialSec
                                 </button>
                               </div>
                             </div>
-
-                            <div className="sol-video-metrics-bar">
-                              <div className="sol-video-stat">
-                                <span className="sol-v-label">Target Audience</span>
-                                <span className="sol-v-val">100% Niche Match</span>
-                              </div>
-                              <div className="sol-v-divider" />
-                              <div className="sol-video-stat">
-                                <span className="sol-v-label">Inquiry Funnel</span>
-                                <span className="sol-v-val">Direct Consultation</span>
-                              </div>
-                            </div>
                           </div>
                         </div>
                       )}
@@ -717,9 +563,7 @@ export const SolutionsOverviewPage: React.FC<SolutionsPageProps> = ({ initialSec
               </AnimatePresence>
             </div>
 
-            {/* =============================================================
-               5. PAGE CONTROLS BAR (PREV / NEXT & PAGE COUNTER)
-               ============================================================= */}
+            {/* 5. PAGE CONTROLS BAR */}
             <div className="sol-page-controls-bar">
               <div className="sol-page-indicator">
                 <span>Service <strong>{activeIdx + 1}</strong> of <strong>4</strong>:</span>
@@ -755,83 +599,25 @@ export const SolutionsOverviewPage: React.FC<SolutionsPageProps> = ({ initialSec
       </div>
 
       {/* =================================================================
-         6. MODULAR FREEDOM SECTION — CHOOSE ANY 1 OR COMBINE ALL 4
+         6. CLEAN, SIMPLE CALLOUT BANNER (LIGHTWEIGHT, ZERO REPETITIVE GRIDS)
          ================================================================= */}
       <section className="sol-modular-freedom-sec">
         <div className="sol-container">
           <ScrollReveal delay={0}>
-            <div className="sol-modular-card">
-              <div className="sol-modular-header">
-                <div className="sol-eyebrow-wrap">
-                  <span className="sol-eyebrow-line" />
-                  <span className="sol-eyebrow">MODULAR FREEDOM</span>
-                  <span className="sol-eyebrow-line" />
-                </div>
-                <h2 className="sol-modular-title">
-                  Choose Any Single Service. <span className="sol-title-accent">Or Combine All 4.</span>
+            <div className="sol-simple-callout">
+              <div className="sol-simple-callout-text">
+                <span className="sol-eyebrow">MODULAR FREEDOM</span>
+                <h2 className="sol-simple-callout-title">
+                  Choose Any 1 Service. <span className="sol-title-accent">Or Combine All 4.</span>
                 </h2>
-                <p className="sol-modular-desc">
-                  You are never locked into an expensive, bloated marketing package. Take the exact channel your business needs today, and expand only when revenue justifies it.
+                <p className="sol-simple-callout-desc">
+                  Start with the single channel that solves your biggest bottleneck today. Expand only when revenue justifies it—no forced bundles, no locked contracts, and zero bloated agency retainers.
                 </p>
               </div>
-
-              <div className="sol-modular-grid">
-                <div className="sol-mod-box">
-                  <div className="sol-mod-box-num">01</div>
-                  <h3 className="sol-mod-box-title">Field Sales (FSM)</h3>
-                  <span className="sol-mod-pill in-person">In-Person · Internal</span>
-                  <p className="sol-mod-box-p">For businesses needing feet on the ground to pitch, overcome doubts, and sign customers directly.</p>
-                  <Link to="/contact?service=fsm" className="sol-mod-link">
-                    Inquire for FSM →
-                  </Link>
-                </div>
-
-                <div className="sol-mod-box">
-                  <div className="sol-mod-box-num">02</div>
-                  <h3 className="sol-mod-box-title">Affiliate Marketing</h3>
-                  <span className="sol-mod-pill in-person">Referral & Commission</span>
-                  <p className="sol-mod-box-p">For organizations where credibility, prestige, and doctor/educator referrals drive high-ticket choices.</p>
-                  <a 
-                    href="https://sbloom.ottobon.in/provider" 
-                    className="sol-mod-link"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Affiliate Provider Portal →
-                  </a>
-                </div>
-
-                <div className="sol-mod-box">
-                  <div className="sol-mod-box-num">03</div>
-                  <h3 className="sol-mod-box-title">Website & Google</h3>
-                  <span className="sol-mod-pill digital">Digital · Internal</span>
-                  <p className="sol-mod-box-p">For capturing active, high-intent local searchers looking for your services on Google Maps right now.</p>
-                  <Link to="/contact?service=digital" className="sol-mod-link">
-                    Inquire Website & GBP →
-                  </Link>
-                </div>
-
-                <div className="sol-mod-box">
-                  <div className="sol-mod-box-num">04</div>
-                  <h3 className="sol-mod-box-title">Influencer Reach</h3>
-                  <span className="sol-mod-pill digital">Digital · External</span>
-                  <p className="sol-mod-box-p">For fast audience trust through credible domain creators who recommend your business to their followers.</p>
-                  <Link to="/contact?service=influencers" className="sol-mod-link">
-                    Inquire Influencers →
-                  </Link>
-                </div>
-              </div>
-
-              <div className="sol-modular-cta-bar">
-                <div className="sol-mod-cta-text">
-                  <div className="sol-mod-cta-headline">Ready to solve your revenue bottlenecks?</div>
-                  <div className="sol-mod-cta-sub">Let's find the exact combination that brings paying clients to your door.</div>
-                </div>
-                <Link to="/contact" className="sol-mod-cta-btn">
-                  <span>Talk to sBLOOM</span>
-                  <ArrowRight size={16} />
-                </Link>
-              </div>
+              <Link to="/contact" className="sol-simple-callout-btn">
+                <span>Talk to sBLOOM</span>
+                <ArrowRight size={16} />
+              </Link>
             </div>
           </ScrollReveal>
         </div>
