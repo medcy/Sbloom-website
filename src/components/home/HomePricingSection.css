@@ -289,6 +289,102 @@
   flex-shrink: 0;
 }
 
+/* Complimentary Offer Box inside Social Media Management Card */
+.home-pricing-offer-box {
+  background: linear-gradient(145deg, #FDF8EE 0%, #F8ECD7 100%);
+  border: 1.2px solid #DFBD88;
+  border-radius: 14px;
+  padding: 12px 13px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 12px rgba(186, 124, 61, 0.08);
+}
+
+.home-pricing-offer-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.home-pricing-offer-icon {
+  color: #BA7C3D;
+  flex-shrink: 0;
+}
+
+.home-pricing-offer-eyebrow {
+  font-family: var(--font-heading);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8C5325;
+  line-height: 1.2;
+}
+
+.home-pricing-offer-main {
+  margin-bottom: 8px;
+}
+
+.home-pricing-offer-title {
+  font-family: var(--font-heading);
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #241812;
+  line-height: 1.28;
+  margin-bottom: 2px;
+}
+
+.home-pricing-offer-free {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 850;
+  color: #157347;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+
+.home-pricing-offer-savings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 0;
+  margin-bottom: 6px;
+  border-top: 1px solid rgba(201, 149, 46, 0.22);
+  border-bottom: 1px solid rgba(201, 149, 46, 0.22);
+}
+
+.home-pricing-offer-regular {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #5C493A;
+  white-space: nowrap;
+}
+
+.home-pricing-offer-badge {
+  background: #241812;
+  color: #F4D89C;
+  font-family: var(--font-heading);
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  border: 1px solid rgba(201, 149, 46, 0.35);
+}
+
+.home-pricing-offer-desc {
+  font-family: var(--font-body);
+  font-size: 0.71rem;
+  line-height: 1.4;
+  color: #4F3E31;
+  margin: 0;
+}
+
 /* Footnote inside card */
 .home-pricing-card-footnote {
   font-size: 0.68rem;
@@ -347,71 +443,12 @@
   border: 1px solid #E6D8C8;
   border-radius: 8px;
   padding: 8px 20px;
-  margin: 0 auto 16px;
+  margin: 0 auto;
   max-width: 720px;
   font-size: 0.78rem;
   color: #4F4035;
   line-height: 1.4;
   text-align: center;
-}
-
-/* ==========================================================================
-   BOTTOM PROMOTIONAL BANNER (FREE GBP CALLOUT)
-   ========================================================================== */
-
-.home-pricing-promo-banner {
-  background: #FAF3E8;
-  border: 1.2px solid #EADBCA;
-  border-radius: 14px;
-  padding: 12px 28px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  max-width: 860px;
-  margin: 0 auto;
-  box-shadow: 0 3px 12px rgba(70, 48, 32, 0.04);
-}
-
-.home-pricing-promo-left {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.home-pricing-gift-box {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: #FAF0E2;
-  border: 1.2px solid #E5D2BC;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #9A5A27;
-  flex-shrink: 0;
-}
-
-.home-pricing-promo-divider {
-  width: 1.5px;
-  height: 28px;
-  background: #D9C3AB;
-  margin: 0 18px;
-}
-
-.home-pricing-promo-text {
-  font-family: var(--font-body);
-  font-size: 0.94rem;
-  font-weight: 600;
-  color: #221A15;
-  margin: 0;
-  line-height: 1.4;
-}
-
-.home-pricing-promo-free {
-  font-family: var(--font-heading);
-  font-weight: 800;
-  color: #BA7C3D;
-  letter-spacing: 0.02em;
 }
 
 /* ==========================================================================
@@ -482,36 +519,6 @@
   .home-pricing-amount {
     font-size: 1.85rem;
   }
-
-  /* Optimized Mobile Promotional Banner */
-  .home-pricing-promo-banner {
-    padding: 12px 16px;
-    border-radius: 12px;
-  }
-
-  .home-pricing-promo-left {
-    flex-direction: row;
-    gap: 12px;
-    align-items: center;
-    justify-content: flex-start;
-    text-align: left;
-    width: 100%;
-  }
-
-  .home-pricing-promo-divider {
-    display: none;
-  }
-
-  .home-pricing-gift-box {
-    width: 34px;
-    height: 34px;
-    flex-shrink: 0;
-  }
-
-  .home-pricing-promo-text {
-    font-size: 0.84rem;
-    line-height: 1.4;
-  }
 }
 
 @media (max-width: 420px) {
@@ -538,9 +545,5 @@
   .home-pricing-dual-note {
     font-size: 0.65rem;
     text-align: right;
-  }
-
-  .home-pricing-promo-text {
-    font-size: 0.80rem;
   }
 }

@@ -25,35 +25,35 @@ export interface ModularServiceItem {
 
 export const MODULAR_SERVICES: ModularServiceItem[] = [
   {
-    id: 'fsm',
+    id: 'digital',
     num: '01',
-    name: 'Field Sales Marketing (FSM)',
-    shortLabel: 'Field Sales (FSM)',
-    category: 'In-Person · Internal Team Support',
-    environment: 'In-Person',
+    name: 'Core Digital Presence (Website, Google & Social)',
+    shortLabel: 'Website & Google',
+    category: 'Digital · Internal Conversion Assets',
+    environment: 'Digital',
     source: 'Internal',
-    tagline: 'We help your internal sales team close more deals on the ground.',
-    forWho: 'Businesses that already have sales staff or field representatives, but aren’t getting enough closed deals.',
+    tagline: 'Turn people searching for your services into paying customers.',
+    forWho: 'Businesses losing customers because their online presence looks outdated or doesn’t show up when people search for them.',
     howWeHelp: [
       {
-        title: 'Field Pitching & Objection Handling',
-        description: 'We train your internal team with battle-tested pitch decks, clear presentation scripts, and confidence in handling tough client questions.'
+        title: 'High-Conversion Website',
+        description: 'Not a slow, bloated brochure. A clean, rapid website engineered for one goal: getting visitors to call, WhatsApp, or book a consultation immediately.'
       },
       {
-        title: 'Daily Outreach & Target Planning',
-        description: 'We build structured daily outreach schedules, target account lists, and clear field execution playbooks for your reps.'
+        title: 'Google Business Profile (Map Pack Top 3)',
+        description: 'We optimize and manage your Google profile to rank in the Top 3 on Google Maps when locals search for your services.'
       },
       {
-        title: 'Performance Commission Incentives',
-        description: 'We set up transparent commission and incentive models so your staff is self-motivated to go out and close more business.'
+        title: 'Active Social Media Authority',
+        description: 'Credible, consistent profiles that showcase patient/student proof, address doubts, and validate your reputation before they call.'
       }
     ],
-    revenueImpact: 'Your existing sales staff stops waiting for inquiries and actively brings in paying clients every single week.',
+    revenueImpact: 'Whenever someone searches for what you do, they find you first, trust your reputation, and contact your business right away.',
     deliverables: [
-      'Sales Team Field Training & Pitch Coaching',
-      'Daily Outreach Playbooks & Territory Targets',
-      'Objection Handling & Closing Scripts',
-      'Commission & Performance Incentive Structure'
+      'Conversion-Optimized High-Speed Website',
+      'Google Business Profile (GBP) Local SEO & Reviews',
+      'Social Media Profiles & Trust Nurturing',
+      'Direct WhatsApp & Call Lead Funnels'
     ]
   },
   {
@@ -89,40 +89,8 @@ export const MODULAR_SERVICES: ModularServiceItem[] = [
     ]
   },
   {
-    id: 'digital',
-    num: '03',
-    name: 'Core Digital Presence (Website, Google & Social)',
-    shortLabel: 'Website & Google',
-    category: 'Digital · Internal Conversion Assets',
-    environment: 'Digital',
-    source: 'Internal',
-    tagline: 'Turn people searching for your services into paying customers.',
-    forWho: 'Businesses losing customers because their online presence looks outdated or doesn’t show up when people search for them.',
-    howWeHelp: [
-      {
-        title: 'High-Conversion Website',
-        description: 'Not a slow, bloated brochure. A clean, rapid website engineered for one goal: getting visitors to call, WhatsApp, or book a consultation immediately.'
-      },
-      {
-        title: 'Google Business Profile (Map Pack Top 3)',
-        description: 'We optimize and manage your Google profile to rank in the Top 3 on Google Maps when locals search for your services.'
-      },
-      {
-        title: 'Active Social Media Authority',
-        description: 'Credible, consistent profiles that showcase patient/student proof, address doubts, and validate your reputation before they call.'
-      }
-    ],
-    revenueImpact: 'Whenever someone searches for what you do, they find you first, trust your reputation, and contact your business right away.',
-    deliverables: [
-      'Conversion-Optimized High-Speed Website',
-      'Google Business Profile (GBP) Local SEO & Reviews',
-      'Social Media Profiles & Trust Nurturing',
-      'Direct WhatsApp & Call Lead Funnels'
-    ]
-  },
-  {
     id: 'influencers',
-    num: '04',
+    num: '03',
     name: 'Influencer Partnerships',
     shortLabel: 'Influencer Reach',
     category: 'Digital · External Creator Amplification',
@@ -150,6 +118,38 @@ export const MODULAR_SERVICES: ModularServiceItem[] = [
       'Educational Video Scripting & Storytelling',
       'Campaign Tracking & Link Attribution',
       'Direct Consultation Booking Funnels'
+    ]
+  },
+  {
+    id: 'fsm',
+    num: '04',
+    name: 'Field Sales Marketing (FSM)',
+    shortLabel: 'Field Sales (FSM)',
+    category: 'In-Person · Internal Team Support',
+    environment: 'In-Person',
+    source: 'Internal',
+    tagline: 'We help your internal sales team close more deals on the ground.',
+    forWho: 'Businesses that already have sales staff or field representatives, but aren’t getting enough closed deals.',
+    howWeHelp: [
+      {
+        title: 'Field Pitching & Objection Handling',
+        description: 'We train your internal team with battle-tested pitch decks, clear presentation scripts, and confidence in handling tough client questions.'
+      },
+      {
+        title: 'Daily Outreach & Target Planning',
+        description: 'We build structured daily outreach schedules, target account lists, and clear field execution playbooks for your reps.'
+      },
+      {
+        title: 'Performance Commission Incentives',
+        description: 'We set up transparent commission and incentive models so your staff is self-motivated to go out and close more business.'
+      }
+    ],
+    revenueImpact: 'Your existing sales staff stops waiting for inquiries and actively brings in paying clients every single week.',
+    deliverables: [
+      'Sales Team Field Training & Pitch Coaching',
+      'Daily Outreach Playbooks & Territory Targets',
+      'Objection Handling & Closing Scripts',
+      'Commission & Performance Incentive Structure'
     ]
   }
 ];

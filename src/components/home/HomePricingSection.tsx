@@ -37,7 +37,7 @@ export const HomePricingSection: React.FC = () => {
       icon: <GbpIcon />,
       isDualPrice: false,
       startsLabel: 'STARTS AT',
-      price: '₹2,000',
+      price: '₹500',
       period: '/month',
       features: [
         'Profile setup & complete local verification',
@@ -71,12 +71,21 @@ export const HomePricingSection: React.FC = () => {
       icon: <SocialMediaIcon />,
       isDualPrice: false,
       startsLabel: 'STARTS AT',
-      price: '₹10,000',
+      price: '₹15,000',
       period: '/month',
       features: [
         '8 High-Impact Reels + 20 Branded Posts monthly',
         'Content strategy, scriptwriting, hooks & caption optimization',
       ],
+      complimentaryOffer: {
+        eyebrow: 'COMPLIMENTARY BENEFIT',
+        title: 'Google Business Profile Management',
+        highlight: 'FREE!',
+        regularValue: 'Regular Value: ₹500/month',
+        savingsBadge: 'YOU SAVE ₹500/MONTH',
+        description:
+          'Get complete GBP management included with your Social Media Management subscription at no additional cost.',
+      },
       footnote: '* Note: If you require 20+ reels, it will come under Motion. Motion post pricing may vary.',
       proofLink: '/proof-of-work?service=social',
       actionLabel: 'View Proof of Work',
@@ -179,6 +188,40 @@ export const HomePricingSection: React.FC = () => {
                   ))}
                 </ul>
 
+                {/* Complimentary Offer Box (Social Media Management) */}
+                {plan.complimentaryOffer && (
+                  <div className="home-pricing-offer-box" role="note" aria-label="Complimentary Benefit">
+                    <div className="home-pricing-offer-header">
+                      <Gift size={15} strokeWidth={2.2} className="home-pricing-offer-icon" />
+                      <span className="home-pricing-offer-eyebrow">
+                        {plan.complimentaryOffer.eyebrow}
+                      </span>
+                    </div>
+
+                    <div className="home-pricing-offer-main">
+                      <div className="home-pricing-offer-title">
+                        {plan.complimentaryOffer.title}
+                      </div>
+                      <div className="home-pricing-offer-free">
+                        {plan.complimentaryOffer.highlight}
+                      </div>
+                    </div>
+
+                    <div className="home-pricing-offer-savings-row">
+                      <span className="home-pricing-offer-regular">
+                        {plan.complimentaryOffer.regularValue}
+                      </span>
+                      <span className="home-pricing-offer-badge">
+                        {plan.complimentaryOffer.savingsBadge}
+                      </span>
+                    </div>
+
+                    <p className="home-pricing-offer-desc">
+                      {plan.complimentaryOffer.description}
+                    </p>
+                  </div>
+                )}
+
                 {/* Footnote if any (e.g. motion post / ad spend notice) */}
                 {plan.footnote && (
                   <div className="home-pricing-card-footnote">
@@ -208,25 +251,6 @@ export const HomePricingSection: React.FC = () => {
         <div className="home-pricing-transparency-note">
           <span>* Pricing may vary from client to client based on requirements.</span>
         </div>
-
-        {/* =================================================================
-           BOTTOM PROMOTIONAL BANNER (FREE GBP PROMO)
-           ================================================================= */}
-        <ScrollReveal delay={350}>
-          <div className="home-pricing-promo-banner">
-            <div className="home-pricing-promo-left">
-              <div className="home-pricing-gift-box">
-                <Gift size={26} strokeWidth={2.1} />
-              </div>
-              <div className="home-pricing-promo-divider" aria-hidden="true" />
-              <p className="home-pricing-promo-text">
-                Google Business Profile (GBP) is{' '}
-                <span className="home-pricing-promo-free">FREE</span> when Social
-                Media Management is chosen.
-              </p>
-            </div>
-          </div>
-        </ScrollReveal>
       </div>
     </section>
   );

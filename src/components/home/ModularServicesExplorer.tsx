@@ -18,7 +18,7 @@ import { ScrollReveal } from '../ScrollReveal';
 import './ModularServicesExplorer.css';
 
 export const ModularServicesExplorer: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<string>('fsm');
+  const [activeTab, setActiveTab] = useState<string>(MODULAR_SERVICES[0].id);
 
   const activeService = MODULAR_SERVICES.find((s) => s.id === activeTab) || MODULAR_SERVICES[0];
 
@@ -61,8 +61,9 @@ export const ModularServicesExplorer: React.FC = () => {
         {/* 4-Tab Navigation Selector */}
         <div className="mse-tabs-container">
           <div className="mse-tabs-track" role="tablist" aria-label="Select Revenue Service">
-            {MODULAR_SERVICES.map((service) => {
+            {MODULAR_SERVICES.map((service, index) => {
               const isActive = activeTab === service.id;
+              const displayNum = String(index + 1).padStart(2, '0');
               return (
                 <button
                   key={service.id}
@@ -71,7 +72,7 @@ export const ModularServicesExplorer: React.FC = () => {
                   className={`mse-tab-btn ${isActive ? 'active' : ''}`}
                   onClick={() => setActiveTab(service.id)}
                 >
-                  <span className="mse-tab-num">{service.num}</span>
+                  <span className="mse-tab-num">{displayNum}</span>
                   <span className="mse-tab-icon">{getServiceIcon(service.id)}</span>
                   <span className="mse-tab-label">{service.shortLabel}</span>
                   {isActive && (

@@ -12,18 +12,14 @@ interface ClientLogoMarqueeProps {
 export const ClientLogoMarquee: React.FC<ClientLogoMarqueeProps> = ({
   logos = CLIENT_LOGOS,
 }) => {
-  // Stagger the 9 logos across the 3 rows with clean spacing so each line features different prominent logos
-  const row1Logos = [...logos];
-  const row2Logos = [...logos.slice(3), ...logos.slice(0, 3)];
-  const row3Logos = [...logos.slice(6), ...logos.slice(0, 6)];
-
   const renderLogoCard = (logo: ClientLogo, keySuffix: string | number) => (
     <div key={`${logo.id}-${keySuffix}`} className="logo-item" title={logo.name}>
       <img
         src={logo.image}
         alt={logo.name}
         className="client-marquee-img"
-        loading="lazy"
+        loading="eager"
+        decoding="async"
       />
     </div>
   );
@@ -44,49 +40,22 @@ export const ClientLogoMarquee: React.FC<ClientLogoMarqueeProps> = ({
               Powering Growth for Top Healthcare, Education &{" "}
               <span className="client-logo-gold">Enterprise Brands.</span>
             </h2>
-
-
           </div>
         </ScrollReveal>
 
-        {/* 3 Scrolling Lines (Marquee Rows with Alternating Directions) */}
+        {/* Single Horizontal Scrolling Row (Right to Left, Seamless Loop) */}
         <div className="logo-marquee-wrapper">
           {/* Edge Fade Masks for Smooth Luxury Entrance & Exit */}
           <div className="logo-marquee-fade-left" aria-hidden="true" />
           <div className="logo-marquee-fade-right" aria-hidden="true" />
 
-          {/* LINE 1: Scrolls Left to Right */}
-          <div className="logo-marquee-row dir-ltr" aria-label="Trusted Clients Row 1">
-            <div className="logo-marquee-track speed-normal">
+          <div className="logo-marquee-row dir-rtl" aria-label="Trusted Clients Showcase">
+            <div className="logo-marquee-track speed-medium">
               <div className="logo-marquee-group">
-                {row1Logos.map((logo, idx) => renderLogoCard(logo, `r1-a-${idx}`))}
+                {logos.map((logo, idx) => renderLogoCard(logo, `a-${idx}`))}
               </div>
-              <div className="logo-marquee-group" aria-hidden="true">
-                {row1Logos.map((logo, idx) => renderLogoCard(logo, `r1-b-${idx}`))}
-              </div>
-            </div>
-          </div>
-
-          {/* LINE 2: Scrolls in Reverse (Right to Left) */}
-          <div className="logo-marquee-row dir-rtl" aria-label="Trusted Clients Row 2">
-            <div className="logo-marquee-track speed-fast">
-              <div className="logo-marquee-group">
-                {row2Logos.map((logo, idx) => renderLogoCard(logo, `r2-a-${idx}`))}
-              </div>
-              <div className="logo-marquee-group" aria-hidden="true">
-                {row2Logos.map((logo, idx) => renderLogoCard(logo, `r2-b-${idx}`))}
-              </div>
-            </div>
-          </div>
-
-          {/* LINE 3: Scrolls Left to Right */}
-          <div className="logo-marquee-row dir-ltr" aria-label="Trusted Clients Row 3">
-            <div className="logo-marquee-track speed-slow">
-              <div className="logo-marquee-group">
-                {row3Logos.map((logo, idx) => renderLogoCard(logo, `r3-a-${idx}`))}
-              </div>
-              <div className="logo-marquee-group" aria-hidden="true">
-                {row3Logos.map((logo, idx) => renderLogoCard(logo, `r3-b-${idx}`))}
+              <div className="logo-marquee-group logo-marquee-group-clone" aria-hidden="true">
+                {logos.map((logo, idx) => renderLogoCard(logo, `b-${idx}`))}
               </div>
             </div>
           </div>

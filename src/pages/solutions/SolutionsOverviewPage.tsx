@@ -24,7 +24,7 @@ interface SolutionsPageProps {
   initialSection?: string;
 }
 
-export type StageId = 'fsm' | 'advisors' | 'digital' | 'influencers';
+export type StageId = 'digital' | 'advisors' | 'influencers' | 'fsm';
 
 interface StageData {
   id: StageId;
@@ -47,61 +47,61 @@ interface StageData {
 }
 
 const ALIAS_MAP: Record<string, number> = {
-  fsm: 0,
-  field: 0,
-  'field-sales': 0,
+  digital: 0,
+  build: 0,
+  website: 0,
+  gbp: 0,
   advisors: 1,
   advisor: 1,
   affiliate: 1,
   affiliates: 1,
   'affiliate-marketing': 1,
-  digital: 2,
-  build: 2,
-  website: 2,
-  gbp: 2,
-  influencers: 3,
-  influencer: 3,
-  create: 3,
-  promote: 3,
-  grow: 0,
+  influencers: 2,
+  influencer: 2,
+  create: 2,
+  promote: 2,
+  fsm: 3,
+  field: 3,
+  'field-sales': 3,
+  grow: 3,
 };
 
 const STAGES: StageData[] = [
   {
-    id: 'fsm',
+    id: 'digital',
     num: '01',
-    label: 'FIELD SALES (FSM)',
-    shortLabel: 'Field Sales',
-    category: 'In-Person · Internal Team Support',
-    headline: 'Train and equip your team to close more on-ground deals.',
-    lead: 'We embed with your internal sales and field staff, giving them pitch coaching, objection-handling scripts, and structured outreach routines to bring in paying clients.',
-    ctaText: 'Inquire for Field Sales Support',
-    ctaLink: '/contact?service=fsm',
+    label: 'WEBSITE & GOOGLE',
+    shortLabel: 'Website & Google',
+    category: 'Digital · Internal Conversion Assets',
+    headline: 'Turn people searching for you into paying customers.',
+    lead: 'A high-converting website and Google Maps (GBP) Top 3 ranking engineered to capture every high-intent local search inquiry.',
+    ctaText: 'Inquire for Website & GBP',
+    ctaLink: '/contact?service=digital',
     bullets: [
       {
-        title: 'Sales Team Pitch Coaching',
-        text: 'Battle-tested presentation decks and live coaching so your reps pitch with confidence.',
-        icon: Users,
+        title: 'High-Conversion Website',
+        text: 'Fast, clean, mobile-first design built specifically to drive phone calls and consultation bookings.',
+        icon: Globe,
       },
       {
-        title: 'Daily Outreach Playbooks',
-        text: 'Target territory mapping and daily visit schedules so staff know exactly who to visit.',
-        icon: Target,
+        title: 'Google Maps Top 3 (GBP)',
+        text: 'Rank in the top 3 on Google Maps when high-intent local customers search for your services.',
+        icon: MapPin,
       },
       {
-        title: 'Objection-Handling Scripts',
-        text: 'Proven answers to tough buyer doubts, pricing questions, and trust hurdles.',
+        title: 'Direct WhatsApp & Call Routing',
+        text: 'Instant click-to-call and chat buttons routing buyers directly into your front desk.',
         icon: ShieldCheck,
       },
     ],
-    summaryBadge: 'IN-PERSON SALES ENGINE',
+    summaryBadge: 'INBOUND LOCAL DOMINANCE',
     keyFeatures: [
-      'Battle-Tested Pitch Decks',
-      'Daily Target Visit Routines',
-      'Objection Handling Scripts',
-      'Performance Commission Tiers',
+      'Fast Mobile-First Website',
+      'Google Maps Top 3 Ranking',
+      'Direct Phone & WhatsApp Desks',
+      'Review & Reputation Proof',
     ],
-    takeaway: 'We train your internal team until on-ground visits convert into predictable, closed revenue.',
+    takeaway: 'Capture customers actively searching for your service right now before they call a competitor.',
   },
   {
     id: 'advisors',
@@ -140,44 +140,8 @@ const STAGES: StageData[] = [
     takeaway: 'Leverage established community trust. Connectors make the warm introduction; you welcome the customer.',
   },
   {
-    id: 'digital',
-    num: '03',
-    label: 'WEBSITE & GOOGLE',
-    shortLabel: 'Website & Google',
-    category: 'Digital · Internal Conversion Assets',
-    headline: 'Turn people searching for you into paying customers.',
-    lead: 'A high-converting website and Google Maps (GBP) Top 3 ranking engineered to capture every high-intent local search inquiry.',
-    ctaText: 'Inquire for Website & GBP',
-    ctaLink: '/contact?service=digital',
-    bullets: [
-      {
-        title: 'High-Conversion Website',
-        text: 'Fast, clean, mobile-first design built specifically to drive phone calls and consultation bookings.',
-        icon: Globe,
-      },
-      {
-        title: 'Google Maps Top 3 (GBP)',
-        text: 'Rank in the top 3 on Google Maps when high-intent local customers search for your services.',
-        icon: MapPin,
-      },
-      {
-        title: 'Direct WhatsApp & Call Routing',
-        text: 'Instant click-to-call and chat buttons routing buyers directly into your front desk.',
-        icon: ShieldCheck,
-      },
-    ],
-    summaryBadge: 'INBOUND LOCAL DOMINANCE',
-    keyFeatures: [
-      'Fast Mobile-First Website',
-      'Google Maps Top 3 Ranking',
-      'Direct Phone & WhatsApp Desks',
-      'Review & Reputation Proof',
-    ],
-    takeaway: 'Capture customers actively searching for your service right now before they call a competitor.',
-  },
-  {
     id: 'influencers',
-    num: '04',
+    num: '03',
     label: 'INFLUENCER REACH',
     shortLabel: 'Influencer Reach',
     category: 'Digital · External Creator Amplification',
@@ -210,6 +174,42 @@ const STAGES: StageData[] = [
       'Tracked Consultation Links',
     ],
     takeaway: 'Gain immediate credibility through respected creators who show their followers why they should choose you.',
+  },
+  {
+    id: 'fsm',
+    num: '04',
+    label: 'FIELD SALES (FSM)',
+    shortLabel: 'Field Sales',
+    category: 'In-Person · Internal Team Support',
+    headline: 'Train and equip your team to close more on-ground deals.',
+    lead: 'We embed with your internal sales and field staff, giving them pitch coaching, objection-handling scripts, and structured outreach routines to bring in paying clients.',
+    ctaText: 'Inquire for Field Sales Support',
+    ctaLink: '/contact?service=fsm',
+    bullets: [
+      {
+        title: 'Sales Team Pitch Coaching',
+        text: 'Battle-tested presentation decks and live coaching so your reps pitch with confidence.',
+        icon: Users,
+      },
+      {
+        title: 'Daily Outreach Playbooks',
+        text: 'Target territory mapping and daily visit schedules so staff know exactly who to visit.',
+        icon: Target,
+      },
+      {
+        title: 'Objection-Handling Scripts',
+        text: 'Proven answers to tough buyer doubts, pricing questions, and trust hurdles.',
+        icon: ShieldCheck,
+      },
+    ],
+    summaryBadge: 'IN-PERSON SALES ENGINE',
+    keyFeatures: [
+      'Battle-Tested Pitch Decks',
+      'Daily Target Visit Routines',
+      'Objection Handling Scripts',
+      'Performance Commission Tiers',
+    ],
+    takeaway: 'We train your internal team until on-ground visits convert into predictable, closed revenue.',
   },
 ];
 
@@ -387,7 +387,7 @@ export const SolutionsOverviewPage: React.FC<SolutionsPageProps> = ({ initialSec
                     {/* Left Column: Headline, Lead, 3 Simple Points, CTA */}
                     <div className="sol-card-content">
                       <div className="sol-card-badge-row">
-                        <div className="sol-card-step-num">{activeStage.num}</div>
+                        <div className="sol-card-step-num">{String(activeIdx + 1).padStart(2, '0')}</div>
                         <span className="sol-card-tag">{activeStage.label}</span>
                         <span className="sol-badge-dash" />
                         <span className="sol-category-text">{activeStage.category}</span>

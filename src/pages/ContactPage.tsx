@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useSearchParams } from 'react-router';
 import {
   User,
@@ -15,9 +15,26 @@ import {
   AlertCircle,
   CheckSquare,
   Square,
+  ChevronDown,
+  Layers,
+  X,
 } from 'lucide-react';
 import { FORM_ENDPOINTS, submitToGoogleSheet } from '../config/forms';
 import './ContactPage.css';
+
+const INDIVIDUAL_SERVICES = [
+  'Field Sales Marketing (FSM)',
+  'Affiliate Marketing',
+  'Core Digital Presence (Website, GBP & Social)',
+  'Influencer Partnerships',
+] as const;
+
+const COMPLETE_REVENUE_ENGINE = 'Complete Revenue Engine (All 4)';
+
+const SERVICE_OPTIONS = [
+  ...INDIVIDUAL_SERVICES,
+  COMPLETE_REVENUE_ENGINE,
+] as const;
 
 interface FormData {
   fullName: string;
@@ -64,17 +81,67 @@ export const ContactPage: React.FC = () => {
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const servicesDropdownRef = useRef<HTMLDivElement>(null);
+
+  const isAllFourSelected = INDIVIDUAL_SERVICES.every((srv) =>
+    formData.services.includes(srv)
+  );
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        servicesDropdownRef.current &&
+        !servicesDropdownRef.current.contains(event.target as Node)
+      ) {
+        setServicesOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setServicesOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
 
   const toggleService = (serviceName: string) => {
     setFormData((prev) => {
+      if (serviceName === COMPLETE_REVENUE_ENGINE) {
+        const allSelected = INDIVIDUAL_SERVICES.every((srv) =>
+          prev.services.includes(srv)
+        );
+        return {
+          ...prev,
+          services: allSelected ? [] : [...INDIVIDUAL_SERVICES],
+        };
+      }
       const exists = prev.services.includes(serviceName);
+      const next = exists
+        ? prev.services.filter((s) => s !== serviceName)
+        : [...prev.services, serviceName];
       return {
         ...prev,
-        services: exists
-          ? prev.services.filter((s) => s !== serviceName)
-          : [...prev.services, serviceName],
+        services: Array.from(new Set(next)),
       };
     });
+  };
+
+  const removeServiceTag = (e: React.MouseEvent, serviceName: string) => {
+    e.stopPropagation();
+    if (serviceName === COMPLETE_REVENUE_ENGINE) {
+      setFormData((prev) => ({ ...prev, services: [] }));
+      return;
+    }
+    setFormData((prev) => ({
+      ...prev,
+      services: prev.services.filter((s) => s !== serviceName),
+    }));
   };
 
   const handleChange = (
@@ -532,55 +599,150 @@ export const ContactPage: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Field 6: Services You Need (Modular Choice) */}
-                  <div className="contact-field-group">
-                    <label className="contact-field-label">
-                      Services You Need <span className="contact-opt-tag">(Pick one or multiple)</span>
+                  {/* Field 6: Which services are you interested in? (Multi-Select Dropdown) */}
+                  <div className="contact-field-group" ref={servicesDropdownRef}>
+                    <label
+                      htmlFor="services-dropdown-trigger"
+                      className="contact-field-label"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        setServicesOpen((prev) => !prev);
+                      }}
+                    >
+                      Which services are you interested in?
                     </label>
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '8px', marginTop: '6px' }}>
-                      {[
-                        'Field Sales Marketing (FSM)',
-                        'Affiliate Marketing',
-                        'Core Digital Presence (Website, GBP & Social)',
-                        'Influencer Partnerships',
-                        'Complete Revenue Engine (All 4)',
-                      ].map((srv) => {
-                        const isChecked = formData.services.includes(srv);
-                        return (
-                          <div
-                            key={srv}
-                            onClick={() => toggleService(srv)}
-                            style={{
-                              display: 'flex',
-                              alignItems: 'center',
-                              gap: '10px',
-                              padding: '10px 14px',
-                              borderRadius: '8px',
-                              background: isChecked ? 'rgba(217, 165, 46, 0.12)' : 'rgba(36, 33, 42, 0.03)',
-                              border: isChecked ? '1px solid rgba(217, 165, 46, 0.45)' : '1px solid rgba(36, 33, 42, 0.08)',
-                              cursor: 'pointer',
-                              transition: 'all 0.2s ease',
-                            }}
-                          >
-                            {isChecked ? (
-                              <CheckSquare size={17} color="#BA7C3D" />
-                            ) : (
-                              <Square size={17} color="#8C8894" />
-                            )}
-                            <span style={{ fontSize: '0.88rem', fontWeight: isChecked ? 600 : 500, color: '#24212A' }}>
-                              {srv}
+
+                    <div className="contact-multi-dropdown">
+                      <div
+                        role="combobox"
+                        tabIndex={0}
+                        id="services-dropdown-trigger"
+                        className={`contact-multi-trigger ${servicesOpen ? 'is-open' : ''}`}
+                        aria-expanded={servicesOpen}
+                        aria-haspopup="listbox"
+                        aria-controls="services-dropdown-listbox"
+                        onClick={() => setServicesOpen((prev) => !prev)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            setServicesOpen((prev) => !prev);
+                          }
+                        }}
+                      >
+                        <Layers
+                          size={15}
+                          strokeWidth={1.8}
+                          className="contact-multi-left-icon"
+                          aria-hidden="true"
+                        />
+
+                        <div className="contact-multi-value">
+                          {formData.services.length === 0 ? (
+                            <span className="contact-multi-placeholder">
+                              Select your required services
                             </span>
-                          </div>
-                        );
-                      })}
+                          ) : isAllFourSelected ? (
+                            <span className="contact-multi-tag contact-multi-tag-all">
+                              <span>{COMPLETE_REVENUE_ENGINE}</span>
+                              <button
+                                type="button"
+                                aria-label={`Remove ${COMPLETE_REVENUE_ENGINE}`}
+                                className="contact-multi-tag-remove"
+                                onClick={(e) =>
+                                  removeServiceTag(e, COMPLETE_REVENUE_ENGINE)
+                                }
+                              >
+                                <X size={11} strokeWidth={2.5} />
+                              </button>
+                            </span>
+                          ) : (
+                            <div className="contact-multi-tags-wrap">
+                              {formData.services.map((srv) => (
+                                <span key={srv} className="contact-multi-tag">
+                                  <span className="contact-multi-tag-text">{srv}</span>
+                                  <button
+                                    type="button"
+                                    aria-label={`Remove ${srv}`}
+                                    className="contact-multi-tag-remove"
+                                    onClick={(e) => removeServiceTag(e, srv)}
+                                  >
+                                    <X size={11} strokeWidth={2.5} />
+                                  </button>
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+
+                        <div className="contact-multi-right">
+                          {formData.services.length > 0 && (
+                            <span className="contact-multi-count">
+                              {formData.services.length}
+                            </span>
+                          )}
+                          <ChevronDown
+                            size={14}
+                            strokeWidth={2.2}
+                            className={`contact-multi-chevron ${servicesOpen ? 'is-open' : ''}`}
+                            aria-hidden="true"
+                          />
+                        </div>
+                      </div>
+
+                      {servicesOpen && (
+                        <div
+                          id="services-dropdown-listbox"
+                          className="contact-multi-menu"
+                          role="listbox"
+                          aria-multiselectable="true"
+                          aria-label="Which services are you interested in?"
+                        >
+                          {SERVICE_OPTIONS.map((srv) => {
+                            const isChecked =
+                              srv === COMPLETE_REVENUE_ENGINE
+                                ? isAllFourSelected
+                                : formData.services.includes(srv);
+                            return (
+                              <button
+                                key={srv}
+                                type="button"
+                                role="option"
+                                aria-selected={isChecked}
+                                className={`contact-multi-option ${isChecked ? 'is-selected' : ''} ${
+                                  srv === COMPLETE_REVENUE_ENGINE ? 'is-complete-option' : ''
+                                }`}
+                                onClick={() => toggleService(srv)}
+                              >
+                                {isChecked ? (
+                                  <CheckSquare
+                                    size={16}
+                                    className="contact-multi-check is-checked"
+                                    aria-hidden="true"
+                                  />
+                                ) : (
+                                  <Square
+                                    size={16}
+                                    className="contact-multi-check"
+                                    aria-hidden="true"
+                                  />
+                                )}
+                                <span className="contact-multi-option-label">
+                                  {srv}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
                     </div>
-                    <p style={{ margin: '10px 0 0 0', fontSize: '0.8rem', color: '#785A46', lineHeight: 1.4 }}>
+
+                    <p className="contact-affiliate-hint">
                       Want to join as an affiliate partner and earn referral commissions? Register directly at{' '}
-                      <a 
-                        href="https://sbloom.ottobon.in/provider" 
-                        target="_blank" 
+                      <a
+                        href="https://sbloom.ottobon.in/provider"
+                        target="_blank"
                         rel="noopener noreferrer"
-                        style={{ color: '#BA7C3D', fontWeight: 700, textDecoration: 'underline' }}
+                        className="contact-affiliate-link"
                       >
                         sbloom.ottobon.in/provider
                       </a>.

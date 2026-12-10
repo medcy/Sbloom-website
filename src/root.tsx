@@ -9,6 +9,7 @@ import {
 import { Navbar } from "./components/layout/Navbar";
 import { Footer } from "./components/layout/Footer";
 import { BloomTransition } from "./components/common/BloomTransition";
+import { GoldenLotusCursor } from "./components/common/GoldenLotusCursor";
 import "./index.css";
 
 function ScrollToTop() {
@@ -34,6 +35,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <body>
         <ScrollToTop />
         <BloomTransition />
+        <GoldenLotusCursor />
         <div className="app-layout">
           <Navbar />
           <main style={{ flex: 1 }}>

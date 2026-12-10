@@ -1,0 +1,94 @@
+/* Hide default desktop cursor while the custom golden lotus cursor is active */
+html.has-custom-lotus-cursor,
+html.has-custom-lotus-cursor body,
+html.has-custom-lotus-cursor *,
+html.has-custom-lotus-cursor *::before,
+html.has-custom-lotus-cursor *::after {
+  cursor: none !important;
+}
+
+/* Restore native text cursor inside editable text inputs */
+html.has-custom-lotus-cursor input[type="text"],
+html.has-custom-lotus-cursor input[type="email"],
+html.has-custom-lotus-cursor input[type="tel"],
+html.has-custom-lotus-cursor input[type="search"],
+html.has-custom-lotus-cursor input[type="url"],
+html.has-custom-lotus-cursor input[type="password"],
+html.has-custom-lotus-cursor input[type="number"],
+html.has-custom-lotus-cursor input:not([type]),
+html.has-custom-lotus-cursor textarea,
+html.has-custom-lotus-cursor [contenteditable="true"] {
+  cursor: text !important;
+}
+
+.golden-lotus-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 25px;
+  pointer-events: none;
+  z-index: 9999999;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.14s ease;
+}
+
+.golden-lotus-cursor.is-visible {
+  opacity: 1;
+}
+
+.golden-lotus-cursor-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+  /* Align top center petal apex cleanly to the actual pointer hotspot */
+  transform: translate(-50%, -14%) scale(1);
+  transform-origin: 50% 14%;
+  filter:
+    drop-shadow(0 2px 4px rgba(24, 15, 10, 0.34))
+    drop-shadow(0 0 6px rgba(217, 165, 46, 0.32));
+  transition:
+    transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.2s ease;
+}
+
+.golden-lotus-cursor.is-hovering .golden-lotus-cursor-img {
+  transform: translate(-50%, -14%) scale(0.88);
+  filter:
+    drop-shadow(0 2px 5px rgba(24, 15, 10, 0.36))
+    drop-shadow(0 0 10px rgba(217, 165, 46, 0.65));
+}
+
+.golden-lotus-cursor.is-pressed .golden-lotus-cursor-img {
+  transform: translate(-50%, -14%) scale(0.76);
+  filter:
+    drop-shadow(0 1px 3px rgba(24, 15, 10, 0.4))
+    drop-shadow(0 0 12px rgba(217, 165, 46, 0.78));
+}
+
+.golden-lotus-cursor.is-reduced-motion,
+.golden-lotus-cursor.is-reduced-motion .golden-lotus-cursor-img {
+  transition: none;
+}
+
+@media (hover: none) and (pointer: coarse) and (not (any-pointer: fine)) {
+  .golden-lotus-cursor {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .golden-lotus-cursor,
+  .golden-lotus-cursor-img {
+    transition: none !important;
+  }
+
+  .golden-lotus-cursor.is-hovering .golden-lotus-cursor-img,
+  .golden-lotus-cursor.is-pressed .golden-lotus-cursor-img {
+    transform: translate(-50%, -14%) scale(1);
+  }
+}

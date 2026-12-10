@@ -5,7 +5,6 @@ import { HeroFloatingIcons } from '../components/home/HeroFloatingIcons';
 import { HeroSubtleCurves } from '../components/home/HeroSubtleCurves';
 import { ModularServicesExplorer } from '../components/home/ModularServicesExplorer';
 import { FsmVsAdvisorComparison } from '../components/home/FsmVsAdvisorComparison';
-import { DualPathCards } from '../components/home/DualPathCards';
 import { HomePricingSection } from '../components/home/HomePricingSection';
 import { ClientLogoMarquee } from '../components/home/ClientLogoMarquee';
 import { WhyBetter } from '../components/home/WhyBetter';
@@ -112,19 +111,16 @@ export const HomePage: React.FC = () => {
         {/* SECTION 3 - FSM vs. Advisor Comparison (Inside Your Team vs. Outside in the Market) */}
         <FsmVsAdvisorComparison />
 
-        {/* SECTION 4 - Dual Paths (Grow My Business vs. Earn as an Advisor) */}
-        <DualPathCards />
-
-        {/* SECTION 5: Why S-Bloom is Best Out of All Digital Marketing Agencies */}
+        {/* SECTION 4: Why S-Bloom is Best Out of All Digital Marketing Agencies */}
         <WhyBetter />
 
-        {/* SECTION 6 - Simple Plans. Real Business Growth (Pricing) */}
+        {/* SECTION 5 - Simple Plans. Real Business Growth (Pricing) */}
         <HomePricingSection />
 
-        {/* SECTION 7 - Trusted Clients Logo Cloud (3 Alternating Scrolling Lines) */}
+        {/* SECTION 6 - Trusted Clients Logo Cloud (3 Alternating Scrolling Lines) */}
         <ClientLogoMarquee />
 
-        {/* SECTION 8 - Final CTA */}
+        {/* SECTION 7 - Final CTA */}
         <section className="home-final-cta-section">
           <div className="container">
             <ScrollReveal delay={0}>

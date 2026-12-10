@@ -1,7 +1,6 @@
 /* ==========================================================================
-   CLIENT LOGO MARQUEE COMPONENT (3-ROW ALTERNATING SCROLL)
+   CLIENT LOGO MARQUEE COMPONENT (SINGLE-ROW CONTINUOUS SCROLL)
    S-BLOOM Luxury Palette (Champagne Gold, Ivory, Warm Mocha)
-   Refined spacing: 80-100px top space, 48-64px row gaps, 1440px container
    ========================================================================== */
 
 .client-logo-marquee-section {
@@ -87,8 +86,7 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 52px;
-  padding: 8px 0;
+  padding: 12px 0;
   width: 100%;
 }
 
@@ -127,12 +125,14 @@
   width: 100%;
   overflow: hidden;
   display: flex;
+  flex-wrap: nowrap;
   user-select: none;
 }
 
 .logo-marquee-track {
   display: flex;
-  gap: 64px;
+  flex-wrap: nowrap;
+  gap: 0;
   width: max-content;
   will-change: transform;
 }
@@ -144,22 +144,16 @@
 
 .logo-marquee-group {
   display: flex;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 64px;
+  gap: 56px;
+  padding-right: 56px;
   flex-shrink: 0;
 }
 
-/* Smooth organic pacing */
-.logo-marquee-track.speed-normal {
-  animation-duration: 32s;
-}
-
-.logo-marquee-track.speed-fast {
-  animation-duration: 26s;
-}
-
-.logo-marquee-track.speed-slow {
-  animation-duration: 38s;
+/* Smooth medium-speed continuous pacing */
+.logo-marquee-track.speed-medium {
+  animation-duration: 36s;
 }
 
 /* Direction: Left to Right (LTR) */
@@ -202,9 +196,9 @@
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
-  padding: 6px 18px;
-  height: 56px;
-  min-width: 120px;
+  padding: 6px 14px;
+  height: 68px;
+  min-width: 110px;
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -224,14 +218,13 @@
 
 .client-marquee-img,
 .logo-card-img {
-  max-height: 44px;
-  max-width: 155px;
+  max-height: 52px;
+  max-width: 165px;
   width: auto;
+  height: auto;
   object-fit: contain;
   display: block;
-  mix-blend-mode: multiply;
   opacity: 1;
-  filter: contrast(1.04) saturate(1.02);
   transition: transform 0.25s ease;
 }
 
@@ -277,23 +270,23 @@
   }
 
   .logo-marquee-wrapper {
-    gap: 40px;
+    padding: 8px 0;
   }
 
-  .logo-marquee-track,
   .logo-marquee-group {
     gap: 44px;
+    padding-right: 44px;
   }
 
   .logo-item {
-    height: 48px;
-    min-width: 100px;
-    padding: 4px 12px;
+    height: 58px;
+    min-width: 96px;
+    padding: 4px 10px;
   }
 
   .client-marquee-img {
-    max-height: 38px;
-    max-width: 130px;
+    max-height: 44px;
+    max-width: 140px;
   }
 }
 
@@ -315,23 +308,23 @@
   }
 
   .logo-marquee-wrapper {
-    gap: 32px;
+    padding: 6px 0;
   }
 
-  .logo-marquee-track,
   .logo-marquee-group {
     gap: 36px;
+    padding-right: 36px;
   }
 
   .logo-item {
-    height: 42px;
-    min-width: 80px;
+    height: 50px;
+    min-width: 84px;
     padding: 2px 8px;
   }
 
   .client-marquee-img {
-    max-height: 32px;
-    max-width: 110px;
+    max-height: 38px;
+    max-width: 120px;
   }
 
   .client-logo-bottom-note {
@@ -339,5 +332,21 @@
     font-size: 0.74rem;
     padding: 0 12px;
     text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-marquee-row {
+    overflow-x: auto;
+  }
+
+  .logo-marquee-row.dir-rtl .logo-marquee-track,
+  .logo-marquee-row.dir-ltr .logo-marquee-track {
+    animation: none;
+    transform: none;
+  }
+
+  .logo-marquee-group-clone {
+    display: none;
   }
 }

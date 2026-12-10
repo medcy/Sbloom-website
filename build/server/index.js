@@ -5,7 +5,7 @@ import { isbot } from "isbot";
 import { renderToPipeableStream } from "react-dom/server";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { createContext, useCallback, useEffect, useRef, useState } from "react";
-import { AlertCircle, ArrowLeft, ArrowRight, Award, BarChart3, BookOpen, Bot, Briefcase, Building2, Calendar, Camera, Check, CheckCircle2, CheckSquare, ChevronDown, ChevronUp, Code2, Coins, Compass, Crown, FileText, Film, Gift, Globe, Globe2, GraduationCap, Handshake, Heart, Image, LayoutGrid, Lightbulb, Link2, Mail, MapPin, Megaphone, Menu, MessageCircle, MessageSquare, Monitor, MonitorSmartphone, Palette, PenTool, Phone, PhoneCall, Play, Rocket, Search, ShieldCheck, Smartphone, Sparkles, Square, Star, Target, TrendingUp, User, UserCheck, UserPlus, Users, Users2, Volume2, VolumeX, Wallet, X, Zap } from "lucide-react";
+import { AlertCircle, ArrowLeft, ArrowRight, Award, BarChart3, BookOpen, Bot, Briefcase, Building2, Calendar, Camera, Check, CheckCircle2, CheckSquare, ChevronDown, ChevronUp, Code2, Coins, Compass, Cpu, Crown, Factory, FileText, Film, Gift, Globe, Globe2, GraduationCap, Handshake, Heart, HeartPulse, Image, Layers, LayoutGrid, Lightbulb, Link2, Mail, MapPin, Megaphone, Menu, MessageCircle, MessageSquare, Monitor, MonitorSmartphone, Palette, PenTool, Phone, PhoneCall, Play, Rocket, Search, ShieldCheck, ShoppingBag, Smartphone, Sparkles, Square, Star, Target, TrendingUp, User, UserCheck, UserPlus, Users, Users2, UtensilsCrossed, Volume2, VolumeX, Wallet, X, Zap } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 // \0rolldown/runtime.js
 var __defProp = Object.defineProperty;
@@ -67,15 +67,92 @@ function handleRequest(request, responseStatusCode, responseHeaders, routerConte
 var Navbar = () => {
 	const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 	const [dropdownOpen, setDropdownOpen] = useState(false);
+	const [isScrolled, setIsScrolled] = useState(false);
 	const location = useLocation();
+	const navRef = useRef(null);
+	useEffect(() => {
+		const handleScroll = () => {
+			setIsScrolled(window.scrollY > 12);
+		};
+		handleScroll();
+		window.addEventListener("scroll", handleScroll, { passive: true });
+		return () => window.removeEventListener("scroll", handleScroll);
+	}, []);
+	useEffect(() => {
+		setMobileMenuOpen(false);
+		setDropdownOpen(false);
+	}, [location.pathname]);
+	useEffect(() => {
+		const handleKeyDown = (e) => {
+			if (e.key === "Escape") {
+				setMobileMenuOpen(false);
+				setDropdownOpen(false);
+			}
+		};
+		const handleClickOutside = (e) => {
+			if (navRef.current && !navRef.current.contains(e.target)) {
+				setMobileMenuOpen(false);
+				setDropdownOpen(false);
+			}
+		};
+		document.addEventListener("keydown", handleKeyDown);
+		document.addEventListener("mousedown", handleClickOutside);
+		return () => {
+			document.removeEventListener("keydown", handleKeyDown);
+			document.removeEventListener("mousedown", handleClickOutside);
+		};
+	}, []);
 	const handleMobileClick = () => {
 		setMobileMenuOpen(false);
 		setDropdownOpen(false);
 	};
+	const industryExamples = [
+		{
+			name: "Healthcare",
+			href: "/industries/healthcare",
+			icon: HeartPulse
+		},
+		{
+			name: "Education",
+			href: "/industries/education",
+			icon: GraduationCap
+		},
+		{
+			name: "Real Estate & Construction",
+			href: "/contact",
+			icon: Building2
+		},
+		{
+			name: "Retail & E-commerce",
+			href: "/contact",
+			icon: ShoppingBag
+		},
+		{
+			name: "Hospitality",
+			href: "/contact",
+			icon: UtensilsCrossed
+		},
+		{
+			name: "Professional Services",
+			href: "/industries/professional-services",
+			icon: Briefcase
+		},
+		{
+			name: "Manufacturing",
+			href: "/contact",
+			icon: Factory
+		},
+		{
+			name: "Technology",
+			href: "/contact",
+			icon: Cpu
+		}
+	];
 	return /* @__PURE__ */ jsx("header", {
-		className: "navbar",
+		ref: navRef,
+		className: `navbar ${isScrolled ? "navbar-scrolled" : ""}`,
 		children: /* @__PURE__ */ jsxs("div", {
-			className: "container nav-container",
+			className: "nav-container",
 			children: [
 				/* @__PURE__ */ jsx(Link, {
 					to: "/",
@@ -88,140 +165,182 @@ var Navbar = () => {
 						className: "navbar-logo-img"
 					})
 				}),
-				/* @__PURE__ */ jsx("nav", { children: /* @__PURE__ */ jsxs("ul", {
-					className: `nav-links ${mobileMenuOpen ? "mobile-open" : ""}`,
-					children: [
-						/* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx(Link, {
-							to: "/",
-							className: `nav-link ${location.pathname === "/" ? "active" : ""}`,
-							"aria-current": location.pathname === "/" ? "page" : void 0,
-							onClick: handleMobileClick,
-							children: "Home"
-						}) }),
-						/* @__PURE__ */ jsxs("li", {
-							className: "nav-dropdown-wrapper",
-							onMouseEnter: () => !mobileMenuOpen && setDropdownOpen(true),
-							onMouseLeave: () => !mobileMenuOpen && setDropdownOpen(false),
-							children: [/* @__PURE__ */ jsxs("button", {
-								className: `nav-link nav-dropdown-btn ${location.pathname.includes("/industries") ? "active" : ""}`,
-								onClick: () => mobileMenuOpen && setDropdownOpen(!dropdownOpen),
-								children: ["Industries ", /* @__PURE__ */ jsx(ChevronDown, {
-									size: 16,
-									className: `dropdown-chevron ${dropdownOpen ? "rotated" : ""}`
-								})]
-							}), /* @__PURE__ */ jsx(AnimatePresence, { children: dropdownOpen && /* @__PURE__ */ jsx(motion.div, {
-								initial: {
-									opacity: 0,
-									y: 10
-								},
-								animate: {
-									opacity: 1,
-									y: 0
-								},
-								exit: {
-									opacity: 0,
-									y: 5
-								},
-								transition: { duration: .2 },
-								className: "nav-dropdown",
-								style: mobileMenuOpen ? {
-									transform: "none",
-									left: 0
-								} : {
-									transform: "translateX(-50%)",
-									left: "50%"
-								},
-								children: [
-									{
-										name: "Education",
-										href: "/industries/education"
+				/* @__PURE__ */ jsx("nav", {
+					className: "nav-main",
+					"aria-label": "Primary Navigation",
+					children: /* @__PURE__ */ jsxs("ul", {
+						className: `nav-links ${mobileMenuOpen ? "mobile-open" : ""}`,
+						children: [
+							/* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx(Link, {
+								to: "/",
+								className: `nav-link ${location.pathname === "/" ? "active" : ""}`,
+								"aria-current": location.pathname === "/" ? "page" : void 0,
+								onClick: handleMobileClick,
+								children: "Home"
+							}) }),
+							/* @__PURE__ */ jsxs("li", {
+								className: "nav-dropdown-wrapper",
+								onMouseEnter: () => !mobileMenuOpen && setDropdownOpen(true),
+								onMouseLeave: () => !mobileMenuOpen && setDropdownOpen(false),
+								children: [/* @__PURE__ */ jsxs("button", {
+									type: "button",
+									className: `nav-link nav-dropdown-btn ${location.pathname.includes("/industries") ? "active" : ""}`,
+									"aria-expanded": dropdownOpen,
+									"aria-haspopup": "true",
+									onClick: () => setDropdownOpen((prev) => !prev),
+									children: ["Who We Help ", /* @__PURE__ */ jsx(ChevronDown, {
+										size: 15,
+										className: `dropdown-chevron ${dropdownOpen ? "rotated" : ""}`
+									})]
+								}), /* @__PURE__ */ jsx(AnimatePresence, { children: dropdownOpen && /* @__PURE__ */ jsxs(motion.div, {
+									initial: {
+										opacity: 0,
+										y: 8
 									},
-									{
-										name: "Healthcare",
-										href: "/industries/healthcare"
+									animate: {
+										opacity: 1,
+										y: 0
 									},
-									{
-										name: "Professional Services",
-										href: "/industries/professional-services"
-									}
-								].map((ind) => /* @__PURE__ */ jsx(Link, {
-									to: ind.href,
-									className: `dropdown-item ${location.pathname === ind.href ? "active" : ""}`,
-									"aria-current": location.pathname === ind.href ? "page" : void 0,
+									exit: {
+										opacity: 0,
+										y: 4
+									},
+									transition: {
+										duration: .18,
+										ease: "easeOut"
+									},
+									className: "nav-dropdown nav-mega-menu",
+									role: "region",
+									"aria-label": "Who We Help",
+									children: [
+										/* @__PURE__ */ jsxs("div", {
+											className: "nav-mega-intro",
+											children: [
+												/* @__PURE__ */ jsx("span", {
+													className: "nav-mega-eyebrow",
+													children: "WHO WE HELP"
+												}),
+												/* @__PURE__ */ jsx("h3", {
+													className: "nav-mega-headline",
+													children: "Growth for Every Industry."
+												}),
+												/* @__PURE__ */ jsx("p", {
+													className: "nav-mega-desc",
+													children: "We help businesses of all sizes and across all sectors attract customers, strengthen their digital presence, and generate more revenue."
+												})
+											]
+										}),
+										/* @__PURE__ */ jsxs("div", {
+											className: "nav-mega-industries",
+											children: [/* @__PURE__ */ jsx("span", {
+												className: "nav-mega-grid-label",
+												children: "Example sectors we serve"
+											}), /* @__PURE__ */ jsx("div", {
+												className: "nav-mega-grid",
+												children: industryExamples.map((ind) => {
+													const IconComp = ind.icon;
+													const isCurrent = ind.href.startsWith("/industries") && location.pathname === ind.href;
+													return /* @__PURE__ */ jsxs(Link, {
+														to: ind.href,
+														className: `nav-mega-item ${isCurrent ? "active" : ""}`,
+														"aria-current": isCurrent ? "page" : void 0,
+														onClick: handleMobileClick,
+														children: [/* @__PURE__ */ jsx(IconComp, {
+															size: 15,
+															strokeWidth: 2,
+															className: "nav-mega-item-icon",
+															"aria-hidden": "true"
+														}), /* @__PURE__ */ jsx("span", {
+															className: "nav-mega-item-name",
+															children: ind.name
+														})]
+													}, ind.name);
+												})
+											})]
+										}),
+										/* @__PURE__ */ jsxs("div", {
+											className: "nav-mega-footer",
+											children: [/* @__PURE__ */ jsxs("div", {
+												className: "nav-mega-footer-text",
+												children: [/* @__PURE__ */ jsx("div", {
+													className: "nav-mega-footer-title",
+													children: "Your industry isn't listed? We can still help."
+												}), /* @__PURE__ */ jsx("div", {
+													className: "nav-mega-footer-sub",
+													children: "Let's discuss your business growth."
+												})]
+											}), /* @__PURE__ */ jsxs(Link, {
+												to: "/contact",
+												className: "nav-mega-cta",
+												onClick: handleMobileClick,
+												children: [/* @__PURE__ */ jsx("span", { children: "Talk to sBLOOM" }), /* @__PURE__ */ jsx(ArrowRight, {
+													size: 14,
+													strokeWidth: 2.4,
+													"aria-hidden": "true"
+												})]
+											})]
+										})
+									]
+								}) })]
+							}),
+							/* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx(Link, {
+								to: "/solutions",
+								className: `nav-link ${location.pathname.includes("/solutions") ? "active" : ""}`,
+								"aria-current": location.pathname === "/solutions" ? "page" : void 0,
+								onClick: handleMobileClick,
+								children: "Solutions"
+							}) }),
+							/* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx(Link, {
+								to: "/how-it-works",
+								className: `nav-link ${location.pathname === "/how-it-works" ? "active" : ""}`,
+								"aria-current": location.pathname === "/how-it-works" ? "page" : void 0,
+								onClick: handleMobileClick,
+								children: "How It Works"
+							}) }),
+							/* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx(Link, {
+								to: "/about",
+								className: `nav-link ${location.pathname === "/about" ? "active" : ""}`,
+								"aria-current": location.pathname === "/about" ? "page" : void 0,
+								onClick: handleMobileClick,
+								children: "About"
+							}) }),
+							/* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx(Link, {
+								to: "/proof-of-work",
+								className: `nav-link ${location.pathname === "/proof-of-work" ? "active" : ""}`,
+								"aria-current": location.pathname === "/proof-of-work" ? "page" : void 0,
+								onClick: handleMobileClick,
+								children: "Proof of Work"
+							}) }),
+							/* @__PURE__ */ jsx("li", {
+								className: "nav-workspace-item",
+								children: /* @__PURE__ */ jsx("a", {
+									href: "https://sbloom.ottobon.in/provider",
+									className: "nav-link nav-affiliate-link",
+									target: "_blank",
+									rel: "noopener noreferrer",
 									onClick: handleMobileClick,
-									children: /* @__PURE__ */ jsx("span", {
-										className: "dropdown-item-title",
-										children: ind.name
-									})
-								}, ind.name))
-							}) })]
-						}),
-						/* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx(Link, {
-							to: "/solutions",
-							className: `nav-link ${location.pathname.includes("/solutions") ? "active" : ""}`,
-							"aria-current": location.pathname === "/solutions" ? "page" : void 0,
-							onClick: handleMobileClick,
-							children: "Solutions"
-						}) }),
-						/* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx(Link, {
-							to: "/how-it-works",
-							className: `nav-link ${location.pathname === "/how-it-works" ? "active" : ""}`,
-							"aria-current": location.pathname === "/how-it-works" ? "page" : void 0,
-							onClick: handleMobileClick,
-							children: "How It Works"
-						}) }),
-						/* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx(Link, {
-							to: "/about",
-							className: `nav-link ${location.pathname === "/about" ? "active" : ""}`,
-							"aria-current": location.pathname === "/about" ? "page" : void 0,
-							onClick: handleMobileClick,
-							children: "About"
-						}) }),
-						/* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx(Link, {
-							to: "/proof-of-work",
-							className: `nav-link ${location.pathname === "/proof-of-work" ? "active" : ""}`,
-							"aria-current": location.pathname === "/proof-of-work" ? "page" : void 0,
-							onClick: handleMobileClick,
-							children: "Proof of Work"
-						}) }),
-						/* @__PURE__ */ jsx("li", {
-							className: "nav-workspace-item",
-							style: {
-								marginLeft: "10px",
-								borderLeft: "1px solid rgba(229, 169, 60, 0.25)",
-								paddingLeft: "16px"
-							},
-							children: /* @__PURE__ */ jsx("a", {
-								href: "https://sbloom.ottobon.in/provider",
-								className: "nav-link",
-								target: "_blank",
-								rel: "noopener noreferrer",
-								style: {
-									fontSize: "0.78rem",
-									textTransform: "uppercase",
-									letterSpacing: "0.8px",
-									color: "#D9A52E"
-								},
-								onClick: handleMobileClick,
-								children: "Affiliate Marketing"
+									children: "Affiliate Marketing"
+								})
+							}),
+							/* @__PURE__ */ jsx("li", {
+								className: "nav-cta-item",
+								children: /* @__PURE__ */ jsx(Link, {
+									to: "/contact",
+									className: "btn btn-primary btn-nav",
+									onClick: handleMobileClick,
+									children: "Talk to sBLOOM"
+								})
 							})
-						}),
-						/* @__PURE__ */ jsx("li", {
-							className: "nav-cta-item",
-							children: /* @__PURE__ */ jsx(Link, {
-								to: "/contact",
-								className: "btn btn-primary btn-nav",
-								onClick: handleMobileClick,
-								children: "Talk to sBLOOM"
-							})
-						})
-					]
-				}) }),
+						]
+					})
+				}),
 				/* @__PURE__ */ jsx("button", {
+					type: "button",
 					className: "mobile-toggle",
-					onClick: () => setMobileMenuOpen(!mobileMenuOpen),
+					onClick: () => setMobileMenuOpen((prev) => !prev),
 					"aria-label": "Toggle navigation menu",
-					children: mobileMenuOpen ? /* @__PURE__ */ jsx(X, { size: 24 }) : /* @__PURE__ */ jsx(Menu, { size: 24 })
+					"aria-expanded": mobileMenuOpen,
+					children: mobileMenuOpen ? /* @__PURE__ */ jsx(X, { size: 22 }) : /* @__PURE__ */ jsx(Menu, { size: 22 })
 				})
 			]
 		})
@@ -855,6 +974,242 @@ var BloomTransition = () => {
 		})
 	});
 };
+// src/components/common/GoldenLotusCursor.tsx
+var INTERACTIVE_SELECTOR = [
+	"a",
+	"button",
+	"[role=\"button\"]",
+	"[role=\"tab\"]",
+	"select",
+	"label",
+	"summary",
+	"input[type=\"button\"]",
+	"input[type=\"submit\"]",
+	"input[type=\"reset\"]",
+	"input[type=\"checkbox\"]",
+	"input[type=\"radio\"]",
+	".logo-item",
+	".sol-promote-video-box"
+].join(", ");
+var TEXT_INPUT_SELECTOR = [
+	"input[type=\"text\"]",
+	"input[type=\"email\"]",
+	"input[type=\"tel\"]",
+	"input[type=\"search\"]",
+	"input[type=\"url\"]",
+	"input[type=\"password\"]",
+	"input[type=\"number\"]",
+	"input:not([type])",
+	"textarea",
+	"[contenteditable=\"true\"]"
+].join(", ");
+var LOTUS_CURSOR_SRC = "/images/golden-lotus-cursor.png?v=gold";
+var GoldenLotusCursor = () => {
+	const [isEnabled, setIsEnabled] = useState(false);
+	const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+	const [isImageReady, setIsImageReady] = useState(false);
+	const [hasLoadError, setHasLoadError] = useState(false);
+	const [isVisible, setIsVisible] = useState(false);
+	const [isHovering, setIsHovering] = useState(false);
+	const [isPressed, setIsPressed] = useState(false);
+	const [isTextField, setIsTextField] = useState(false);
+	const cursorRef = useRef(null);
+	const imgRef = useRef(null);
+	const isEnabledRef = useRef(false);
+	const prefersReducedMotionRef = useRef(false);
+	const targetPos = useRef({
+		x: -100,
+		y: -100
+	});
+	const currentPos = useRef({
+		x: -100,
+		y: -100
+	});
+	const hasSnapped = useRef(false);
+	const rafId = useRef(null);
+	useEffect(() => {
+		isEnabledRef.current = isEnabled;
+	}, [isEnabled]);
+	useEffect(() => {
+		prefersReducedMotionRef.current = prefersReducedMotion;
+	}, [prefersReducedMotion]);
+	useEffect(() => {
+		if (typeof window === "undefined") return;
+		const anyFineMq = window.matchMedia("(any-pointer: fine)");
+		const fineMq = window.matchMedia("(pointer: fine)");
+		const motionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+		const updateAvailability = () => {
+			const hasFinePointer = anyFineMq.matches || fineMq.matches;
+			setPrefersReducedMotion(motionMq.matches);
+			const active = hasFinePointer && !hasLoadError;
+			setIsEnabled(active);
+			if (!active) {
+				setIsVisible(false);
+				hasSnapped.current = false;
+			}
+		};
+		updateAvailability();
+		anyFineMq.addEventListener("change", updateAvailability);
+		fineMq.addEventListener("change", updateAvailability);
+		motionMq.addEventListener("change", updateAvailability);
+		return () => {
+			anyFineMq.removeEventListener("change", updateAvailability);
+			fineMq.removeEventListener("change", updateAvailability);
+			motionMq.removeEventListener("change", updateAvailability);
+		};
+	}, [hasLoadError]);
+	useEffect(() => {
+		if (typeof window === "undefined" || hasLoadError) return;
+		const imgEl = imgRef.current;
+		if (imgEl && imgEl.complete) {
+			if (imgEl.naturalWidth > 0) setIsImageReady(true);
+			else {
+				setHasLoadError(true);
+				setIsImageReady(false);
+			}
+			return;
+		}
+		const preloader = new window.Image();
+		preloader.onload = () => setIsImageReady(true);
+		preloader.onerror = () => {
+			setHasLoadError(true);
+			setIsImageReady(false);
+		};
+		preloader.src = LOTUS_CURSOR_SRC;
+	}, [isEnabled, hasLoadError]);
+	useEffect(() => {
+		if (typeof document === "undefined") return;
+		const root = document.documentElement;
+		const body = document.body;
+		if (isEnabled && isImageReady && !hasLoadError) {
+			root.classList.add("has-custom-lotus-cursor");
+			body === null || body === void 0 || body.classList.add("has-custom-lotus-cursor");
+		} else {
+			root.classList.remove("has-custom-lotus-cursor");
+			body === null || body === void 0 || body.classList.remove("has-custom-lotus-cursor");
+		}
+		return () => {
+			root.classList.remove("has-custom-lotus-cursor");
+			body === null || body === void 0 || body.classList.remove("has-custom-lotus-cursor");
+		};
+	}, [
+		isEnabled,
+		isImageReady,
+		hasLoadError
+	]);
+	useEffect(() => {
+		if (isEnabled && hasSnapped.current && cursorRef.current) cursorRef.current.style.transform = `translate3d(${currentPos.current.x}px, ${currentPos.current.y}px, 0)`;
+	}, [isEnabled, isVisible]);
+	useEffect(() => {
+		if (typeof window === "undefined" || hasLoadError) return;
+		const tick = () => {
+			const dx = targetPos.current.x - currentPos.current.x;
+			const dy = targetPos.current.y - currentPos.current.y;
+			currentPos.current.x += dx * .52;
+			currentPos.current.y += dy * .52;
+			if (cursorRef.current) cursorRef.current.style.transform = `translate3d(${currentPos.current.x}px, ${currentPos.current.y}px, 0)`;
+			if (Math.abs(dx) > .1 || Math.abs(dy) > .1) rafId.current = window.requestAnimationFrame(tick);
+			else {
+				currentPos.current.x = targetPos.current.x;
+				currentPos.current.y = targetPos.current.y;
+				if (cursorRef.current) cursorRef.current.style.transform = `translate3d(${currentPos.current.x}px, ${currentPos.current.y}px, 0)`;
+				rafId.current = null;
+			}
+		};
+		const scheduleTick = () => {
+			if (rafId.current === null) rafId.current = window.requestAnimationFrame(tick);
+		};
+		const updatePosition = (clientX, clientY, rawTarget) => {
+			targetPos.current.x = clientX;
+			targetPos.current.y = clientY;
+			if (prefersReducedMotionRef.current || !hasSnapped.current) {
+				currentPos.current.x = clientX;
+				currentPos.current.y = clientY;
+				hasSnapped.current = true;
+				if (cursorRef.current) cursorRef.current.style.transform = `translate3d(${clientX}px, ${clientY}px, 0)`;
+			} else scheduleTick();
+			setIsVisible(true);
+			const el = rawTarget instanceof Element ? rawTarget : rawTarget === null || rawTarget === void 0 ? void 0 : rawTarget.parentElement;
+			const overTextField = Boolean(el === null || el === void 0 ? void 0 : el.closest(TEXT_INPUT_SELECTOR));
+			setIsTextField(overTextField);
+			setIsHovering(!overTextField && Boolean(el === null || el === void 0 ? void 0 : el.closest(INTERACTIVE_SELECTOR)));
+		};
+		const handlePointerMove = (e) => {
+			if (e.pointerType === "touch") {
+				isEnabledRef.current = false;
+				setIsEnabled(false);
+				setIsVisible(false);
+				hasSnapped.current = false;
+				return;
+			}
+			if (!isEnabledRef.current) {
+				isEnabledRef.current = true;
+				setIsEnabled(true);
+			}
+			updatePosition(e.clientX, e.clientY, e.target);
+		};
+		const handleMouseMove = (e) => {
+			if (!isEnabledRef.current) return;
+			updatePosition(e.clientX, e.clientY, e.target);
+		};
+		const handleMouseDown = (e) => {
+			if (e.button === 0) setIsPressed(true);
+		};
+		const handleMouseUp = () => setIsPressed(false);
+		const handleMouseLeave = () => {
+			setIsVisible(false);
+			setIsPressed(false);
+			setIsHovering(false);
+			setIsTextField(false);
+			hasSnapped.current = false;
+		};
+		window.addEventListener("pointermove", handlePointerMove, { passive: true });
+		window.addEventListener("mousemove", handleMouseMove, { passive: true });
+		document.addEventListener("mouseenter", handleMouseMove, { passive: true });
+		window.addEventListener("mousedown", handleMouseDown, { passive: true });
+		window.addEventListener("mouseup", handleMouseUp, { passive: true });
+		document.addEventListener("mouseleave", handleMouseLeave);
+		window.addEventListener("blur", handleMouseLeave);
+		return () => {
+			window.removeEventListener("pointermove", handlePointerMove);
+			window.removeEventListener("mousemove", handleMouseMove);
+			document.removeEventListener("mouseenter", handleMouseMove);
+			window.removeEventListener("mousedown", handleMouseDown);
+			window.removeEventListener("mouseup", handleMouseUp);
+			document.removeEventListener("mouseleave", handleMouseLeave);
+			window.removeEventListener("blur", handleMouseLeave);
+			if (rafId.current !== null) {
+				window.cancelAnimationFrame(rafId.current);
+				rafId.current = null;
+			}
+		};
+	}, [hasLoadError]);
+	if (!isEnabled || hasLoadError) return null;
+	const stateClasses = [
+		"golden-lotus-cursor",
+		isVisible && isImageReady && !isTextField ? "is-visible" : "",
+		isHovering ? "is-hovering" : "",
+		isPressed ? "is-pressed" : "",
+		prefersReducedMotion ? "is-reduced-motion" : ""
+	].filter(Boolean).join(" ");
+	return /* @__PURE__ */ jsx("div", {
+		ref: cursorRef,
+		className: stateClasses,
+		"aria-hidden": "true",
+		children: /* @__PURE__ */ jsx("img", {
+			ref: imgRef,
+			src: LOTUS_CURSOR_SRC,
+			alt: "",
+			className: "golden-lotus-cursor-img",
+			draggable: false,
+			onLoad: () => setIsImageReady(true),
+			onError: () => {
+				setHasLoadError(true);
+				setIsImageReady(false);
+			}
+		})
+	});
+};
 // src/root.tsx
 var root_exports = /* @__PURE__ */ __exportAll({
 	Layout: () => Layout,
@@ -881,6 +1236,7 @@ function Layout({ children }) {
 		] }), /* @__PURE__ */ jsxs("body", { children: [
 			/* @__PURE__ */ jsx(ScrollToTop, {}),
 			/* @__PURE__ */ jsx(BloomTransition, {}),
+			/* @__PURE__ */ jsx(GoldenLotusCursor, {}),
 			/* @__PURE__ */ jsxs("div", {
 				className: "app-layout",
 				children: [
@@ -2326,35 +2682,35 @@ var HeroSubtleCurves = () => {
 // src/data/contentData.ts
 var MODULAR_SERVICES = [
 	{
-		id: "fsm",
+		id: "digital",
 		num: "01",
-		name: "Field Sales Marketing (FSM)",
-		shortLabel: "Field Sales (FSM)",
-		category: "In-Person · Internal Team Support",
-		environment: "In-Person",
+		name: "Core Digital Presence (Website, Google & Social)",
+		shortLabel: "Website & Google",
+		category: "Digital · Internal Conversion Assets",
+		environment: "Digital",
 		source: "Internal",
-		tagline: "We help your internal sales team close more deals on the ground.",
-		forWho: "Businesses that already have sales staff or field representatives, but aren’t getting enough closed deals.",
+		tagline: "Turn people searching for your services into paying customers.",
+		forWho: "Businesses losing customers because their online presence looks outdated or doesn’t show up when people search for them.",
 		howWeHelp: [
 			{
-				title: "Field Pitching & Objection Handling",
-				description: "We train your internal team with battle-tested pitch decks, clear presentation scripts, and confidence in handling tough client questions."
+				title: "High-Conversion Website",
+				description: "Not a slow, bloated brochure. A clean, rapid website engineered for one goal: getting visitors to call, WhatsApp, or book a consultation immediately."
 			},
 			{
-				title: "Daily Outreach & Target Planning",
-				description: "We build structured daily outreach schedules, target account lists, and clear field execution playbooks for your reps."
+				title: "Google Business Profile (Map Pack Top 3)",
+				description: "We optimize and manage your Google profile to rank in the Top 3 on Google Maps when locals search for your services."
 			},
 			{
-				title: "Performance Commission Incentives",
-				description: "We set up transparent commission and incentive models so your staff is self-motivated to go out and close more business."
+				title: "Active Social Media Authority",
+				description: "Credible, consistent profiles that showcase patient/student proof, address doubts, and validate your reputation before they call."
 			}
 		],
-		revenueImpact: "Your existing sales staff stops waiting for inquiries and actively brings in paying clients every single week.",
+		revenueImpact: "Whenever someone searches for what you do, they find you first, trust your reputation, and contact your business right away.",
 		deliverables: [
-			"Sales Team Field Training & Pitch Coaching",
-			"Daily Outreach Playbooks & Territory Targets",
-			"Objection Handling & Closing Scripts",
-			"Commission & Performance Incentive Structure"
+			"Conversion-Optimized High-Speed Website",
+			"Google Business Profile (GBP) Local SEO & Reviews",
+			"Social Media Profiles & Trust Nurturing",
+			"Direct WhatsApp & Call Lead Funnels"
 		]
 	},
 	{
@@ -2390,40 +2746,8 @@ var MODULAR_SERVICES = [
 		]
 	},
 	{
-		id: "digital",
-		num: "03",
-		name: "Core Digital Presence (Website, Google & Social)",
-		shortLabel: "Website & Google",
-		category: "Digital · Internal Conversion Assets",
-		environment: "Digital",
-		source: "Internal",
-		tagline: "Turn people searching for your services into paying customers.",
-		forWho: "Businesses losing customers because their online presence looks outdated or doesn’t show up when people search for them.",
-		howWeHelp: [
-			{
-				title: "High-Conversion Website",
-				description: "Not a slow, bloated brochure. A clean, rapid website engineered for one goal: getting visitors to call, WhatsApp, or book a consultation immediately."
-			},
-			{
-				title: "Google Business Profile (Map Pack Top 3)",
-				description: "We optimize and manage your Google profile to rank in the Top 3 on Google Maps when locals search for your services."
-			},
-			{
-				title: "Active Social Media Authority",
-				description: "Credible, consistent profiles that showcase patient/student proof, address doubts, and validate your reputation before they call."
-			}
-		],
-		revenueImpact: "Whenever someone searches for what you do, they find you first, trust your reputation, and contact your business right away.",
-		deliverables: [
-			"Conversion-Optimized High-Speed Website",
-			"Google Business Profile (GBP) Local SEO & Reviews",
-			"Social Media Profiles & Trust Nurturing",
-			"Direct WhatsApp & Call Lead Funnels"
-		]
-	},
-	{
 		id: "influencers",
-		num: "04",
+		num: "03",
 		name: "Influencer Partnerships",
 		shortLabel: "Influencer Reach",
 		category: "Digital · External Creator Amplification",
@@ -2452,11 +2776,43 @@ var MODULAR_SERVICES = [
 			"Campaign Tracking & Link Attribution",
 			"Direct Consultation Booking Funnels"
 		]
+	},
+	{
+		id: "fsm",
+		num: "04",
+		name: "Field Sales Marketing (FSM)",
+		shortLabel: "Field Sales (FSM)",
+		category: "In-Person · Internal Team Support",
+		environment: "In-Person",
+		source: "Internal",
+		tagline: "We help your internal sales team close more deals on the ground.",
+		forWho: "Businesses that already have sales staff or field representatives, but aren’t getting enough closed deals.",
+		howWeHelp: [
+			{
+				title: "Field Pitching & Objection Handling",
+				description: "We train your internal team with battle-tested pitch decks, clear presentation scripts, and confidence in handling tough client questions."
+			},
+			{
+				title: "Daily Outreach & Target Planning",
+				description: "We build structured daily outreach schedules, target account lists, and clear field execution playbooks for your reps."
+			},
+			{
+				title: "Performance Commission Incentives",
+				description: "We set up transparent commission and incentive models so your staff is self-motivated to go out and close more business."
+			}
+		],
+		revenueImpact: "Your existing sales staff stops waiting for inquiries and actively brings in paying clients every single week.",
+		deliverables: [
+			"Sales Team Field Training & Pitch Coaching",
+			"Daily Outreach Playbooks & Territory Targets",
+			"Objection Handling & Closing Scripts",
+			"Commission & Performance Incentive Structure"
+		]
 	}
 ];
 // src/components/home/ModularServicesExplorer.tsx
 var ModularServicesExplorer = () => {
-	const [activeTab, setActiveTab] = useState("fsm");
+	const [activeTab, setActiveTab] = useState(MODULAR_SERVICES[0].id);
 	const activeService = MODULAR_SERVICES.find((s) => s.id === activeTab) || MODULAR_SERVICES[0];
 	const getServiceIcon = (id) => {
 		switch (id) {
@@ -2528,8 +2884,9 @@ var ModularServicesExplorer = () => {
 						className: "mse-tabs-track",
 						role: "tablist",
 						"aria-label": "Select Revenue Service",
-						children: MODULAR_SERVICES.map((service) => {
+						children: MODULAR_SERVICES.map((service, index) => {
 							const isActive = activeTab === service.id;
+							const displayNum = String(index + 1).padStart(2, "0");
 							return /* @__PURE__ */ jsxs("button", {
 								role: "tab",
 								"aria-selected": isActive,
@@ -2538,7 +2895,7 @@ var ModularServicesExplorer = () => {
 								children: [
 									/* @__PURE__ */ jsx("span", {
 										className: "mse-tab-num",
-										children: service.num
+										children: displayNum
 									}),
 									/* @__PURE__ */ jsx("span", {
 										className: "mse-tab-icon",
@@ -2964,304 +3321,6 @@ var FsmVsAdvisorComparison = () => {
 		})
 	});
 };
-// src/components/home/DualPathCards.tsx
-var DualPathCards = () => {
-	return /* @__PURE__ */ jsxs("section", {
-		className: "dual-path-section",
-		children: [
-			/* @__PURE__ */ jsx("div", {
-				className: "dual-path-ambient-glow",
-				"aria-hidden": "true"
-			}),
-			/* @__PURE__ */ jsx("div", {
-				className: "dual-path-curves-layer",
-				"aria-hidden": "true",
-				children: /* @__PURE__ */ jsxs("svg", {
-					className: "dual-path-curves-svg",
-					viewBox: "0 0 1440 900",
-					fill: "none",
-					xmlns: "http://www.w3.org/2000/svg",
-					preserveAspectRatio: "none",
-					children: [
-						/* @__PURE__ */ jsxs("defs", { children: [/* @__PURE__ */ jsxs("linearGradient", {
-							id: "dpWave1",
-							x1: "0%",
-							y1: "0%",
-							x2: "100%",
-							y2: "100%",
-							children: [
-								/* @__PURE__ */ jsx("stop", {
-									offset: "0%",
-									stopColor: "#E2D0B6",
-									stopOpacity: "0.45"
-								}),
-								/* @__PURE__ */ jsx("stop", {
-									offset: "50%",
-									stopColor: "#EDE0CA",
-									stopOpacity: "0.25"
-								}),
-								/* @__PURE__ */ jsx("stop", {
-									offset: "100%",
-									stopColor: "#E2D0B6",
-									stopOpacity: "0.38"
-								})
-							]
-						}), /* @__PURE__ */ jsxs("linearGradient", {
-							id: "dpWave2",
-							x1: "0%",
-							y1: "100%",
-							x2: "100%",
-							y2: "0%",
-							children: [
-								/* @__PURE__ */ jsx("stop", {
-									offset: "0%",
-									stopColor: "#DFCDAE",
-									stopOpacity: "0.35"
-								}),
-								/* @__PURE__ */ jsx("stop", {
-									offset: "60%",
-									stopColor: "#EAD8BD",
-									stopOpacity: "0.2"
-								}),
-								/* @__PURE__ */ jsx("stop", {
-									offset: "100%",
-									stopColor: "#E2D0B6",
-									stopOpacity: "0.3"
-								})
-							]
-						})] }),
-						/* @__PURE__ */ jsx("path", {
-							d: "M-40,160 C320,80 800,280 1480,140",
-							stroke: "url(#dpWave1)",
-							strokeWidth: "1.2",
-							strokeLinecap: "round"
-						}),
-						/* @__PURE__ */ jsx("path", {
-							d: "M-40,240 C380,160 840,360 1480,220",
-							stroke: "url(#dpWave2)",
-							strokeWidth: "0.9",
-							strokeLinecap: "round"
-						}),
-						/* @__PURE__ */ jsx("path", {
-							d: "M-40,740 C440,640 920,810 1480,690",
-							stroke: "url(#dpWave1)",
-							strokeWidth: "1.1",
-							strokeLinecap: "round"
-						})
-					]
-				})
-			}),
-			/* @__PURE__ */ jsxs("div", {
-				className: "dual-path-sparkles-layer",
-				"aria-hidden": "true",
-				children: [
-					/* @__PURE__ */ jsx("span", {
-						className: "dual-path-sparkle-star dp-sparkle-top-left-main",
-						children: "✦"
-					}),
-					/* @__PURE__ */ jsx("span", { className: "dual-path-sparkle-dot dp-sparkle-top-left-dot" }),
-					/* @__PURE__ */ jsx("span", {
-						className: "dual-path-sparkle-star dp-sparkle-right-main",
-						children: "✦"
-					}),
-					/* @__PURE__ */ jsx("span", { className: "dual-path-sparkle-dot dp-sparkle-right-dot" })
-				]
-			}),
-			/* @__PURE__ */ jsxs("div", {
-				className: "dual-path-container",
-				children: [/* @__PURE__ */ jsx(ScrollReveal, {
-					delay: 0,
-					children: /* @__PURE__ */ jsxs("div", {
-						className: "dual-path-header",
-						children: [/* @__PURE__ */ jsxs("h2", {
-							className: "dual-path-title",
-							children: [
-								"How can ",
-								/* @__PURE__ */ jsx("span", {
-									className: "title-highlight-gold",
-									children: "sBLOOM"
-								}),
-								" help you today?"
-							]
-						}), /* @__PURE__ */ jsx("p", {
-							className: "dual-path-subtitle",
-							children: "Whether you need more paying clients for your business or want to earn commissions through referrals."
-						})]
-					})
-				}), /* @__PURE__ */ jsxs("div", {
-					className: "dual-path-grid",
-					children: [/* @__PURE__ */ jsx(ScrollReveal, {
-						delay: 100,
-						className: "dual-path-reveal-wrap",
-						style: {
-							height: "100%",
-							display: "flex",
-							flexDirection: "column"
-						},
-						children: /* @__PURE__ */ jsxs("div", {
-							className: "dual-path-card dual-path-card-business",
-							children: [/* @__PURE__ */ jsxs("div", {
-								className: "dual-path-card-body",
-								children: [
-									/* @__PURE__ */ jsxs("div", {
-										className: "dual-path-card-header",
-										children: [/* @__PURE__ */ jsx("div", {
-											className: "dual-path-icon-box dual-path-icon-business",
-											children: /* @__PURE__ */ jsx(Building2, {
-												size: 20,
-												strokeWidth: 2
-											})
-										}), /* @__PURE__ */ jsxs("div", {
-											className: "dual-path-header-text",
-											children: [/* @__PURE__ */ jsx("h3", {
-												className: "dual-path-card-title",
-												children: "I Need More Revenue"
-											}), /* @__PURE__ */ jsx("p", {
-												className: "dual-path-card-tagline",
-												children: "For clinics, schools & professional firms"
-											})]
-										})]
-									}),
-									/* @__PURE__ */ jsx("h4", {
-										className: "dual-path-card-headline",
-										children: "Fill your pipeline with paying customers."
-									}),
-									/* @__PURE__ */ jsx("hr", { className: "dual-path-card-divider" }),
-									/* @__PURE__ */ jsxs("ul", {
-										className: "dual-path-feature-list",
-										children: [
-											/* @__PURE__ */ jsxs("li", {
-												className: "dual-path-feature-item",
-												children: [/* @__PURE__ */ jsx(CheckCircle2, {
-													size: 19,
-													strokeWidth: 1.8,
-													className: "dual-path-check-icon-business"
-												}), /* @__PURE__ */ jsx("span", {
-													className: "dual-path-feature-text",
-													children: "Internal Field Sales (FSM) team training"
-												})]
-											}),
-											/* @__PURE__ */ jsxs("li", {
-												className: "dual-path-feature-item",
-												children: [/* @__PURE__ */ jsx(CheckCircle2, {
-													size: 19,
-													strokeWidth: 1.8,
-													className: "dual-path-check-icon-business"
-												}), /* @__PURE__ */ jsx("span", {
-													className: "dual-path-feature-text",
-													children: "Warm referrals from our Affiliate network"
-												})]
-											}),
-											/* @__PURE__ */ jsxs("li", {
-												className: "dual-path-feature-item",
-												children: [/* @__PURE__ */ jsx(CheckCircle2, {
-													size: 19,
-													strokeWidth: 1.8,
-													className: "dual-path-check-icon-business"
-												}), /* @__PURE__ */ jsx("span", {
-													className: "dual-path-feature-text",
-													children: "High-converting website & Google Maps Top 3"
-												})]
-											})
-										]
-									})
-								]
-							}), /* @__PURE__ */ jsx(Link, {
-								to: "/contact",
-								className: "dual-path-card-btn",
-								children: /* @__PURE__ */ jsx("span", { children: "Grow My Revenue →" })
-							})]
-						})
-					}), /* @__PURE__ */ jsx(ScrollReveal, {
-						delay: 200,
-						className: "dual-path-reveal-wrap",
-						style: {
-							height: "100%",
-							display: "flex",
-							flexDirection: "column"
-						},
-						children: /* @__PURE__ */ jsxs("div", {
-							className: "dual-path-card dual-path-card-creative",
-							children: [/* @__PURE__ */ jsxs("div", {
-								className: "dual-path-card-body",
-								children: [
-									/* @__PURE__ */ jsxs("div", {
-										className: "dual-path-card-header",
-										children: [/* @__PURE__ */ jsx("div", {
-											className: "dual-path-icon-box dual-path-icon-creative",
-											children: /* @__PURE__ */ jsx(Handshake, {
-												size: 20,
-												strokeWidth: 2
-											})
-										}), /* @__PURE__ */ jsxs("div", {
-											className: "dual-path-header-text",
-											children: [/* @__PURE__ */ jsx("h3", {
-												className: "dual-path-card-title",
-												children: "Affiliate Marketing"
-											}), /* @__PURE__ */ jsx("p", {
-												className: "dual-path-card-tagline",
-												children: "For doctors, educators & community connectors"
-											})]
-										})]
-									}),
-									/* @__PURE__ */ jsx("h4", {
-										className: "dual-path-card-headline",
-										children: "Earn commissions for your introductions."
-									}),
-									/* @__PURE__ */ jsx("hr", { className: "dual-path-card-divider" }),
-									/* @__PURE__ */ jsxs("ul", {
-										className: "dual-path-feature-list",
-										children: [
-											/* @__PURE__ */ jsxs("li", {
-												className: "dual-path-feature-item",
-												children: [/* @__PURE__ */ jsx(CheckCircle2, {
-													size: 19,
-													strokeWidth: 1.8,
-													className: "dual-path-check-icon-creative"
-												}), /* @__PURE__ */ jsx("span", {
-													className: "dual-path-feature-text",
-													children: "Generous commissions for verified client leads"
-												})]
-											}),
-											/* @__PURE__ */ jsxs("li", {
-												className: "dual-path-feature-item",
-												children: [/* @__PURE__ */ jsx(CheckCircle2, {
-													size: 19,
-													strokeWidth: 1.8,
-													className: "dual-path-check-icon-creative"
-												}), /* @__PURE__ */ jsx("span", {
-													className: "dual-path-feature-text",
-													children: "No technical pitching required—just warm intros"
-												})]
-											}),
-											/* @__PURE__ */ jsxs("li", {
-												className: "dual-path-feature-item",
-												children: [/* @__PURE__ */ jsx(CheckCircle2, {
-													size: 19,
-													strokeWidth: 1.8,
-													className: "dual-path-check-icon-creative"
-												}), /* @__PURE__ */ jsx("span", {
-													className: "dual-path-feature-text",
-													children: "Dedicated Provider Portal & automated tracking"
-												})]
-											})
-										]
-									})
-								]
-							}), /* @__PURE__ */ jsx("a", {
-								href: "https://sbloom.ottobon.in/provider",
-								className: "dual-path-card-btn",
-								target: "_blank",
-								rel: "noopener noreferrer",
-								children: /* @__PURE__ */ jsx("span", { children: "Join Affiliate Program →" })
-							})]
-						})
-					})]
-				})]
-			})
-		]
-	});
-};
 // src/components/home/HomePricingSection.tsx
 var SocialMediaIcon = () => /* @__PURE__ */ jsxs("svg", {
 	width: "23",
@@ -3356,7 +3415,7 @@ var HomePricingSection = () => {
 							icon: /* @__PURE__ */ jsx(GbpIcon, {}),
 							isDualPrice: false,
 							startsLabel: "STARTS AT",
-							price: "₹2,000",
+							price: "₹500",
 							period: "/month",
 							features: ["Profile setup & complete local verification", "Local SEO ranking to reach Top 3 on Google Maps"],
 							footnote: null,
@@ -3387,9 +3446,17 @@ var HomePricingSection = () => {
 							icon: /* @__PURE__ */ jsx(SocialMediaIcon, {}),
 							isDualPrice: false,
 							startsLabel: "STARTS AT",
-							price: "₹10,000",
+							price: "₹15,000",
 							period: "/month",
 							features: ["8 High-Impact Reels + 20 Branded Posts monthly", "Content strategy, scriptwriting, hooks & caption optimization"],
+							complimentaryOffer: {
+								eyebrow: "COMPLIMENTARY BENEFIT",
+								title: "Google Business Profile Management",
+								highlight: "FREE!",
+								regularValue: "Regular Value: ₹500/month",
+								savingsBadge: "YOU SAVE ₹500/MONTH",
+								description: "Get complete GBP management included with your Social Media Management subscription at no additional cost."
+							},
 							footnote: "* Note: If you require 20+ reels, it will come under Motion. Motion post pricing may vary.",
 							proofLink: "/proof-of-work?service=social",
 							actionLabel: "View Proof of Work"
@@ -3488,6 +3555,48 @@ var HomePricingSection = () => {
 										}), /* @__PURE__ */ jsx("span", { children: feat })]
 									}, fIdx))
 								}),
+								plan.complimentaryOffer && /* @__PURE__ */ jsxs("div", {
+									className: "home-pricing-offer-box",
+									role: "note",
+									"aria-label": "Complimentary Benefit",
+									children: [
+										/* @__PURE__ */ jsxs("div", {
+											className: "home-pricing-offer-header",
+											children: [/* @__PURE__ */ jsx(Gift, {
+												size: 15,
+												strokeWidth: 2.2,
+												className: "home-pricing-offer-icon"
+											}), /* @__PURE__ */ jsx("span", {
+												className: "home-pricing-offer-eyebrow",
+												children: plan.complimentaryOffer.eyebrow
+											})]
+										}),
+										/* @__PURE__ */ jsxs("div", {
+											className: "home-pricing-offer-main",
+											children: [/* @__PURE__ */ jsx("div", {
+												className: "home-pricing-offer-title",
+												children: plan.complimentaryOffer.title
+											}), /* @__PURE__ */ jsx("div", {
+												className: "home-pricing-offer-free",
+												children: plan.complimentaryOffer.highlight
+											})]
+										}),
+										/* @__PURE__ */ jsxs("div", {
+											className: "home-pricing-offer-savings-row",
+											children: [/* @__PURE__ */ jsx("span", {
+												className: "home-pricing-offer-regular",
+												children: plan.complimentaryOffer.regularValue
+											}), /* @__PURE__ */ jsx("span", {
+												className: "home-pricing-offer-badge",
+												children: plan.complimentaryOffer.savingsBadge
+											})]
+										}),
+										/* @__PURE__ */ jsx("p", {
+											className: "home-pricing-offer-desc",
+											children: plan.complimentaryOffer.description
+										})
+									]
+								}),
 								plan.footnote && /* @__PURE__ */ jsx("div", {
 									className: "home-pricing-card-footnote",
 									children: plan.footnote
@@ -3511,40 +3620,6 @@ var HomePricingSection = () => {
 				/* @__PURE__ */ jsx("div", {
 					className: "home-pricing-transparency-note",
 					children: /* @__PURE__ */ jsx("span", { children: "* Pricing may vary from client to client based on requirements." })
-				}),
-				/* @__PURE__ */ jsx(ScrollReveal, {
-					delay: 350,
-					children: /* @__PURE__ */ jsx("div", {
-						className: "home-pricing-promo-banner",
-						children: /* @__PURE__ */ jsxs("div", {
-							className: "home-pricing-promo-left",
-							children: [
-								/* @__PURE__ */ jsx("div", {
-									className: "home-pricing-gift-box",
-									children: /* @__PURE__ */ jsx(Gift, {
-										size: 26,
-										strokeWidth: 2.1
-									})
-								}),
-								/* @__PURE__ */ jsx("div", {
-									className: "home-pricing-promo-divider",
-									"aria-hidden": "true"
-								}),
-								/* @__PURE__ */ jsxs("p", {
-									className: "home-pricing-promo-text",
-									children: [
-										"Google Business Profile (GBP) is",
-										" ",
-										/* @__PURE__ */ jsx("span", {
-											className: "home-pricing-promo-free",
-											children: "FREE"
-										}),
-										" when Social Media Management is chosen."
-									]
-								})
-							]
-						})
-					})
 				})
 			]
 		})
@@ -3557,53 +3632,23 @@ var HomePricingSection = () => {
 */
 var CLIENT_LOGOS = [
 	{
-		id: "star-clinic",
-		name: "Star Clinic",
-		image: "/images/clients/star-clinic.jpg",
-		sector: "Healthcare",
-		tagline: "Family Medical Centre"
-	},
-	{
-		id: "medcy-ivf",
-		name: "Medcy IVF",
-		image: "/images/clients/medcy-ivf.jpg",
-		sector: "Fertility & IVF",
-		tagline: "Miracles Made Here"
-	},
-	{
-		id: "vizag-ivf",
-		name: "Vizag IVF Centre",
-		image: "/images/clients/vizag-ivf.jpg",
-		sector: "Fertility Specialist",
-		tagline: "Conceiving Joy"
-	},
-	{
-		id: "medcy-hospitals",
-		name: "Medcy Hospitals",
-		image: "/images/clients/medcy-hospitals.jpg",
-		sector: "Multi-Speciality",
-		tagline: "Health, Hope & Harmony"
-	},
-	{
-		id: "sri-venkateswara",
-		name: "Sri Venkateswara Hospital",
-		image: "/images/clients/sri-venkateswara.png",
-		sector: "Hospital & Healthcare",
-		tagline: "Premier Patient Care"
-	},
-	{
-		id: "vizag-sainik",
-		name: "Vizag Sainik Academy",
-		image: "/images/clients/vizag-sainik.jpg",
-		sector: "Defence Education",
-		tagline: "Academy of Excellence"
+		id: "kishore-bhavana-clinics",
+		name: "Kishore Bhavana Clinics",
+		image: "/images/clients/kishore-bhavana-clinics.png",
+		sector: "Healthcare & Clinics"
 	},
 	{
 		id: "sri-basara-school",
 		name: "Sri Basara Leads International School",
-		image: "/images/clients/sri-basara-school.jpg",
+		image: "/images/clients/sri-basara-school.png",
 		sector: "International School",
 		tagline: "Leading Global Education"
+	},
+	{
+		id: "sms-diagnostics",
+		name: "SMS Diagnostics",
+		image: "/images/clients/sms-diagnostics.png",
+		sector: "Diagnostics & Pathology"
 	},
 	{
 		id: "bansal-college",
@@ -3613,18 +3658,47 @@ var CLIENT_LOGOS = [
 		tagline: "Ideal for Scholars"
 	},
 	{
+		id: "aseervadams",
+		name: "Aseervadam's",
+		image: "/images/clients/aseervadams.png",
+		sector: "Dental Care"
+	},
+	{
+		id: "vizag-sainik",
+		name: "Vizag Sainik Academy",
+		image: "/images/clients/vizag-sainik.png",
+		sector: "Defence Education",
+		tagline: "Academy of Excellence"
+	},
+	{
+		id: "rekon-orthopedics",
+		name: "REKON Center For Joint Replacement Surgery & Orthopedics",
+		image: "/images/clients/rekon-orthopedics.png",
+		sector: "Orthopedics & Surgery"
+	},
+	{
 		id: "sri-basara-defence",
 		name: "Sri Basara Defence Academy",
 		image: "/images/clients/sri-basara-defence.png",
 		sector: "Defence Academy",
 		tagline: "Learn • Lead • Succeed"
+	},
+	{
+		id: "sri-venkateswara",
+		name: "Sri Venkateswara Hospital",
+		image: "/images/clients/sri-venkateswara.png",
+		sector: "Hospital & Healthcare",
+		tagline: "Premier Patient Care"
+	},
+	{
+		id: "purple-lotus-emblem",
+		name: "Healthcare Client Partner",
+		image: "/images/clients/purple-lotus-emblem.png",
+		sector: "Healthcare"
 	}
 ];
 // src/components/home/ClientLogoMarquee.tsx
 var ClientLogoMarquee = ({ logos = CLIENT_LOGOS }) => {
-	const row1Logos = [...logos];
-	const row2Logos = [...logos.slice(3), ...logos.slice(0, 3)];
-	const row3Logos = [...logos.slice(6), ...logos.slice(0, 6)];
 	const renderLogoCard = (logo, keySuffix) => /* @__PURE__ */ jsx("div", {
 		className: "logo-item",
 		title: logo.name,
@@ -3632,7 +3706,8 @@ var ClientLogoMarquee = ({ logos = CLIENT_LOGOS }) => {
 			src: logo.image,
 			alt: logo.name,
 			className: "client-marquee-img",
-			loading: "lazy"
+			loading: "eager",
+			decoding: "async"
 		})
 	}, `${logo.id}-${keySuffix}`);
 	return /* @__PURE__ */ jsx("section", {
@@ -3686,47 +3761,17 @@ var ClientLogoMarquee = ({ logos = CLIENT_LOGOS }) => {
 							"aria-hidden": "true"
 						}),
 						/* @__PURE__ */ jsx("div", {
-							className: "logo-marquee-row dir-ltr",
-							"aria-label": "Trusted Clients Row 1",
-							children: /* @__PURE__ */ jsxs("div", {
-								className: "logo-marquee-track speed-normal",
-								children: [/* @__PURE__ */ jsx("div", {
-									className: "logo-marquee-group",
-									children: row1Logos.map((logo, idx) => renderLogoCard(logo, `r1-a-${idx}`))
-								}), /* @__PURE__ */ jsx("div", {
-									className: "logo-marquee-group",
-									"aria-hidden": "true",
-									children: row1Logos.map((logo, idx) => renderLogoCard(logo, `r1-b-${idx}`))
-								})]
-							})
-						}),
-						/* @__PURE__ */ jsx("div", {
 							className: "logo-marquee-row dir-rtl",
-							"aria-label": "Trusted Clients Row 2",
+							"aria-label": "Trusted Clients Showcase",
 							children: /* @__PURE__ */ jsxs("div", {
-								className: "logo-marquee-track speed-fast",
+								className: "logo-marquee-track speed-medium",
 								children: [/* @__PURE__ */ jsx("div", {
 									className: "logo-marquee-group",
-									children: row2Logos.map((logo, idx) => renderLogoCard(logo, `r2-a-${idx}`))
+									children: logos.map((logo, idx) => renderLogoCard(logo, `a-${idx}`))
 								}), /* @__PURE__ */ jsx("div", {
-									className: "logo-marquee-group",
+									className: "logo-marquee-group logo-marquee-group-clone",
 									"aria-hidden": "true",
-									children: row2Logos.map((logo, idx) => renderLogoCard(logo, `r2-b-${idx}`))
-								})]
-							})
-						}),
-						/* @__PURE__ */ jsx("div", {
-							className: "logo-marquee-row dir-ltr",
-							"aria-label": "Trusted Clients Row 3",
-							children: /* @__PURE__ */ jsxs("div", {
-								className: "logo-marquee-track speed-slow",
-								children: [/* @__PURE__ */ jsx("div", {
-									className: "logo-marquee-group",
-									children: row3Logos.map((logo, idx) => renderLogoCard(logo, `r3-a-${idx}`))
-								}), /* @__PURE__ */ jsx("div", {
-									className: "logo-marquee-group",
-									"aria-hidden": "true",
-									children: row3Logos.map((logo, idx) => renderLogoCard(logo, `r3-b-${idx}`))
+									children: logos.map((logo, idx) => renderLogoCard(logo, `b-${idx}`))
 								})]
 							})
 						})
@@ -4476,7 +4521,6 @@ var HomePage = () => {
 				children: [
 					/* @__PURE__ */ jsx(ModularServicesExplorer, {}),
 					/* @__PURE__ */ jsx(FsmVsAdvisorComparison, {}),
-					/* @__PURE__ */ jsx(DualPathCards, {}),
 					/* @__PURE__ */ jsx(WhyBetter, {}),
 					/* @__PURE__ */ jsx(HomePricingSection, {}),
 					/* @__PURE__ */ jsx(ClientLogoMarquee, {}),
@@ -5222,60 +5266,60 @@ var professional_services_default = UNSAFE_withComponentProps(function Route() {
 });
 // src/pages/solutions/SolutionsOverviewPage.tsx
 var ALIAS_MAP = {
-	fsm: 0,
-	field: 0,
-	"field-sales": 0,
+	digital: 0,
+	build: 0,
+	website: 0,
+	gbp: 0,
 	advisors: 1,
 	advisor: 1,
 	affiliate: 1,
 	affiliates: 1,
 	"affiliate-marketing": 1,
-	digital: 2,
-	build: 2,
-	website: 2,
-	gbp: 2,
-	influencers: 3,
-	influencer: 3,
-	create: 3,
-	promote: 3,
-	grow: 0
+	influencers: 2,
+	influencer: 2,
+	create: 2,
+	promote: 2,
+	fsm: 3,
+	field: 3,
+	"field-sales": 3,
+	grow: 3
 };
 var STAGES = [
 	{
-		id: "fsm",
+		id: "digital",
 		num: "01",
-		label: "FIELD SALES (FSM)",
-		shortLabel: "Field Sales",
-		category: "In-Person · Internal Team Support",
-		headline: "Train and equip your team to close more on-ground deals.",
-		lead: "We embed with your internal sales and field staff, giving them pitch coaching, objection-handling scripts, and structured outreach routines to bring in paying clients.",
-		ctaText: "Inquire for Field Sales Support",
-		ctaLink: "/contact?service=fsm",
+		label: "WEBSITE & GOOGLE",
+		shortLabel: "Website & Google",
+		category: "Digital · Internal Conversion Assets",
+		headline: "Turn people searching for you into paying customers.",
+		lead: "A high-converting website and Google Maps (GBP) Top 3 ranking engineered to capture every high-intent local search inquiry.",
+		ctaText: "Inquire for Website & GBP",
+		ctaLink: "/contact?service=digital",
 		bullets: [
 			{
-				title: "Sales Team Pitch Coaching",
-				text: "Battle-tested presentation decks and live coaching so your reps pitch with confidence.",
-				icon: Users
+				title: "High-Conversion Website",
+				text: "Fast, clean, mobile-first design built specifically to drive phone calls and consultation bookings.",
+				icon: Globe
 			},
 			{
-				title: "Daily Outreach Playbooks",
-				text: "Target territory mapping and daily visit schedules so staff know exactly who to visit.",
-				icon: Target
+				title: "Google Maps Top 3 (GBP)",
+				text: "Rank in the top 3 on Google Maps when high-intent local customers search for your services.",
+				icon: MapPin
 			},
 			{
-				title: "Objection-Handling Scripts",
-				text: "Proven answers to tough buyer doubts, pricing questions, and trust hurdles.",
+				title: "Direct WhatsApp & Call Routing",
+				text: "Instant click-to-call and chat buttons routing buyers directly into your front desk.",
 				icon: ShieldCheck
 			}
 		],
-		summaryBadge: "IN-PERSON SALES ENGINE",
+		summaryBadge: "INBOUND LOCAL DOMINANCE",
 		keyFeatures: [
-			"Battle-Tested Pitch Decks",
-			"Daily Target Visit Routines",
-			"Objection Handling Scripts",
-			"Performance Commission Tiers"
+			"Fast Mobile-First Website",
+			"Google Maps Top 3 Ranking",
+			"Direct Phone & WhatsApp Desks",
+			"Review & Reputation Proof"
 		],
-		takeaway: "We train your internal team until on-ground visits convert into predictable, closed revenue."
+		takeaway: "Capture customers actively searching for your service right now before they call a competitor."
 	},
 	{
 		id: "advisors",
@@ -5314,44 +5358,8 @@ var STAGES = [
 		takeaway: "Leverage established community trust. Connectors make the warm introduction; you welcome the customer."
 	},
 	{
-		id: "digital",
-		num: "03",
-		label: "WEBSITE & GOOGLE",
-		shortLabel: "Website & Google",
-		category: "Digital · Internal Conversion Assets",
-		headline: "Turn people searching for you into paying customers.",
-		lead: "A high-converting website and Google Maps (GBP) Top 3 ranking engineered to capture every high-intent local search inquiry.",
-		ctaText: "Inquire for Website & GBP",
-		ctaLink: "/contact?service=digital",
-		bullets: [
-			{
-				title: "High-Conversion Website",
-				text: "Fast, clean, mobile-first design built specifically to drive phone calls and consultation bookings.",
-				icon: Globe
-			},
-			{
-				title: "Google Maps Top 3 (GBP)",
-				text: "Rank in the top 3 on Google Maps when high-intent local customers search for your services.",
-				icon: MapPin
-			},
-			{
-				title: "Direct WhatsApp & Call Routing",
-				text: "Instant click-to-call and chat buttons routing buyers directly into your front desk.",
-				icon: ShieldCheck
-			}
-		],
-		summaryBadge: "INBOUND LOCAL DOMINANCE",
-		keyFeatures: [
-			"Fast Mobile-First Website",
-			"Google Maps Top 3 Ranking",
-			"Direct Phone & WhatsApp Desks",
-			"Review & Reputation Proof"
-		],
-		takeaway: "Capture customers actively searching for your service right now before they call a competitor."
-	},
-	{
 		id: "influencers",
-		num: "04",
+		num: "03",
 		label: "INFLUENCER REACH",
 		shortLabel: "Influencer Reach",
 		category: "Digital · External Creator Amplification",
@@ -5384,6 +5392,42 @@ var STAGES = [
 			"Tracked Consultation Links"
 		],
 		takeaway: "Gain immediate credibility through respected creators who show their followers why they should choose you."
+	},
+	{
+		id: "fsm",
+		num: "04",
+		label: "FIELD SALES (FSM)",
+		shortLabel: "Field Sales",
+		category: "In-Person · Internal Team Support",
+		headline: "Train and equip your team to close more on-ground deals.",
+		lead: "We embed with your internal sales and field staff, giving them pitch coaching, objection-handling scripts, and structured outreach routines to bring in paying clients.",
+		ctaText: "Inquire for Field Sales Support",
+		ctaLink: "/contact?service=fsm",
+		bullets: [
+			{
+				title: "Sales Team Pitch Coaching",
+				text: "Battle-tested presentation decks and live coaching so your reps pitch with confidence.",
+				icon: Users
+			},
+			{
+				title: "Daily Outreach Playbooks",
+				text: "Target territory mapping and daily visit schedules so staff know exactly who to visit.",
+				icon: Target
+			},
+			{
+				title: "Objection-Handling Scripts",
+				text: "Proven answers to tough buyer doubts, pricing questions, and trust hurdles.",
+				icon: ShieldCheck
+			}
+		],
+		summaryBadge: "IN-PERSON SALES ENGINE",
+		keyFeatures: [
+			"Battle-Tested Pitch Decks",
+			"Daily Target Visit Routines",
+			"Objection Handling Scripts",
+			"Performance Commission Tiers"
+		],
+		takeaway: "We train your internal team until on-ground visits convert into predictable, closed revenue."
 	}
 ];
 var SolutionsOverviewPage = ({ initialSection }) => {
@@ -5576,7 +5620,7 @@ var SolutionsOverviewPage = ({ initialSection }) => {
 														children: [
 															/* @__PURE__ */ jsx("div", {
 																className: "sol-card-step-num",
-																children: activeStage.num
+																children: String(activeIdx + 1).padStart(2, "0")
 															}),
 															/* @__PURE__ */ jsx("span", {
 																className: "sol-card-tag",
@@ -7575,6 +7619,14 @@ var apply_default = UNSAFE_withComponentProps(function Route() {
 	});
 });
 // src/pages/ContactPage.tsx
+var INDIVIDUAL_SERVICES = [
+	"Field Sales Marketing (FSM)",
+	"Affiliate Marketing",
+	"Core Digital Presence (Website, GBP & Social)",
+	"Influencer Partnerships"
+];
+var COMPLETE_REVENUE_ENGINE = "Complete Revenue Engine (All 4)";
+var SERVICE_OPTIONS = [...INDIVIDUAL_SERVICES, COMPLETE_REVENUE_ENGINE];
 var ContactPage = () => {
 	const [searchParams] = useSearchParams();
 	const preselectedService = searchParams.get("service");
@@ -7602,11 +7654,40 @@ var ContactPage = () => {
 	const [submitted, setSubmitted] = useState(false);
 	const [isSubmitting, setIsSubmitting] = useState(false);
 	const [errorMessage, setErrorMessage] = useState(null);
+	const [servicesOpen, setServicesOpen] = useState(false);
+	const servicesDropdownRef = useRef(null);
+	const isAllFourSelected = INDIVIDUAL_SERVICES.every((srv) => formData.services.includes(srv));
+	useEffect(() => {
+		const handleClickOutside = (event) => {
+			if (servicesDropdownRef.current && !servicesDropdownRef.current.contains(event.target)) setServicesOpen(false);
+		};
+		const handleKeyDown = (event) => {
+			if (event.key === "Escape") setServicesOpen(false);
+		};
+		document.addEventListener("mousedown", handleClickOutside);
+		document.addEventListener("keydown", handleKeyDown);
+		return () => {
+			document.removeEventListener("mousedown", handleClickOutside);
+			document.removeEventListener("keydown", handleKeyDown);
+		};
+	}, []);
 	const toggleService = (serviceName) => {
 		setFormData((prev) => {
-			const exists = prev.services.includes(serviceName);
-			return _objectSpread2(_objectSpread2({}, prev), {}, { services: exists ? prev.services.filter((s) => s !== serviceName) : [...prev.services, serviceName] });
+			if (serviceName === COMPLETE_REVENUE_ENGINE) {
+				const allSelected = INDIVIDUAL_SERVICES.every((srv) => prev.services.includes(srv));
+				return _objectSpread2(_objectSpread2({}, prev), {}, { services: allSelected ? [] : [...INDIVIDUAL_SERVICES] });
+			}
+			const next = prev.services.includes(serviceName) ? prev.services.filter((s) => s !== serviceName) : [...prev.services, serviceName];
+			return _objectSpread2(_objectSpread2({}, prev), {}, { services: Array.from(new Set(next)) });
 		});
+	};
+	const removeServiceTag = (e, serviceName) => {
+		e.stopPropagation();
+		if (serviceName === COMPLETE_REVENUE_ENGINE) {
+			setFormData((prev) => _objectSpread2(_objectSpread2({}, prev), {}, { services: [] }));
+			return;
+		}
+		setFormData((prev) => _objectSpread2(_objectSpread2({}, prev), {}, { services: prev.services.filter((s) => s !== serviceName) }));
 	};
 	const handleChange = (e) => {
 		const { name, value } = e.target;
@@ -8335,66 +8416,123 @@ var ContactPage = () => {
 									}),
 									/* @__PURE__ */ jsxs("div", {
 										className: "contact-field-group",
+										ref: servicesDropdownRef,
 										children: [
-											/* @__PURE__ */ jsxs("label", {
+											/* @__PURE__ */ jsx("label", {
+												htmlFor: "services-dropdown-trigger",
 												className: "contact-field-label",
-												children: ["Services You Need ", /* @__PURE__ */ jsx("span", {
-													className: "contact-opt-tag",
-													children: "(Pick one or multiple)"
+												onClick: (e) => {
+													e.preventDefault();
+													setServicesOpen((prev) => !prev);
+												},
+												children: "Which services are you interested in?"
+											}),
+											/* @__PURE__ */ jsxs("div", {
+												className: "contact-multi-dropdown",
+												children: [/* @__PURE__ */ jsxs("div", {
+													role: "combobox",
+													tabIndex: 0,
+													id: "services-dropdown-trigger",
+													className: `contact-multi-trigger ${servicesOpen ? "is-open" : ""}`,
+													"aria-expanded": servicesOpen,
+													"aria-haspopup": "listbox",
+													"aria-controls": "services-dropdown-listbox",
+													onClick: () => setServicesOpen((prev) => !prev),
+													onKeyDown: (e) => {
+														if (e.key === "Enter" || e.key === " ") {
+															e.preventDefault();
+															setServicesOpen((prev) => !prev);
+														}
+													},
+													children: [
+														/* @__PURE__ */ jsx(Layers, {
+															size: 15,
+															strokeWidth: 1.8,
+															className: "contact-multi-left-icon",
+															"aria-hidden": "true"
+														}),
+														/* @__PURE__ */ jsx("div", {
+															className: "contact-multi-value",
+															children: formData.services.length === 0 ? /* @__PURE__ */ jsx("span", {
+																className: "contact-multi-placeholder",
+																children: "Select your required services"
+															}) : isAllFourSelected ? /* @__PURE__ */ jsxs("span", {
+																className: "contact-multi-tag contact-multi-tag-all",
+																children: [/* @__PURE__ */ jsx("span", { children: COMPLETE_REVENUE_ENGINE }), /* @__PURE__ */ jsx("button", {
+																	type: "button",
+																	"aria-label": `Remove ${COMPLETE_REVENUE_ENGINE}`,
+																	className: "contact-multi-tag-remove",
+																	onClick: (e) => removeServiceTag(e, COMPLETE_REVENUE_ENGINE),
+																	children: /* @__PURE__ */ jsx(X, {
+																		size: 11,
+																		strokeWidth: 2.5
+																	})
+																})]
+															}) : /* @__PURE__ */ jsx("div", {
+																className: "contact-multi-tags-wrap",
+																children: formData.services.map((srv) => /* @__PURE__ */ jsxs("span", {
+																	className: "contact-multi-tag",
+																	children: [/* @__PURE__ */ jsx("span", {
+																		className: "contact-multi-tag-text",
+																		children: srv
+																	}), /* @__PURE__ */ jsx("button", {
+																		type: "button",
+																		"aria-label": `Remove ${srv}`,
+																		className: "contact-multi-tag-remove",
+																		onClick: (e) => removeServiceTag(e, srv),
+																		children: /* @__PURE__ */ jsx(X, {
+																			size: 11,
+																			strokeWidth: 2.5
+																		})
+																	})]
+																}, srv))
+															})
+														}),
+														/* @__PURE__ */ jsxs("div", {
+															className: "contact-multi-right",
+															children: [formData.services.length > 0 && /* @__PURE__ */ jsx("span", {
+																className: "contact-multi-count",
+																children: formData.services.length
+															}), /* @__PURE__ */ jsx(ChevronDown, {
+																size: 14,
+																strokeWidth: 2.2,
+																className: `contact-multi-chevron ${servicesOpen ? "is-open" : ""}`,
+																"aria-hidden": "true"
+															})]
+														})
+													]
+												}), servicesOpen && /* @__PURE__ */ jsx("div", {
+													id: "services-dropdown-listbox",
+													className: "contact-multi-menu",
+													role: "listbox",
+													"aria-multiselectable": "true",
+													"aria-label": "Which services are you interested in?",
+													children: SERVICE_OPTIONS.map((srv) => {
+														const isChecked = srv === COMPLETE_REVENUE_ENGINE ? isAllFourSelected : formData.services.includes(srv);
+														return /* @__PURE__ */ jsxs("button", {
+															type: "button",
+															role: "option",
+															"aria-selected": isChecked,
+															className: `contact-multi-option ${isChecked ? "is-selected" : ""} ${srv === COMPLETE_REVENUE_ENGINE ? "is-complete-option" : ""}`,
+															onClick: () => toggleService(srv),
+															children: [isChecked ? /* @__PURE__ */ jsx(CheckSquare, {
+																size: 16,
+																className: "contact-multi-check is-checked",
+																"aria-hidden": "true"
+															}) : /* @__PURE__ */ jsx(Square, {
+																size: 16,
+																className: "contact-multi-check",
+																"aria-hidden": "true"
+															}), /* @__PURE__ */ jsx("span", {
+																className: "contact-multi-option-label",
+																children: srv
+															})]
+														}, srv);
+													})
 												})]
 											}),
-											/* @__PURE__ */ jsx("div", {
-												style: {
-													display: "grid",
-													gridTemplateColumns: "1fr",
-													gap: "8px",
-													marginTop: "6px"
-												},
-												children: [
-													"Field Sales Marketing (FSM)",
-													"Affiliate Marketing",
-													"Core Digital Presence (Website, GBP & Social)",
-													"Influencer Partnerships",
-													"Complete Revenue Engine (All 4)"
-												].map((srv) => {
-													const isChecked = formData.services.includes(srv);
-													return /* @__PURE__ */ jsxs("div", {
-														onClick: () => toggleService(srv),
-														style: {
-															display: "flex",
-															alignItems: "center",
-															gap: "10px",
-															padding: "10px 14px",
-															borderRadius: "8px",
-															background: isChecked ? "rgba(217, 165, 46, 0.12)" : "rgba(36, 33, 42, 0.03)",
-															border: isChecked ? "1px solid rgba(217, 165, 46, 0.45)" : "1px solid rgba(36, 33, 42, 0.08)",
-															cursor: "pointer",
-															transition: "all 0.2s ease"
-														},
-														children: [isChecked ? /* @__PURE__ */ jsx(CheckSquare, {
-															size: 17,
-															color: "#BA7C3D"
-														}) : /* @__PURE__ */ jsx(Square, {
-															size: 17,
-															color: "#8C8894"
-														}), /* @__PURE__ */ jsx("span", {
-															style: {
-																fontSize: "0.88rem",
-																fontWeight: isChecked ? 600 : 500,
-																color: "#24212A"
-															},
-															children: srv
-														})]
-													}, srv);
-												})
-											}),
 											/* @__PURE__ */ jsxs("p", {
-												style: {
-													margin: "10px 0 0 0",
-													fontSize: "0.8rem",
-													color: "#785A46",
-													lineHeight: 1.4
-												},
+												className: "contact-affiliate-hint",
 												children: [
 													"Want to join as an affiliate partner and earn referral commissions? Register directly at",
 													" ",
@@ -8402,11 +8540,7 @@ var ContactPage = () => {
 														href: "https://sbloom.ottobon.in/provider",
 														target: "_blank",
 														rel: "noopener noreferrer",
-														style: {
-															color: "#BA7C3D",
-															fontWeight: 700,
-															textDecoration: "underline"
-														},
+														className: "contact-affiliate-link",
 														children: "sbloom.ottobon.in/provider"
 													}),
 													"."
@@ -9027,20 +9161,22 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/root-DgBG7ixK.js",
+			"module": "/assets/root-kWAav0Yd.js",
 			"imports": [
 				"/assets/jsx-runtime-BZFlhNN9.js",
 				"/assets/createLucideIcon-P2EIkAA3.js",
 				"/assets/x-D9b8l9Jv.js",
+				"/assets/arrow-right-Cl5AYK_d.js",
+				"/assets/graduation-cap-Bjp-jd46.js",
+				"/assets/building-complex-DzDecIgU.js",
+				"/assets/briefcase-1G1S6wsE.js",
 				"/assets/proxy-uf-nINbG.js",
 				"/assets/AnimatePresence-DjRHQz1_.js",
 				"/assets/camera-BgMS1sGX.js",
-				"/assets/briefcase-1G1S6wsE.js",
 				"/assets/phone-DAHHXIul.js",
-				"/assets/arrow-right-Cl5AYK_d.js",
 				"/assets/globe-txhNG0Bi.js"
 			],
-			"css": ["/assets/root-BljkDv6d.css"],
+			"css": ["/assets/root-DzX_jsIF.css"],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
 			"clientMiddlewareModule": void 0,
@@ -9059,7 +9195,7 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/home-CtugXAC5.js",
+			"module": "/assets/home-DJTgd0Fm.js",
 			"imports": [
 				"/assets/jsx-runtime-BZFlhNN9.js",
 				"/assets/ScrollReveal-Dr9ZMo9Z.js",
@@ -9074,7 +9210,6 @@ var server_manifest_default = {
 				"/assets/target-KmnvxZFv.js",
 				"/assets/compass-C1QpGQtx.js",
 				"/assets/volume-x-Bb8zO00q.js",
-				"/assets/building-complex-DzDecIgU.js",
 				"/assets/monitor-pUfR_kSf.js",
 				"/assets/camera-BgMS1sGX.js",
 				"/assets/film-DpaZWU5H.js",
@@ -9082,7 +9217,7 @@ var server_manifest_default = {
 				"/assets/globe-txhNG0Bi.js",
 				"/assets/x-D9b8l9Jv.js"
 			],
-			"css": ["/assets/home-7rmIQFlG.css"],
+			"css": ["/assets/home-DTGTIK13.css"],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
 			"clientMiddlewareModule": void 0,
@@ -9194,10 +9329,10 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/solutions-pSd-fZTE.js",
+			"module": "/assets/solutions-CS3SvNh5.js",
 			"imports": [
 				"/assets/jsx-runtime-BZFlhNN9.js",
-				"/assets/SolutionsOverviewPage-0iMKi3tl.js",
+				"/assets/SolutionsOverviewPage-BAiOvCYo.js",
 				"/assets/proxy-uf-nINbG.js",
 				"/assets/AnimatePresence-DjRHQz1_.js",
 				"/assets/globe-txhNG0Bi.js",
@@ -9231,10 +9366,10 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/build-B8nkxf6m.js",
+			"module": "/assets/build-BIEZeWio.js",
 			"imports": [
 				"/assets/jsx-runtime-BZFlhNN9.js",
-				"/assets/SolutionsOverviewPage-0iMKi3tl.js",
+				"/assets/SolutionsOverviewPage-BAiOvCYo.js",
 				"/assets/proxy-uf-nINbG.js",
 				"/assets/AnimatePresence-DjRHQz1_.js",
 				"/assets/globe-txhNG0Bi.js",
@@ -9268,10 +9403,10 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/create-DlCuYM-l.js",
+			"module": "/assets/create-CijYt1Ho.js",
 			"imports": [
 				"/assets/jsx-runtime-BZFlhNN9.js",
-				"/assets/SolutionsOverviewPage-0iMKi3tl.js",
+				"/assets/SolutionsOverviewPage-BAiOvCYo.js",
 				"/assets/proxy-uf-nINbG.js",
 				"/assets/AnimatePresence-DjRHQz1_.js",
 				"/assets/globe-txhNG0Bi.js",
@@ -9305,10 +9440,10 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/promote-C6OYO1nW.js",
+			"module": "/assets/promote-CBip2iPS.js",
 			"imports": [
 				"/assets/jsx-runtime-BZFlhNN9.js",
-				"/assets/SolutionsOverviewPage-0iMKi3tl.js",
+				"/assets/SolutionsOverviewPage-BAiOvCYo.js",
 				"/assets/proxy-uf-nINbG.js",
 				"/assets/AnimatePresence-DjRHQz1_.js",
 				"/assets/globe-txhNG0Bi.js",
@@ -9459,7 +9594,7 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/contact-BzW2fCNj.js",
+			"module": "/assets/contact-DXsqx4p4.js",
 			"imports": [
 				"/assets/jsx-runtime-BZFlhNN9.js",
 				"/assets/forms-CKcwkARW.js",
@@ -9470,9 +9605,10 @@ var server_manifest_default = {
 				"/assets/lightbulb-DTB_Me-r.js",
 				"/assets/chart-column-B1_kgjRj.js",
 				"/assets/file-text-Bj5uJ28h.js",
-				"/assets/circle-check-CYhHGz0j.js"
+				"/assets/circle-check-CYhHGz0j.js",
+				"/assets/x-D9b8l9Jv.js"
 			],
-			"css": ["/assets/contact-t5E5GrSm.css"],
+			"css": ["/assets/contact-Dip7qZEy.css"],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
 			"clientMiddlewareModule": void 0,
@@ -9519,12 +9655,12 @@ var server_manifest_default = {
 			"hydrateFallbackModule": void 0
 		}
 	},
-	"url": "/assets/manifest-93ad321e.js",
-	"version": "93ad321e",
+	"url": "/assets/manifest-f6601c5f.js",
+	"version": "f6601c5f",
 	"sri": void 0
 };
 // \0virtual:react-router/server-build
-var assetsBuildDirectory = "build\\client";
+var assetsBuildDirectory = "build/client";
 var basename = "/";
 var future = {
 	"unstable_optimizeDeps": false,
