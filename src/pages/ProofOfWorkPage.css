@@ -9,8 +9,8 @@
   min-height: 100vh;
   background-color: #FAF7F1;
   color: #1E1611;
-  padding-top: 88px;
-  padding-bottom: 70px;
+  padding-top: 82px;
+  padding-bottom: 48px;
   overflow-x: hidden;
   box-sizing: border-box;
 }
@@ -369,10 +369,10 @@
   background: #FFFFFF;
   border: 1.5px solid #F0E6D8;
   border-radius: 24px;
-  padding: 44px 48px;
+  padding: 32px 36px;
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
-  gap: 40px;
+  gap: 28px;
   align-items: center;
   box-shadow: 0 10px 30px rgba(120, 90, 60, 0.05);
 }

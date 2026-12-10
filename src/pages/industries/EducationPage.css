@@ -14,7 +14,7 @@
    ---------------------------------------------------------- */
 .edu-hero {
   position: relative;
-  padding: 80px 0 100px;
+  padding: 44px 0 56px;
   background: linear-gradient(180deg, #FFF9F0 0%, #FFFEFC 100%);
   border-bottom: 1px solid rgba(217, 165, 46, 0.15);
   overflow: hidden;
@@ -35,7 +35,7 @@
 .edu-hero-grid {
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
-  gap: 60px;
+  gap: 40px;
   align-items: center;
   position: relative;
   z-index: 1;
@@ -77,7 +77,7 @@
   font-size: 1.15rem;
   line-height: 1.7;
   color: #5A5763;
-  margin-bottom: 36px;
+  margin-bottom: 24px;
   max-width: 580px;
 }
 
@@ -86,7 +86,7 @@
   flex-wrap: wrap;
   gap: 16px;
   align-items: center;
-  margin-bottom: 40px;
+  margin-bottom: 26px;
 }
 
 .edu-btn-primary {
@@ -236,7 +236,7 @@
 .edu-metrics-strip {
   background: #24212A;
   color: #FFFEFC;
-  padding: 48px 0;
+  padding: 36px 0;
   border-top: 1px solid rgba(217, 165, 46, 0.2);
   border-bottom: 1px solid rgba(217, 165, 46, 0.2);
 }
@@ -276,14 +276,14 @@
    3. The Dilemma / Reality Section
    ---------------------------------------------------------- */
 .edu-dilemma-section {
-  padding: 110px 0;
+  padding: 56px 0;
   background-color: #FFFEFC;
 }
 
 .edu-section-header {
   text-align: center;
   max-width: 800px;
-  margin: 0 auto 60px;
+  margin: 0 auto 36px;
 }
 
 .edu-section-badge {
@@ -313,12 +313,12 @@
 .edu-dilemma-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 40px;
+  gap: 28px;
   align-items: stretch;
 }
 
 .edu-dilemma-card {
-  padding: 44px;
+  padding: 30px 28px;
   border-radius: 20px;
   position: relative;
   transition: all 0.3s ease;
@@ -403,7 +403,7 @@
    4. Dual Audience Pathways (Institutions vs Educators)
    ---------------------------------------------------------- */
 .edu-audiences-section {
-  padding: 110px 0;
+  padding: 56px 0;
   background-color: #FFFDF9;
   border-top: 1px solid rgba(217, 165, 46, 0.12);
   border-bottom: 1px solid rgba(217, 165, 46, 0.12);
@@ -412,9 +412,9 @@
 .edu-audience-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 60px;
+  gap: 40px;
   align-items: center;
-  margin-bottom: 90px;
+  margin-bottom: 48px;
 }
 
 .edu-audience-row.reverse {
@@ -528,21 +528,21 @@
    5. S-Bloom Approach (BUILD, CREATE, PROMOTE)
    ---------------------------------------------------------- */
 .edu-approach-section {
-  padding: 110px 0;
+  padding: 56px 0;
   background-color: #FFFEFC;
 }
 
 .edu-approach-cards-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
+  gap: 24px;
 }
 
 .edu-approach-card-v2 {
   background: #FFFFFF;
   border: 1px solid rgba(217, 165, 46, 0.2);
   border-radius: 20px;
-  padding: 38px 30px;
+  padding: 28px 24px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   display: flex;
@@ -639,7 +639,7 @@
    6. Admissions Calendar Roadmap
    ---------------------------------------------------------- */
 .edu-roadmap-section {
-  padding: 100px 0;
+  padding: 56px 0;
   background: #FFF9F0;
   border-top: 1px solid rgba(217, 165, 46, 0.15);
 }
@@ -690,7 +690,7 @@
    7. High-Converting Final CTA Section
    ---------------------------------------------------------- */
 .edu-final-cta-section {
-  padding: 110px 0;
+  padding: 60px 0;
   background: radial-gradient(circle at 50% 10%, #29202A 0%, #17131D 60%, #0F0D14 100%);
   color: #FFFEFC;
   text-align: center;
@@ -827,7 +827,7 @@
 
 @media (max-width: 768px) {
   .edu-hero {
-    padding: 50px 0 70px;
+    padding: 36px 0 44px;
   }
 
   .edu-hero-img {

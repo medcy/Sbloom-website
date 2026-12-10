@@ -31,7 +31,7 @@ const TEXT_INPUT_SELECTOR = [
   '[contenteditable="true"]',
 ].join(', ');
 
-const LOTUS_CURSOR_SRC = '/images/golden-lotus-cursor.png?v=gold';
+const LOTUS_CURSOR_SRC = '/images/golden-lotus-cursor.png?v=dark-brown';
 
 export const GoldenLotusCursor: React.FC = () => {
   const [isEnabled, setIsEnabled] = useState(false);

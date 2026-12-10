@@ -312,17 +312,6 @@ var Navbar = () => {
 								children: "Proof of Work"
 							}) }),
 							/* @__PURE__ */ jsx("li", {
-								className: "nav-workspace-item",
-								children: /* @__PURE__ */ jsx("a", {
-									href: "https://sbloom.ottobon.in/provider",
-									className: "nav-link nav-affiliate-link",
-									target: "_blank",
-									rel: "noopener noreferrer",
-									onClick: handleMobileClick,
-									children: "Affiliate Marketing"
-								})
-							}),
-							/* @__PURE__ */ jsx("li", {
 								className: "nav-cta-item",
 								children: /* @__PURE__ */ jsx(Link, {
 									to: "/contact",
@@ -1003,7 +992,7 @@ var TEXT_INPUT_SELECTOR = [
 	"textarea",
 	"[contenteditable=\"true\"]"
 ].join(", ");
-var LOTUS_CURSOR_SRC = "/images/golden-lotus-cursor.png?v=gold";
+var LOTUS_CURSOR_SRC = "/images/golden-lotus-cursor.png?v=dark-brown";
 var GoldenLotusCursor = () => {
 	const [isEnabled, setIsEnabled] = useState(false);
 	const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
@@ -3450,14 +3439,13 @@ var HomePricingSection = () => {
 							period: "/month",
 							features: ["8 High-Impact Reels + 20 Branded Posts monthly", "Content strategy, scriptwriting, hooks & caption optimization"],
 							complimentaryOffer: {
-								eyebrow: "COMPLIMENTARY BENEFIT",
-								title: "Google Business Profile Management",
+								eyebrow: "COMPLIMENTARY",
+								title: "GBP Management",
 								highlight: "FREE!",
-								regularValue: "Regular Value: ₹500/month",
-								savingsBadge: "YOU SAVE ₹500/MONTH",
-								description: "Get complete GBP management included with your Social Media Management subscription at no additional cost."
+								savingsBadge: "SAVE ₹500/MO",
+								description: "Regular ₹500/mo value included at no extra cost."
 							},
-							footnote: "* Note: If you require 20+ reels, it will come under Motion. Motion post pricing may vary.",
+							footnote: "* 20+ reels come under Motion (pricing may vary).",
 							proofLink: "/proof-of-work?service=social",
 							actionLabel: "View Proof of Work"
 						},
@@ -3476,7 +3464,7 @@ var HomePricingSection = () => {
 							tier2Price: "₹3,000",
 							tier2Note: "If you don't have a Meta/Google Business account",
 							features: ["Hyper-targeted Meta (Insta/FB) & Google Search campaigns", "Transparent weekly analytics & ROAS tracking dashboard"],
-							footnote: "* Note: Ad funding must be provided by the client. We do not provide ad funding. Our charge covers only the running and management of your ads.",
+							footnote: "* Client provides ad spend; our fee covers campaign management only.",
 							proofLink: "/proof-of-work?service=ads",
 							actionLabel: "View Proof of Work"
 						}
@@ -3562,34 +3550,34 @@ var HomePricingSection = () => {
 									children: [
 										/* @__PURE__ */ jsxs("div", {
 											className: "home-pricing-offer-header",
-											children: [/* @__PURE__ */ jsx(Gift, {
-												size: 15,
-												strokeWidth: 2.2,
-												className: "home-pricing-offer-icon"
-											}), /* @__PURE__ */ jsx("span", {
-												className: "home-pricing-offer-eyebrow",
-												children: plan.complimentaryOffer.eyebrow
-											})]
-										}),
-										/* @__PURE__ */ jsxs("div", {
-											className: "home-pricing-offer-main",
-											children: [/* @__PURE__ */ jsx("div", {
-												className: "home-pricing-offer-title",
-												children: plan.complimentaryOffer.title
-											}), /* @__PURE__ */ jsx("div", {
-												className: "home-pricing-offer-free",
-												children: plan.complimentaryOffer.highlight
-											})]
-										}),
-										/* @__PURE__ */ jsxs("div", {
-											className: "home-pricing-offer-savings-row",
-											children: [/* @__PURE__ */ jsx("span", {
-												className: "home-pricing-offer-regular",
-												children: plan.complimentaryOffer.regularValue
+											children: [/* @__PURE__ */ jsxs("span", {
+												className: "home-pricing-offer-tag",
+												children: [/* @__PURE__ */ jsx(Gift, {
+													size: 13,
+													strokeWidth: 2.2,
+													className: "home-pricing-offer-icon"
+												}), /* @__PURE__ */ jsx("span", {
+													className: "home-pricing-offer-eyebrow",
+													children: plan.complimentaryOffer.eyebrow
+												})]
 											}), /* @__PURE__ */ jsx("span", {
 												className: "home-pricing-offer-badge",
 												children: plan.complimentaryOffer.savingsBadge
 											})]
+										}),
+										/* @__PURE__ */ jsxs("div", {
+											className: "home-pricing-offer-main",
+											children: [
+												/* @__PURE__ */ jsx("span", {
+													className: "home-pricing-offer-title",
+													children: plan.complimentaryOffer.title
+												}),
+												" ",
+												/* @__PURE__ */ jsx("span", {
+													className: "home-pricing-offer-free",
+													children: plan.complimentaryOffer.highlight
+												})
+											]
 										}),
 										/* @__PURE__ */ jsx("p", {
 											className: "home-pricing-offer-desc",
@@ -9161,7 +9149,7 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/root-kWAav0Yd.js",
+			"module": "/assets/root-BaNEYgSM.js",
 			"imports": [
 				"/assets/jsx-runtime-BZFlhNN9.js",
 				"/assets/createLucideIcon-P2EIkAA3.js",
@@ -9176,7 +9164,7 @@ var server_manifest_default = {
 				"/assets/phone-DAHHXIul.js",
 				"/assets/globe-txhNG0Bi.js"
 			],
-			"css": ["/assets/root-DzX_jsIF.css"],
+			"css": ["/assets/root-qfh_nXW0.css"],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
 			"clientMiddlewareModule": void 0,
@@ -9195,7 +9183,7 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/home-DJTgd0Fm.js",
+			"module": "/assets/home-CTiRAhAd.js",
 			"imports": [
 				"/assets/jsx-runtime-BZFlhNN9.js",
 				"/assets/ScrollReveal-Dr9ZMo9Z.js",
@@ -9217,7 +9205,7 @@ var server_manifest_default = {
 				"/assets/globe-txhNG0Bi.js",
 				"/assets/x-D9b8l9Jv.js"
 			],
-			"css": ["/assets/home-DTGTIK13.css"],
+			"css": ["/assets/home-SGpJT4zs.css"],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
 			"clientMiddlewareModule": void 0,
@@ -9236,7 +9224,7 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/education-DT2xtMJY.js",
+			"module": "/assets/education-BokPIs0s.js",
 			"imports": [
 				"/assets/jsx-runtime-BZFlhNN9.js",
 				"/assets/ScrollReveal-Dr9ZMo9Z.js",
@@ -9248,7 +9236,7 @@ var server_manifest_default = {
 				"/assets/arrow-right-Cl5AYK_d.js",
 				"/assets/createLucideIcon-P2EIkAA3.js"
 			],
-			"css": ["/assets/IndustryPage-DaNxJRA9.css"],
+			"css": ["/assets/IndustryPage-USmBUvOL.css"],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
 			"clientMiddlewareModule": void 0,
@@ -9267,7 +9255,7 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/healthcare-CBn0QPz7.js",
+			"module": "/assets/healthcare-BsUBL_ka.js",
 			"imports": [
 				"/assets/jsx-runtime-BZFlhNN9.js",
 				"/assets/ScrollReveal-Dr9ZMo9Z.js",
@@ -9279,7 +9267,7 @@ var server_manifest_default = {
 				"/assets/arrow-right-Cl5AYK_d.js",
 				"/assets/createLucideIcon-P2EIkAA3.js"
 			],
-			"css": ["/assets/IndustryPage-DaNxJRA9.css"],
+			"css": ["/assets/IndustryPage-USmBUvOL.css"],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
 			"clientMiddlewareModule": void 0,
@@ -9298,7 +9286,7 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/professional-services-D8ZhxBCG.js",
+			"module": "/assets/professional-services-CaSnawBb.js",
 			"imports": [
 				"/assets/jsx-runtime-BZFlhNN9.js",
 				"/assets/ScrollReveal-Dr9ZMo9Z.js",
@@ -9310,7 +9298,7 @@ var server_manifest_default = {
 				"/assets/sparkles-BunwYh8j.js",
 				"/assets/compass-C1QpGQtx.js"
 			],
-			"css": ["/assets/professional-services-Dp8oGgwr.css", "/assets/IndustryPage-DaNxJRA9.css"],
+			"css": ["/assets/professional-services-Dp8oGgwr.css", "/assets/IndustryPage-USmBUvOL.css"],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
 			"clientMiddlewareModule": void 0,
@@ -9329,10 +9317,10 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/solutions-CS3SvNh5.js",
+			"module": "/assets/solutions-CbtPJlCw.js",
 			"imports": [
 				"/assets/jsx-runtime-BZFlhNN9.js",
-				"/assets/SolutionsOverviewPage-BAiOvCYo.js",
+				"/assets/SolutionsOverviewPage-seNF93I6.js",
 				"/assets/proxy-uf-nINbG.js",
 				"/assets/AnimatePresence-DjRHQz1_.js",
 				"/assets/globe-txhNG0Bi.js",
@@ -9347,7 +9335,7 @@ var server_manifest_default = {
 				"/assets/circle-check-CYhHGz0j.js",
 				"/assets/ScrollReveal-Dr9ZMo9Z.js"
 			],
-			"css": ["/assets/SolutionsOverviewPage-TOZePVRo.css"],
+			"css": ["/assets/SolutionsOverviewPage-D1Md6sbt.css"],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
 			"clientMiddlewareModule": void 0,
@@ -9366,10 +9354,10 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/build-BIEZeWio.js",
+			"module": "/assets/build-BL6Arzd-.js",
 			"imports": [
 				"/assets/jsx-runtime-BZFlhNN9.js",
-				"/assets/SolutionsOverviewPage-BAiOvCYo.js",
+				"/assets/SolutionsOverviewPage-seNF93I6.js",
 				"/assets/proxy-uf-nINbG.js",
 				"/assets/AnimatePresence-DjRHQz1_.js",
 				"/assets/globe-txhNG0Bi.js",
@@ -9384,7 +9372,7 @@ var server_manifest_default = {
 				"/assets/circle-check-CYhHGz0j.js",
 				"/assets/ScrollReveal-Dr9ZMo9Z.js"
 			],
-			"css": ["/assets/SolutionsOverviewPage-TOZePVRo.css"],
+			"css": ["/assets/SolutionsOverviewPage-D1Md6sbt.css"],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
 			"clientMiddlewareModule": void 0,
@@ -9403,10 +9391,10 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/create-CijYt1Ho.js",
+			"module": "/assets/create-Bc6eH4a7.js",
 			"imports": [
 				"/assets/jsx-runtime-BZFlhNN9.js",
-				"/assets/SolutionsOverviewPage-BAiOvCYo.js",
+				"/assets/SolutionsOverviewPage-seNF93I6.js",
 				"/assets/proxy-uf-nINbG.js",
 				"/assets/AnimatePresence-DjRHQz1_.js",
 				"/assets/globe-txhNG0Bi.js",
@@ -9421,7 +9409,7 @@ var server_manifest_default = {
 				"/assets/circle-check-CYhHGz0j.js",
 				"/assets/ScrollReveal-Dr9ZMo9Z.js"
 			],
-			"css": ["/assets/SolutionsOverviewPage-TOZePVRo.css"],
+			"css": ["/assets/SolutionsOverviewPage-D1Md6sbt.css"],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
 			"clientMiddlewareModule": void 0,
@@ -9440,10 +9428,10 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/promote-CBip2iPS.js",
+			"module": "/assets/promote-Cp6QR419.js",
 			"imports": [
 				"/assets/jsx-runtime-BZFlhNN9.js",
-				"/assets/SolutionsOverviewPage-BAiOvCYo.js",
+				"/assets/SolutionsOverviewPage-seNF93I6.js",
 				"/assets/proxy-uf-nINbG.js",
 				"/assets/AnimatePresence-DjRHQz1_.js",
 				"/assets/globe-txhNG0Bi.js",
@@ -9458,7 +9446,7 @@ var server_manifest_default = {
 				"/assets/circle-check-CYhHGz0j.js",
 				"/assets/ScrollReveal-Dr9ZMo9Z.js"
 			],
-			"css": ["/assets/SolutionsOverviewPage-TOZePVRo.css"],
+			"css": ["/assets/SolutionsOverviewPage-D1Md6sbt.css"],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
 			"clientMiddlewareModule": void 0,
@@ -9539,7 +9527,7 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/creative-workspace-Bv37Og-n.js",
+			"module": "/assets/creative-workspace-CFRvospg.js",
 			"imports": [
 				"/assets/jsx-runtime-BZFlhNN9.js",
 				"/assets/ScrollReveal-Dr9ZMo9Z.js",
@@ -9554,7 +9542,7 @@ var server_manifest_default = {
 				"/assets/film-DpaZWU5H.js",
 				"/assets/file-text-Bj5uJ28h.js"
 			],
-			"css": ["/assets/creative-workspace-DgzZnt3a.css"],
+			"css": ["/assets/creative-workspace-BfBrteZr.css"],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
 			"clientMiddlewareModule": void 0,
@@ -9627,7 +9615,7 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/proof-of-work-RzG_jcQK.js",
+			"module": "/assets/proof-of-work-TXIsFOoQ.js",
 			"imports": [
 				"/assets/jsx-runtime-BZFlhNN9.js",
 				"/assets/arrow-right-Cl5AYK_d.js",
@@ -9648,19 +9636,19 @@ var server_manifest_default = {
 				"/assets/AnimatePresence-DjRHQz1_.js",
 				"/assets/ScrollReveal-Dr9ZMo9Z.js"
 			],
-			"css": ["/assets/proof-of-work-CCyIXzzI.css"],
+			"css": ["/assets/proof-of-work-CstLB0yn.css"],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
 			"clientMiddlewareModule": void 0,
 			"hydrateFallbackModule": void 0
 		}
 	},
-	"url": "/assets/manifest-f6601c5f.js",
-	"version": "f6601c5f",
+	"url": "/assets/manifest-c072278e.js",
+	"version": "c072278e",
 	"sri": void 0
 };
 // \0virtual:react-router/server-build
-var assetsBuildDirectory = "build/client";
+var assetsBuildDirectory = "build\\client";
 var basename = "/";
 var future = {
 	"unstable_optimizeDeps": false,

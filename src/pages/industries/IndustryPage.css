@@ -12,8 +12,8 @@
   min-height: 100vh;
   background-color: #FAF7F1;
   color: #1E1611;
-  padding-top: 86px; /* Offset for fixed navbar */
-  padding-bottom: 70px;
+  padding-top: 80px; /* Offset for fixed navbar */
+  padding-bottom: 48px;
   overflow-x: hidden;
   box-sizing: border-box;
 }
@@ -53,10 +53,10 @@
 .industry-hero-grid {
   display: grid;
   grid-template-columns: 48fr 52fr;
-  gap: 40px;
+  gap: 32px;
   align-items: center;
-  padding-top: 16px;
-  padding-bottom: 36px;
+  padding-top: 12px;
+  padding-bottom: 24px;
 }
 
 .industry-hero-left {

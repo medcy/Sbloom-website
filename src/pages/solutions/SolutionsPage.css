@@ -16,7 +16,7 @@
   font-family: var(--font-body);
   position: relative;
   overflow: visible;
-  padding-bottom: 80px;
+  padding-bottom: 48px;
 }
 
 /* Background ambient warmth */
@@ -47,8 +47,8 @@
    ========================================================================== */
 
 .sol-hero-intro {
-  padding-top: 80px;
-  padding-bottom: 12px;
+  padding-top: 76px;
+  padding-bottom: 10px;
   text-align: center;
 }
 

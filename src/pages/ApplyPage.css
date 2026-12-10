@@ -10,7 +10,7 @@
     radial-gradient(ellipse at 20% 90%, rgba(240, 226, 210, 0.7) 0%, transparent 65%);
   position: relative;
   overflow: hidden;
-  padding: 40px 20px 100px;
+  padding: 32px 20px 56px;
   color: #1F1915;
 }
 
@@ -97,7 +97,7 @@
   background: #FFFFFF;
   border: 1.5px solid #EBE0D2;
   border-radius: 28px;
-  padding: 48px 44px;
+  padding: 34px 32px;
   box-shadow: 0 16px 45px rgba(80, 55, 30, 0.07);
   position: relative;
 }
@@ -112,8 +112,8 @@
 /* Header */
 .apply-card-header {
   text-align: center;
-  margin-bottom: 38px;
-  padding-bottom: 28px;
+  margin-bottom: 26px;
+  padding-bottom: 20px;
   border-bottom: 1px solid #F0E5D7;
 }
 
@@ -384,7 +384,7 @@
   background: #FFFFFF;
   border: 1.5px solid #EBE0D2;
   border-radius: 28px;
-  padding: 56px 40px;
+  padding: 40px 32px;
   text-align: center;
   box-shadow: 0 16px 45px rgba(80, 55, 30, 0.07);
 }

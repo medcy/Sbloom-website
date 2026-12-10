@@ -78,15 +78,13 @@ export const HomePricingSection: React.FC = () => {
         'Content strategy, scriptwriting, hooks & caption optimization',
       ],
       complimentaryOffer: {
-        eyebrow: 'COMPLIMENTARY BENEFIT',
-        title: 'Google Business Profile Management',
+        eyebrow: 'COMPLIMENTARY',
+        title: 'GBP Management',
         highlight: 'FREE!',
-        regularValue: 'Regular Value: ₹500/month',
-        savingsBadge: 'YOU SAVE ₹500/MONTH',
-        description:
-          'Get complete GBP management included with your Social Media Management subscription at no additional cost.',
+        savingsBadge: 'SAVE ₹500/MO',
+        description: 'Regular ₹500/mo value included at no extra cost.',
       },
-      footnote: '* Note: If you require 20+ reels, it will come under Motion. Motion post pricing may vary.',
+      footnote: '* 20+ reels come under Motion (pricing may vary).',
       proofLink: '/proof-of-work?service=social',
       actionLabel: 'View Proof of Work',
     },
@@ -105,7 +103,7 @@ export const HomePricingSection: React.FC = () => {
         'Hyper-targeted Meta (Insta/FB) & Google Search campaigns',
         'Transparent weekly analytics & ROAS tracking dashboard',
       ],
-      footnote: '* Note: Ad funding must be provided by the client. We do not provide ad funding. Our charge covers only the running and management of your ads.',
+      footnote: '* Client provides ad spend; our fee covers campaign management only.',
       proofLink: '/proof-of-work?service=ads',
       actionLabel: 'View Proof of Work',
     },
@@ -192,27 +190,23 @@ export const HomePricingSection: React.FC = () => {
                 {plan.complimentaryOffer && (
                   <div className="home-pricing-offer-box" role="note" aria-label="Complimentary Benefit">
                     <div className="home-pricing-offer-header">
-                      <Gift size={15} strokeWidth={2.2} className="home-pricing-offer-icon" />
-                      <span className="home-pricing-offer-eyebrow">
-                        {plan.complimentaryOffer.eyebrow}
+                      <span className="home-pricing-offer-tag">
+                        <Gift size={13} strokeWidth={2.2} className="home-pricing-offer-icon" />
+                        <span className="home-pricing-offer-eyebrow">
+                          {plan.complimentaryOffer.eyebrow}
+                        </span>
+                      </span>
+                      <span className="home-pricing-offer-badge">
+                        {plan.complimentaryOffer.savingsBadge}
                       </span>
                     </div>
 
                     <div className="home-pricing-offer-main">
-                      <div className="home-pricing-offer-title">
+                      <span className="home-pricing-offer-title">
                         {plan.complimentaryOffer.title}
-                      </div>
-                      <div className="home-pricing-offer-free">
+                      </span>{' '}
+                      <span className="home-pricing-offer-free">
                         {plan.complimentaryOffer.highlight}
-                      </div>
-                    </div>
-
-                    <div className="home-pricing-offer-savings-row">
-                      <span className="home-pricing-offer-regular">
-                        {plan.complimentaryOffer.regularValue}
-                      </span>
-                      <span className="home-pricing-offer-badge">
-                        {plan.complimentaryOffer.savingsBadge}
                       </span>
                     </div>
 
