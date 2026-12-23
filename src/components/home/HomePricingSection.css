@@ -82,14 +82,15 @@
 }
 
 /* ==========================================================================
-   4 PRICING CARDS GRID (Four equal-width cards with 20-24px gaps)
+   3 PRICING CARDS GRID (Three equal-width cards)
    ========================================================================== */
 
 .home-pricing-cards-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
-  margin-bottom: 18px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 1120px;
+  margin: 0 auto 18px;
   align-items: stretch;
 }
 
@@ -440,16 +441,21 @@
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
 
-@media (max-width: 1200px) {
+@media (max-width: 960px) {
+  .home-pricing-container {
+    padding: 0 24px;
+  }
+
   .home-pricing-cards-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
+    grid-template-columns: 1fr;
+    max-width: 520px;
+    gap: 16px;
   }
 }
 
 @media (max-width: 768px) {
   .home-pricing-section {
-    padding: 56px 0 48px;
+    padding: 36px 0;
   }
 
   .home-pricing-container {
@@ -457,23 +463,23 @@
   }
 
   .home-pricing-hero-row {
-    margin-bottom: 32px;
+    margin-bottom: 20px;
   }
 }
 
 @media (max-width: 640px) {
   .home-pricing-section {
-    padding: 44px 0 36px;
+    padding: 32px 0;
   }
 
   .home-pricing-cards-grid {
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: 16px;
   }
 
   .home-pricing-card {
     min-height: auto;
-    padding: 22px 18px 18px;
+    padding: 18px 16px 14px;
   }
 
   .home-pricing-card-top-badge {

@@ -549,10 +549,14 @@
 }
 
 @media (max-width: 768px) {
+  .ps-page-container {
+    padding-top: 74px;
+    padding-bottom: 36px;
+  }
   .ps-banner-cta {
     flex-direction: column;
     text-align: center;
-    padding: 18px;
+    padding: 18px 16px;
   }
 }
 

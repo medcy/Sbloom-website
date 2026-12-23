@@ -36,11 +36,10 @@ export const WhyBetter: React.FC = () => {
       tag: 'RADICAL AFFORDABILITY',
       title: 'Genuinely Budget-Friendly & Transparent',
       bullets: [
-        'Full GBP optimization from ₹2,000/month',
-        'AI Website + SEO from ₹5,000/month',
-        '8 Reels + 20 Posts via Meta Suite from ₹10,000/mo',
+        'Full Google Business Profile setup from ₹500/month',
+        'Mobile-ready Website + SEO from ₹5,000/month',
       ],
-      badge: 'Starts at ₹2,000/mo',
+      badge: 'Starts at ₹500/mo',
     },
   ];
 
@@ -100,7 +99,7 @@ export const WhyBetter: React.FC = () => {
               <div>
                 <h4 className="why-proof-banner-title">Don't take our word for it. Inspect our real client dashboards.</h4>
                 <p className="why-proof-banner-desc">
-                  Browse before-and-after performance metrics for Google Business Profile, websites, and Meta Business Suite campaigns.
+                  Browse before-and-after results for Google Business Profile, websites, and Google Ads campaigns.
                 </p>
               </div>
             </div>

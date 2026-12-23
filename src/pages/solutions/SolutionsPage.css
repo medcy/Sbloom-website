@@ -442,6 +442,15 @@
   justify-content: center;
 }
 
+.sol-card-visual-wrap:has(.is-portrait) {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 14px;
+  border-radius: 22px;
+  min-height: auto;
+}
+
 /* Wire line helpers */
 .sol-wire-line {
   height: 6px;
@@ -1428,14 +1437,33 @@
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
+.sol-promote-video-box.is-portrait {
+  width: 270px;
+  max-width: 100%;
+  aspect-ratio: 9 / 16;
+  margin: 0 auto;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1.5px rgba(201, 149, 46, 0.45), 0 12px 36px rgba(53, 37, 31, 0.18);
+}
+
 .sol-promote-video-box:hover {
   transform: translateY(-2px);
   box-shadow: 0 16px 44px rgba(53, 37, 31, 0.24);
 }
 
+.sol-promote-video-box.is-portrait:hover {
+  box-shadow: 0 0 0 1.5px rgba(201, 149, 46, 0.55), 0 16px 44px rgba(53, 37, 31, 0.24);
+}
+
 @media (max-width: 640px) {
   .sol-promote-video-box {
     aspect-ratio: 16 / 11;
+  }
+  .sol-promote-video-box.is-portrait {
+    width: 252px;
+    max-width: 100%;
+    aspect-ratio: 9 / 16;
   }
 }
 
@@ -1444,6 +1472,11 @@
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+.sol-promote-video-box.is-portrait .sol-promote-video-element {
+  object-fit: contain;
+  object-position: center center;
 }
 
 .sol-video-sound-floating-btn {
@@ -2253,6 +2286,20 @@
 }
 
 @media (max-width: 640px) {
+  .sol-page {
+    padding-bottom: 36px;
+  }
+  .sol-container {
+    padding: 0 16px;
+  }
+  .sol-hero-intro {
+    padding-top: 72px;
+    padding-bottom: 8px;
+  }
+  .sol-page-card {
+    padding: 18px 16px;
+    border-radius: 18px;
+  }
   .sol-pill-nav-wrap {
     overflow-x: auto;
     justify-content: flex-start;
@@ -2432,10 +2479,136 @@
   font-weight: 700;
 }
 
+.sol-video-ambient-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.18);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.sol-promote-video-box:hover .sol-video-ambient-progress {
+  opacity: 0;
+}
+
+.sol-video-ambient-progress-fill {
+  height: 100%;
+  background: #E7BD62;
+  transition: width 0.15s linear;
+}
+
+.sol-video-bottom-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 22px 12px 10px;
+  background: linear-gradient(to top, rgba(20, 14, 10, 0.92) 0%, rgba(20, 14, 10, 0.65) 55%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 6;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+}
+
+.sol-promote-video-box:hover .sol-video-bottom-bar,
+.sol-promote-video-box.is-paused .sol-video-bottom-bar {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.sol-video-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+  margin: 0;
+  transition: height 0.15s ease;
+}
+
+.sol-video-range:hover {
+  height: 6px;
+}
+
+.sol-video-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #E7BD62;
+  border: 2px solid #FFFCF7;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+}
+
+.sol-video-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #E7BD62;
+  border: 2px solid #FFFCF7;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+}
+
+.sol-video-bottom-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sol-video-bottom-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sol-video-bar-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFCF7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sol-video-bar-btn:hover {
+  background: #C9952E;
+  color: #35251F;
+}
+
+.sol-video-time {
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #FFFCF7;
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Video Card Wrapper */
 .sol-cv-video-card {
   padding: 0;
-  overflow: hidden;
+  gap: 0;
+  height: auto;
+  overflow: visible;
   background: transparent;
   border: none;
   box-shadow: none;

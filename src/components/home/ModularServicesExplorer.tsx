@@ -13,7 +13,7 @@ import {
   Target,
   Compass
 } from 'lucide-react';
-import { MODULAR_SERVICES, type ModularServiceItem } from '../../data/contentData';
+import { MODULAR_SERVICES, PROVIDER_PORTAL_URL } from '../../data/contentData';
 import { ScrollReveal } from '../ScrollReveal';
 import './ModularServicesExplorer.css';
 
@@ -104,7 +104,7 @@ export const ModularServicesExplorer: React.FC = () => {
                 <div className="mse-card-col-left">
                   <div className="mse-card-meta">
                     <span className="mse-meta-pill">
-                      {activeService.environment} · {activeService.source}
+                      {activeService.badgeLabel || `${activeService.environment} · ${activeService.source}`}
                     </span>
                     <span className="mse-meta-category">{activeService.category}</span>
                   </div>
@@ -121,11 +121,11 @@ export const ModularServicesExplorer: React.FC = () => {
                     <p className="mse-forwho-text">{activeService.forWho}</p>
                   </div>
 
-                  {/* Revenue Result Highlight */}
+                  {/* Revenue Result / Why It Works Highlight */}
                   <div className="mse-revenue-box">
                     <div className="mse-revenue-badge">
                       <TrendingUp size={16} />
-                      <span>REVENUE IMPACT</span>
+                      <span>{activeService.impactLabel || 'REVENUE IMPACT'}</span>
                     </div>
                     <p className="mse-revenue-text">{activeService.revenueImpact}</p>
                   </div>
@@ -133,7 +133,7 @@ export const ModularServicesExplorer: React.FC = () => {
                   <div className="mse-card-actions">
                     {activeService.id === 'advisors' ? (
                       <a
-                        href="https://sbloom.ottobon.in/provider"
+                        href={PROVIDER_PORTAL_URL}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn-final-primary mse-action-btn"
@@ -141,12 +141,20 @@ export const ModularServicesExplorer: React.FC = () => {
                         <span>Go to Affiliate Provider Portal</span>
                         <ArrowRight size={16} />
                       </a>
+                    ) : activeService.id === 'influencers' ? (
+                      <Link
+                        to="/influencer"
+                        className="btn-final-primary mse-action-btn"
+                      >
+                        <span>Explore Influencer Platform</span>
+                        <ArrowRight size={16} />
+                      </Link>
                     ) : (
                       <Link
                         to={`/contact?service=${activeService.id}`}
                         className="btn-final-primary mse-action-btn"
                       >
-                        <span>Inquire for {activeService.shortLabel}</span>
+                        <span>{activeService.ctaLabel || `Inquire for ${activeService.shortLabel}`}</span>
                         <ArrowRight size={16} />
                       </Link>
                     )}
@@ -157,7 +165,9 @@ export const ModularServicesExplorer: React.FC = () => {
                 <div className="mse-card-col-right">
                   <div className="mse-help-header">
                     <span className="mse-help-eyebrow">THE SBLOOM ADVANTAGE</span>
-                    <h4 className="mse-help-heading">Exactly How We Help You:</h4>
+                    <h4 className="mse-help-heading">
+                      {activeService.howWeHelpHeading || 'Exactly How We Help You:'}
+                    </h4>
                   </div>
 
                   <div className="mse-help-steps">

@@ -1,0 +1,126 @@
+/* ==========================================================================
+   HOME GROWTH STATEMENT SECTION
+   ========================================================================== */
+
+.hgs-section {
+  padding: 20px 0 28px;
+  position: relative;
+  z-index: 2;
+}
+
+.hgs-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(155deg, #FFFDF9 0%, #FBF5EA 100%);
+  border: 1.5px solid #EAD9C2;
+  border-radius: 22px;
+  padding: 36px 32px;
+  text-align: center;
+  max-width: 980px;
+  margin: 0 auto;
+  box-shadow: 0 12px 32px rgba(72, 48, 24, 0.06);
+}
+
+.hgs-top-accent {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #C89232, transparent);
+  border-radius: 0 0 4px 4px;
+}
+
+.hgs-eyebrow-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 14px;
+  border-radius: 9999px;
+  background: #F6EAD6;
+  border: 1px solid #E8D1AE;
+  margin-bottom: 14px;
+}
+
+.hgs-eyebrow-icon {
+  color: #9A631D;
+}
+
+.hgs-eyebrow {
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  color: #87551A;
+}
+
+.hgs-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+  font-weight: 800;
+  color: #1F1915;
+  line-height: 1.24;
+  margin: 0 auto 12px;
+  max-width: 860px;
+  letter-spacing: -0.02em;
+}
+
+.hgs-title-gold {
+  color: #9E6319;
+  white-space: nowrap;
+}
+
+.hgs-desc {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #55473A;
+  max-width: 640px;
+  margin: 0 auto 22px;
+}
+
+.hgs-cta-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.hgs-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: #261A13;
+  color: #FAF6EF;
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  font-weight: 700;
+  padding: 13px 26px;
+  border-radius: 9999px;
+  text-decoration: none;
+  border: 1.5px solid #261A13;
+  box-shadow: 0 8px 20px rgba(38, 26, 19, 0.16);
+  transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.hgs-cta-btn:hover {
+  background: #38271D;
+  border-color: #B47E35;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(38, 26, 19, 0.22);
+}
+
+@media (max-width: 640px) {
+  .hgs-section {
+    padding: 14px 0 22px;
+  }
+
+  .hgs-card {
+    padding: 28px 20px;
+    border-radius: 18px;
+  }
+
+  .hgs-cta-btn {
+    width: 100%;
+  }
+}

@@ -499,8 +499,30 @@
 }
 
 @media (max-width: 768px) {
+  .proof-page {
+    padding-top: 74px;
+    padding-bottom: 36px;
+  }
+  .proof-main-container {
+    padding: 0 16px;
+  }
+  .proof-pill-nav-wrap {
+    overflow-x: auto;
+    justify-content: flex-start;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .proof-pill-nav-wrap::-webkit-scrollbar {
+    display: none;
+  }
+  .proof-pill-nav {
+    display: inline-flex;
+    flex-wrap: nowrap;
+  }
   .pow-showcase-card {
-    padding: 24px 20px;
+    padding: 20px 16px;
+    border-radius: 18px;
   }
   .pow-bottom-features-bar {
     grid-template-columns: 1fr;
@@ -508,11 +530,16 @@
   }
   .proof-why-box {
     grid-template-columns: 1fr;
-    padding: 30px 20px;
-    gap: 24px;
+    padding: 24px 16px;
+    gap: 20px;
+    border-radius: 18px;
+  }
+  .proof-why-cta-card {
+    padding: 22px 18px;
+    max-width: 100%;
   }
   .proof-pill-tab-btn {
-    padding: 8px 14px;
-    font-size: 0.84rem;
+    padding: 7px 14px;
+    font-size: 0.8rem;
   }
 }

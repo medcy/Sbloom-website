@@ -1,3 +1,7 @@
+export const PROVIDER_PORTAL_URL = import.meta.env.DEV
+  ? 'http://localhost:5174/provider'
+  : 'https://sbloom.ottobon.in/provider';
+
 export interface ServicePillar {
   num: string;
   title: string;
@@ -10,16 +14,20 @@ export interface ModularServiceItem {
   num: string;
   name: string;
   shortLabel: string;
+  badgeLabel?: string;
   category: string;
-  environment: 'In-Person' | 'Digital';
+  environment: 'In-Person' | 'Digital' | 'In-Person & Digital';
   source: 'Internal' | 'External';
   tagline: string;
   forWho: string;
+  impactLabel?: string;
+  howWeHelpHeading?: string;
   howWeHelp: {
     title: string;
     description: string;
   }[];
   revenueImpact: string;
+  ctaLabel?: string;
   deliverables: string[];
 }
 
@@ -27,33 +35,38 @@ export const MODULAR_SERVICES: ModularServiceItem[] = [
   {
     id: 'digital',
     num: '01',
-    name: 'Core Digital Presence (Website, Google & Social)',
+    name: 'Core Digital Presence (Website, Google, SEO & Social Media Management)',
     shortLabel: 'Website & Google',
-    category: 'Digital · Internal Conversion Assets',
+    category: 'Website, Google Business Profile, SEO & Social Media Management',
     environment: 'Digital',
     source: 'Internal',
-    tagline: 'Turn people searching for your services into paying customers.',
-    forWho: 'Businesses losing customers because their online presence looks outdated or doesn’t show up when people search for them.',
+    tagline: 'Get discovered. Build trust. Grow online.',
+    forWho: 'Businesses looking to strengthen their online presence and attract more customers.',
     howWeHelp: [
       {
-        title: 'High-Conversion Website',
-        description: 'Not a slow, bloated brochure. A clean, rapid website engineered for one goal: getting visitors to call, WhatsApp, or book a consultation immediately.'
+        title: 'Website Design & Development',
+        description: 'Modern, responsive and conversion-focused websites.'
       },
       {
-        title: 'Google Business Profile (Map Pack Top 3)',
-        description: 'We optimize and manage your Google profile to rank in the Top 3 on Google Maps when locals search for your services.'
+        title: 'Google Business Profile',
+        description: 'Improve Google Search and Maps visibility.'
       },
       {
-        title: 'Active Social Media Authority',
-        description: 'Credible, consistent profiles that showcase patient/student proof, address doubts, and validate your reputation before they call.'
+        title: 'Search Engine Optimization',
+        description: 'Improve search rankings and organic discovery.'
+      },
+      {
+        title: 'Social Media Management',
+        description: 'Consistent brand presence and audience engagement.'
       }
     ],
-    revenueImpact: 'Whenever someone searches for what you do, they find you first, trust your reputation, and contact your business right away.',
+    revenueImpact: 'Help customers find your business, explore your services and connect with you.',
+    ctaLabel: 'Inquire for Website, GBP, SEO & Social',
     deliverables: [
-      'Conversion-Optimized High-Speed Website',
-      'Google Business Profile (GBP) Local SEO & Reviews',
-      'Social Media Profiles & Trust Nurturing',
-      'Direct WhatsApp & Call Lead Funnels'
+      'Google Business Profile Management',
+      'Website Design & Development',
+      'Search Engine Optimization (SEO)',
+      'Social Media Management'
     ]
   },
   {
@@ -93,31 +106,34 @@ export const MODULAR_SERVICES: ModularServiceItem[] = [
     num: '03',
     name: 'Influencer Partnerships',
     shortLabel: 'Influencer Reach',
-    category: 'Digital · External Creator Amplification',
+    badgeLabel: 'INFLUENCER COLLABORATIONS',
+    category: 'Connect Businesses & Influencers',
     environment: 'Digital',
     source: 'External',
-    tagline: 'Trusted voices telling their followers to choose your business.',
-    forWho: 'Businesses that want immediate local recognition and a rapid influx of warm inquiries.',
+    tagline: 'Grow your business with trusted influencers—from first proposal to final results, all in one place.',
+    forWho: 'Businesses looking to reach real customers, and Influencers looking for paid brand collaborations.',
+    impactLabel: 'WHY IT WORKS',
+    howWeHelpHeading: 'How It Helps You:',
     howWeHelp: [
       {
-        title: 'Matching Respected Voices',
-        description: 'No generic internet entertainers. We partner you with respected local and domain creators whom your audience genuinely trusts.'
+        title: 'The Right Influencers for Your Audience',
+        description: 'Work with verified local and niche influencers whose followers genuinely match what you offer.'
       },
       {
-        title: 'Authentic Educational Stories',
-        description: 'We script real, educational recommendations and behind-the-scenes walkthroughs—not cheesy scripted advertisements.'
+        title: 'Real Content You Approve First',
+        description: 'Influencers create clear, honest posts and videos—and your business reviews and approves everything before it goes live.'
       },
       {
-        title: 'Direct Inbound Lead Routing',
-        description: 'Every post or video guides interested viewers directly into your consultation link, registration form, or WhatsApp desk.'
+        title: 'Clear Tracking From Post to Enquiry',
+        description: 'Every post links straight to your website or enquiry page, so you can easily track views, clicks, and results.'
       }
     ],
-    revenueImpact: 'Thousands of pre-warmed followers hear about your business from someone they already trust, creating an immediate surge in inquiries.',
+    revenueImpact: 'People trust recommendations from creators they already follow. Businesses gain real visibility, and influencers work under clear, fixed-fee terms.',
     deliverables: [
-      'Creator Vetting & Partnership Negotiation',
-      'Educational Video Scripting & Storytelling',
-      'Campaign Tracking & Link Attribution',
-      'Direct Consultation Booking Funnels'
+      'Influencer Discovery & Verification',
+      'Fixed-Fee Proposals & Clear Agreements',
+      'Content Review & Approval Before Posting',
+      'Simple Views, Clicks & Results Tracking'
     ]
   },
   {
@@ -223,10 +239,10 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     title: 'GET FOUND',
     subtitle: 'Help people find your business online and understand what you offer.',
     deliverables: [
-      'SEO & Search Visibility',
+      'Google Search & Local Visibility',
       'Google Business Profile',
-      'Website',
-      'Social Media Profiles'
+      'Mobile-Friendly Website',
+      'Customer Reviews & Trust'
     ]
   },
   {
@@ -235,18 +251,18 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     subtitle: 'Create clear content that helps people understand your business and remember you.',
     deliverables: [
       'Content Ideas & Planning',
-      'Social Media Content',
+      'Clear Service Guides',
       'Videos & Explainer Content',
-      'Ad Creatives'
+      'Google Ad Creatives'
     ]
   },
   {
     num: '03',
     title: 'REACH THE RIGHT PEOPLE',
-    subtitle: 'Get your business in front of the right people through online advertising and partnerships.',
+    subtitle: 'Get your business in front of the right people through search advertising and partnerships.',
     deliverables: [
-      'Meta Ads',
-      'Google Ads',
+      'Google Search Ads',
+      'Affiliate Partnerships',
       'Influencer Partnerships'
     ]
   }
@@ -359,8 +375,8 @@ export const TAILORED_STRATEGIES: Record<string, TailoredStrategyConfig> = {
       'Doctor & Specialist Branding',
       'Patient Education Content',
       'Clinical Explainer Videos',
-      'Healthcare Social Media Content',
-      'Healthcare Advertising',
+      'Google Business Profile Updates',
+      'Healthcare Search Visibility',
       'Expert Articles & Healthcare Content'
     ],
     organicTag: 'Your Knowledge. More Impact.',

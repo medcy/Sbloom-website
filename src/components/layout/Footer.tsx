@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router';
-import { Camera, MessageCircle, Briefcase, Mail, Phone, ArrowRight, Globe } from 'lucide-react';
+import { Briefcase, Mail, ArrowRight, Globe, Compass, Layers } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export const Footer: React.FC = () => {
@@ -74,11 +74,11 @@ export const Footer: React.FC = () => {
 
           <div className="footer-bottom-right">
             <div className="contact-tiles-wrapper">
-              <ContactTile letter="C" label="Instagram" icon={<Camera size={16} />} href="https://instagram.com" external />
-              <ContactTile letter="O" label="WhatsApp" icon={<MessageCircle size={16} />} href="https://wa.me/" external />
+              <ContactTile letter="C" label="Cases" icon={<Layers size={16} />} href="/proof-of-work" external={false} />
+              <ContactTile letter="O" label="Overview" icon={<Compass size={16} />} href="/solutions" external={false} />
               <ContactTile letter="N" label="LinkedIn" icon={<Briefcase size={16} />} href="https://linkedin.com" external />
               <ContactTile letter="T" label="Email" icon={<Mail size={16} />} href="mailto:hello@s-bloom.com" external />
-              <ContactTile letter="A" label="Phone" icon={<Phone size={16} />} href="tel:+1234567890" external />
+              <ContactTile letter="A" label="About" icon={<Globe size={16} />} href="/about" external={false} />
               <ContactTile letter="C" label="Website" icon={<Globe size={16} />} href="/" external={false} />
               <ContactTile letter="T" label="Contact" icon={<ArrowRight size={16} />} href="/contact" external={false} />
             </div>

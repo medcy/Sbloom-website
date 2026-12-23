@@ -11,6 +11,8 @@ import {
   ArrowLeft,
   Volume2,
   VolumeX,
+  Play,
+  Pause,
   UserCheck,
   CheckCircle2,
   Sparkles,
@@ -18,6 +20,7 @@ import {
   type LucideIcon
 } from 'lucide-react';
 import { ScrollReveal } from '../../components/ScrollReveal';
+import { PROVIDER_PORTAL_URL } from '../../data/contentData';
 import './SolutionsPage.css';
 
 interface SolutionsPageProps {
@@ -80,7 +83,7 @@ const STAGES: StageData[] = [
     bullets: [
       {
         title: 'High-Conversion Website',
-        text: 'Fast, clean, mobile-first design built specifically to drive phone calls and consultation bookings.',
+        text: 'Fast, clean, mobile-first design built specifically to guide visitors to your enquiry and consultation forms.',
         icon: Globe,
       },
       {
@@ -89,8 +92,8 @@ const STAGES: StageData[] = [
         icon: MapPin,
       },
       {
-        title: 'Direct WhatsApp & Call Routing',
-        text: 'Instant click-to-call and chat buttons routing buyers directly into your front desk.',
+        title: 'Simple Enquiry & Booking Forms',
+        text: 'Clear online forms and booking flows routing interested buyers straight to your team.',
         icon: ShieldCheck,
       },
     ],
@@ -98,10 +101,10 @@ const STAGES: StageData[] = [
     keyFeatures: [
       'Fast Mobile-First Website',
       'Google Maps Top 3 Ranking',
-      'Direct Phone & WhatsApp Desks',
+      'Simple Online Enquiry Forms',
       'Review & Reputation Proof',
     ],
-    takeaway: 'Capture customers actively searching for your service right now before they call a competitor.',
+    takeaway: 'Capture customers actively searching for your service right now before they choose a competitor.',
   },
   {
     id: 'advisors',
@@ -112,7 +115,7 @@ const STAGES: StageData[] = [
     headline: 'Trusted community leaders sending you warm paying clients.',
     lead: 'A curated network of respected doctors, educators, and community connectors who introduce warm referrals from their network on a commission model.',
     ctaText: 'Go to Affiliate Provider Portal',
-    ctaLink: 'https://sbloom.ottobon.in/provider',
+    ctaLink: PROVIDER_PORTAL_URL,
     bullets: [
       {
         title: 'Respected Local Connectors',
@@ -147,8 +150,8 @@ const STAGES: StageData[] = [
     category: 'Digital · External Creator Amplification',
     headline: 'Trusted domain voices telling their audience to choose you.',
     lead: 'Targeted domain and local creators sharing authentic recommendations and walkthroughs that direct pre-warmed followers straight to your desk.',
-    ctaText: 'Inquire for Influencers',
-    ctaLink: '/contact?service=influencers',
+    ctaText: 'Join as an Influencer',
+    ctaLink: '/influencer',
     bullets: [
       {
         title: 'Matching Domain Creators',
@@ -213,38 +216,196 @@ const STAGES: StageData[] = [
   },
 ];
 
+interface StageVideoCardProps {
+  src: string;
+  badgeText: string;
+  portrait?: boolean;
+}
+
+function formatVideoTime(sec: number): string {
+  if (!Number.isFinite(sec) || sec < 0) return '0:00';
+  const total = Math.floor(sec);
+  const mins = Math.floor(total / 60);
+  const secs = total % 60;
+  return `${mins}:${secs.toString().padStart(2, '0')}`;
+}
+
+/**
+ * Reusable video card for Solutions right-column visual panels.
+ */
+const StageVideoCard: React.FC<StageVideoCardProps> = ({ src, badgeText, portrait = false }) => {
+  const [isMuted, setIsMuted] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [videoAspectRatio, setVideoAspectRatio] = useState<string | undefined>(undefined);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (Number.isFinite(v.duration) && v.duration > 0) {
+      setDuration(v.duration);
+    }
+    if (v.videoWidth > 0 && v.videoHeight > 0) {
+      setVideoAspectRatio(`${v.videoWidth} / ${v.videoHeight}`);
+    }
+    setIsPlaying(!v.paused);
+  }, [src]);
+
+  const toggleMute = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (videoRef.current) {
+      videoRef.current.muted = !videoRef.current.muted;
+      setIsMuted(videoRef.current.muted);
+    }
+  };
+
+  const togglePlay = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (videoRef.current) {
+      if (videoRef.current.paused) {
+        videoRef.current.play().catch(() => {});
+        setIsPlaying(true);
+      } else {
+        videoRef.current.pause();
+        setIsPlaying(false);
+      }
+    }
+  };
+
+  const handleSeek = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const nextTime = parseFloat(e.target.value);
+    setCurrentTime(nextTime);
+    if (videoRef.current && Number.isFinite(nextTime)) {
+      videoRef.current.currentTime = nextTime;
+    }
+  };
+
+  const progressPct = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
+
+  return (
+    <div className="sol-clean-visual-card sol-cv-video-card">
+      <div
+        className={`sol-promote-video-box ${portrait ? 'is-portrait' : ''} ${!isPlaying ? 'is-paused' : ''}`}
+        onClick={togglePlay}
+        title={isPlaying ? 'Click to pause' : 'Click to play'}
+        style={{
+          cursor: 'pointer',
+          ...(portrait && videoAspectRatio ? { aspectRatio: videoAspectRatio } : {}),
+        }}
+      >
+        <video
+          ref={videoRef}
+          src={src}
+          autoPlay
+          muted={isMuted}
+          loop
+          playsInline
+          onLoadedMetadata={(e) => {
+            const el = e.currentTarget;
+            setDuration(el.duration || 0);
+            if (el.videoWidth > 0 && el.videoHeight > 0) {
+              setVideoAspectRatio(`${el.videoWidth} / ${el.videoHeight}`);
+            }
+          }}
+          onDurationChange={(e) => setDuration(e.currentTarget.duration || 0)}
+          onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime || 0)}
+          onPlay={() => setIsPlaying(true)}
+          onPause={() => setIsPlaying(false)}
+          className="sol-promote-video-element"
+        />
+
+        <div className="sol-video-top-overlay">
+          <div className="sol-video-live-badge">
+            <span className="sol-video-rec-dot" />
+            <span>{badgeText}</span>
+          </div>
+          <div className="sol-video-controls-group">
+            <button
+              type="button"
+              onClick={togglePlay}
+              className="sol-video-mini-btn"
+              aria-label={isPlaying ? 'Pause video' : 'Play video'}
+              title={isPlaying ? 'Pause' : 'Play'}
+            >
+              {isPlaying ? <Pause size={13} /> : <Play size={13} />}
+            </button>
+            <button
+              type="button"
+              onClick={toggleMute}
+              className="sol-video-mini-btn"
+              aria-label={isMuted ? 'Unmute audio' : 'Mute audio'}
+              title={isMuted ? 'Unmute' : 'Mute'}
+            >
+              {isMuted ? <VolumeX size={13} /> : <Volume2 size={13} />}
+            </button>
+          </div>
+        </div>
+
+        {/* YouTube-style bottom length & seek bar (always shown when paused, and on hover) */}
+        <div
+          className="sol-video-bottom-bar"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <input
+            type="range"
+            min={0}
+            max={duration || 1}
+            step={0.1}
+            value={Math.min(currentTime, duration || 1)}
+            onChange={handleSeek}
+            aria-label="Video timeline"
+            className="sol-video-range"
+            style={{
+              background: `linear-gradient(to right, #E7BD62 0%, #E7BD62 ${progressPct}%, rgba(255, 255, 255, 0.28) ${progressPct}%, rgba(255, 255, 255, 0.28) 100%)`,
+            }}
+          />
+          <div className="sol-video-bottom-controls">
+            <div className="sol-video-bottom-left">
+              <button
+                type="button"
+                onClick={togglePlay}
+                className="sol-video-bar-btn"
+                aria-label={isPlaying ? 'Pause video' : 'Play video'}
+              >
+                {isPlaying ? <Pause size={14} /> : <Play size={14} />}
+              </button>
+              <button
+                type="button"
+                onClick={toggleMute}
+                className="sol-video-bar-btn"
+                aria-label={isMuted ? 'Unmute audio' : 'Mute audio'}
+              >
+                {isMuted ? <VolumeX size={14} /> : <Volume2 size={14} />}
+              </button>
+            </div>
+            <span className="sol-video-time">
+              {formatVideoTime(currentTime)} / {formatVideoTime(duration)}
+            </span>
+          </div>
+        </div>
+
+        {/* Slim ambient progress bar along bottom edge while playing */}
+        {isPlaying && (
+          <div className="sol-video-ambient-progress" aria-hidden="true">
+            <div
+              className="sol-video-ambient-progress-fill"
+              style={{ width: `${progressPct}%` }}
+            />
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
 export const SolutionsOverviewPage: React.FC<SolutionsPageProps> = ({ initialSection }) => {
   const location = useLocation();
   const [activeIdx, setActiveIdx] = useState(0);
   const [direction, setDirection] = useState(1);
 
   const activeStage = STAGES[activeIdx];
-
-  // Video State & Ref for Influencer Section (IMG_3694.mp4)
-  const [isPromoteMuted, setIsPromoteMuted] = useState(true);
-  const [isPromotePlaying, setIsPromotePlaying] = useState(true);
-  const promoteVideoRef = useRef<HTMLVideoElement>(null);
-
-  const togglePromoteMute = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (promoteVideoRef.current) {
-      promoteVideoRef.current.muted = !promoteVideoRef.current.muted;
-      setIsPromoteMuted(promoteVideoRef.current.muted);
-    }
-  };
-
-  const togglePromotePlay = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (promoteVideoRef.current) {
-      if (promoteVideoRef.current.paused) {
-        promoteVideoRef.current.play().catch(() => {});
-        setIsPromotePlaying(true);
-      } else {
-        promoteVideoRef.current.pause();
-        setIsPromotePlaying(false);
-      }
-    }
-  };
 
   // Switch to a specific stage directly without scrolling
   const goToStage = (newIdx: number) => {
@@ -439,56 +600,20 @@ export const SolutionsOverviewPage: React.FC<SolutionsPageProps> = ({ initialSec
                     <div className="sol-card-visual-wrap">
                       {/* SERVICE 01 — FIELD SALES (FSM) */}
                       {activeStage.id === 'fsm' && (
-                        <div className="sol-clean-visual-card">
-                          <div className="sol-cv-badge">{activeStage.summaryBadge}</div>
-                          <h3 className="sol-cv-title">Turn Field Visits into Signed Contracts</h3>
-                          <p className="sol-cv-desc">{activeStage.takeaway}</p>
-                          
-                          <div className="sol-cv-pill-list">
-                            {activeStage.keyFeatures.map((feat, idx) => (
-                              <span key={idx} className="sol-cv-pill">
-                                <CheckCircle2 size={13} className="sol-cv-check" />
-                                <span>{feat}</span>
-                              </span>
-                            ))}
-                          </div>
-
-                          <div className="sol-cv-footer">
-                            <span className="sol-cv-highlight">✦ 100% On-Ground Support</span>
-                            <span className="sol-cv-subtext">Internal Staff Training</span>
-                          </div>
-                        </div>
+                        <StageVideoCard
+                          src="/sbloom-fsm.mp4"
+                          badgeText="FIELD SALES (FSM)"
+                          portrait
+                        />
                       )}
 
                       {/* SERVICE 02 — AFFILIATE MARKETING */}
                       {activeStage.id === 'advisors' && (
-                        <div className="sol-clean-visual-card">
-                          <div className="sol-cv-badge">{activeStage.summaryBadge}</div>
-                          <h3 className="sol-cv-title">Warm Referrals from Respected Connectors</h3>
-                          <p className="sol-cv-desc">{activeStage.takeaway}</p>
-                          
-                          <div className="sol-cv-pill-list">
-                            {activeStage.keyFeatures.map((feat, idx) => (
-                              <span key={idx} className="sol-cv-pill">
-                                <CheckCircle2 size={13} className="sol-cv-check" />
-                                <span>{feat}</span>
-                              </span>
-                            ))}
-                          </div>
-
-                          <div className="sol-cv-footer">
-                            <a 
-                              href="https://sbloom.ottobon.in/provider" 
-                              target="_blank" 
-                              rel="noopener noreferrer" 
-                              className="sol-cv-link"
-                            >
-                              <span>Provider Portal: sbloom.ottobon.in/provider</span>
-                              <ArrowRight size={13} />
-                            </a>
-                            <span className="sol-cv-subtext">Zero Cold Calling</span>
-                          </div>
-                        </div>
+                        <StageVideoCard
+                          src="/sbloom-affiliate.mp4"
+                          badgeText="AFFILIATE MARKETING"
+                          portrait
+                        />
                       )}
 
                       {/* SERVICE 03 — WEBSITE & GOOGLE */}
@@ -513,49 +638,17 @@ export const SolutionsOverviewPage: React.FC<SolutionsPageProps> = ({ initialSec
 
                           <div className="sol-cv-footer">
                             <span className="sol-cv-highlight">↗ Active Local Inbound</span>
-                            <span className="sol-cv-subtext">Capture Direct Calls</span>
+                            <span className="sol-cv-subtext">Capture Qualified Enquiries</span>
                           </div>
                         </div>
                       )}
 
                       {/* SERVICE 04 — INFLUENCER REACH */}
                       {activeStage.id === 'influencers' && (
-                        <div className="sol-clean-visual-card sol-cv-video-card">
-                          <div 
-                            className="sol-promote-video-box"
-                            onClick={togglePromotePlay}
-                            title={isPromotePlaying ? "Click to pause" : "Click to play"}
-                            style={{ cursor: 'pointer' }}
-                          >
-                            <video
-                              ref={promoteVideoRef}
-                              src="/IMG_3694.mp4"
-                              autoPlay
-                              muted={isPromoteMuted}
-                              loop
-                              playsInline
-                              className="sol-promote-video-element"
-                            />
-
-                            <div className="sol-video-top-overlay">
-                              <div className="sol-video-live-badge">
-                                <span className="sol-video-rec-dot" />
-                                <span>CREATOR AMPLIFICATION</span>
-                              </div>
-                              <div className="sol-video-controls-group">
-                                <button
-                                  type="button"
-                                  onClick={togglePromoteMute}
-                                  className="sol-video-mini-btn"
-                                  aria-label={isPromoteMuted ? "Unmute audio" : "Mute audio"}
-                                  title={isPromoteMuted ? "Unmute" : "Mute"}
-                                >
-                                  {isPromoteMuted ? <VolumeX size={13} /> : <Volume2 size={13} />}
-                                </button>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
+                        <StageVideoCard
+                          src="/IMG_3694.mp4"
+                          badgeText="CREATOR AMPLIFICATION"
+                        />
                       )}
                     </div>
                   </div>

@@ -21,14 +21,14 @@ export const CreatePage = () => {
           <div className="sol-activities-list">
             <ScrollReveal delay={100}>
               <div className="sol-activity-item">
-                <h3>Social Media Management</h3>
-                <p>Maintaining a consistent, professional presence across relevant platforms.</p>
+                <h3>Clear Brand Messaging</h3>
+                <p>Maintaining a consistent, trustworthy presence wherever customers look for you online.</p>
               </div>
             </ScrollReveal>
             <ScrollReveal delay={200}>
               <div className="sol-activity-item">
-                <h3>Social Media Posts & Digital Content</h3>
-                <p>Developing articles, thought leadership, and infographics that explain your value.</p>
+                <h3>Guides & Digital Content</h3>
+                <p>Developing articles, service explainers, and visual guides that make your value easy to understand.</p>
               </div>
             </ScrollReveal>
             <ScrollReveal delay={300}>

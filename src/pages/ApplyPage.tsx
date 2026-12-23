@@ -280,7 +280,7 @@ export const ApplyPage: React.FC = () => {
                   {/* Phone */}
                   <div className="apply-field">
                     <label htmlFor="ap-phone" className="apply-label">
-                      Phone / WhatsApp <span className="apply-required">*</span>
+                      Phone Number <span className="apply-required">*</span>
                     </label>
                     <div className="apply-input-wrap">
                       <Phone size={16} className="apply-field-icon" />

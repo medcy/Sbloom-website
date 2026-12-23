@@ -70,7 +70,7 @@ const CREATIVE_ROLES: CreativeRoleInfo[] = [
     id: 'content-writers',
     title: 'Content Writers',
     icon: ContentWriterIcon,
-    description: 'Write engaging video scripts, social media captions, articles, and brand stories that are easy to understand and help your business reach more people.'
+    description: 'Write clear video scripts, headlines, articles, and brand stories that are easy to understand and help your business reach more people.'
   },
   {
     id: 'web-developers',
@@ -85,16 +85,16 @@ const CREATIVE_ROLES: CreativeRoleInfo[] = [
     description: 'Work on search strategy, on-page optimization and local SEO to help businesses get better visibility online.'
   },
   {
-    id: 'social-media-managers',
-    title: 'Social Media Managers',
+    id: 'brand-strategists',
+    title: 'Brand & Content Strategists',
     icon: () => <Megaphone size={22} strokeWidth={2.2} />,
-    description: 'Plan and create content for social media platforms, manage posting schedules, and improve engagement.'
+    description: 'Plan clear digital content calendars, campaign messaging, and brand communication that engage local audiences.'
   },
   {
     id: 'graphic-designers',
     title: 'Graphic Designers',
     icon: () => <Palette size={22} strokeWidth={2.2} />,
-    description: 'Create visual content, social media designs, banners, and other brand assets that communicate clearly and look professional.'
+    description: 'Create visual content, website graphics, banners, and brand assets that communicate clearly and look professional.'
   }
 ];
 
@@ -212,7 +212,7 @@ export const CreativeWorkspacePage = () => {
               </h1>
 
               <p className="cw-hero-desc">
-                An AI-supported creative partner platform connecting skilled professionals with businesses that need their expertise. Find collaboration opportunities across web design, SEO, content, social media, video, digital marketing, and more.
+                An AI-supported creative partner platform connecting skilled professionals with businesses that need their expertise. Find collaboration opportunities across web design, SEO, content, video, digital marketing, and more.
               </p>
 
               <div className="cw-hero-actions">
@@ -429,7 +429,7 @@ export const CreativeWorkspacePage = () => {
                     {/* Phone Number */}
                     <div className="cw-form-group">
                       <label htmlFor="cw-phone" className="cw-form-label">
-                        Phone / WhatsApp <span className="cw-req-star">*</span>
+                        Phone Number <span className="cw-req-star">*</span>
                       </label>
                       <div className="cw-input-wrap">
                         <Phone size={15} strokeWidth={1.8} className="cw-input-icon" />
@@ -466,7 +466,7 @@ export const CreativeWorkspacePage = () => {
                           <option value="Content Writers">Content Writers</option>
                           <option value="Web Developers">Web Developers</option>
                           <option value="SEO Specialists">SEO Specialists</option>
-                          <option value="Social Media Managers">Social Media Managers</option>
+                          <option value="Brand & Content Strategists">Brand & Content Strategists</option>
                           <option value="Graphic Designers">Graphic Designers</option>
                           <option value="Other Creative Role">Other Creative Role</option>
                         </select>
@@ -485,7 +485,7 @@ export const CreativeWorkspacePage = () => {
                           id="cw-portfolioUrl"
                           name="portfolioUrl"
                           required
-                          placeholder="Behance, Google Drive, YouTube, Vimeo, Instagram, or portfolio URL"
+                          placeholder="Behance, Google Drive, YouTube, Vimeo, or portfolio URL"
                           className="cw-input"
                           value={formData.portfolioUrl}
                           onChange={handleInputChange}

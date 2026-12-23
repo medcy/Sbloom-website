@@ -615,17 +615,28 @@
 
 @media (max-width: 768px) {
   .industry-page {
-    padding-top: 76px;
-    padding-bottom: 50px;
+    padding-top: 74px;
+    padding-bottom: 36px;
+  }
+
+  .industry-container {
+    padding: 0 16px;
+  }
+
+  .industry-hero-grid {
+    gap: 24px;
+    padding-top: 8px;
+    padding-bottom: 18px;
   }
 
   .industry-services-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
   }
 
   .script-text,
   .script-subtext {
-    font-size: 1.45rem;
+    font-size: 1.35rem;
   }
 }
 
@@ -635,7 +646,7 @@
   }
 
   .industry-photo-wrapper {
-    border-radius: 20px 80px 20px 80px;
+    border-radius: 20px 60px 20px 60px;
   }
 
   .industry-floating-script {
@@ -668,8 +679,8 @@
 @media (max-width: 900px) {
   .industry-prob-sol-card {
     grid-template-columns: 1fr;
-    gap: 24px;
-    padding: 26px 22px;
+    gap: 20px;
+    padding: 22px 18px;
   }
 }
 

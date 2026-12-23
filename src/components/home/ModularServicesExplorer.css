@@ -468,23 +468,86 @@
 }
 
 @media (max-width: 768px) {
+  .mse-section {
+    padding: 34px 0 32px;
+  }
+
+  .mse-header {
+    margin-bottom: 18px;
+  }
+
+  .mse-main-title {
+    font-size: clamp(1.5rem, 5.5vw, 2.1rem);
+  }
+
+  .mse-subtitle {
+    font-size: 0.92rem;
+  }
+
+  .mse-tabs-container {
+    margin-bottom: 18px;
+  }
+
   .mse-service-card {
-    padding: 26px 20px;
+    padding: 20px 16px;
+    border-radius: 16px;
+  }
+
+  .mse-card-grid {
+    gap: 22px;
+  }
+
+  .mse-card-col-right {
+    padding-top: 20px;
+  }
+
+  .mse-revenue-box {
+    padding: 14px 15px;
+    margin-bottom: 18px;
   }
 
   .mse-tabs-track {
     width: 100%;
     border-radius: 16px;
+    padding: 5px;
+    gap: 5px;
   }
 
   .mse-tab-btn {
-    flex: 1 1 45%;
+    flex: 1 1 calc(50% - 5px);
     justify-content: center;
+    padding: 8px 10px;
+    font-size: 0.8rem;
+    gap: 5px;
+  }
+
+  .mse-action-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .mse-freedom-banner {
+    padding: 18px 16px;
+    gap: 14px;
   }
 
   .mse-freedom-content {
     flex-direction: column;
     align-items: flex-start;
+    gap: 12px;
+  }
+
+  .btn-freedom-primary {
+    width: 100%;
+    justify-content: center;
+    padding: 12px 18px;
+  }
+}
+
+@media (max-width: 420px) {
+  .mse-tab-btn {
+    font-size: 0.75rem;
+    padding: 7px 8px;
   }
 }
 

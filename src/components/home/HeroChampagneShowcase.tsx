@@ -113,9 +113,9 @@ const heroTilesData: HeroTile[] = [
   {
     id: 'chat',
     imageSrc: '/hero-champagne-tile-chat-clean.png',
-    title: 'Social Media & Community',
+    title: 'Website Enquiry Forms',
     category: 'Conversations & Trust',
-    desc: 'Direct audience engagement, LinkedIn brand growth & inbound nurturing.',
+    desc: 'Simple online enquiry & consultation booking journeys that turn visitors into customers.',
     top: '57%',
     left: '16%',
     size: 76,

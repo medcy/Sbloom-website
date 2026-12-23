@@ -1,16 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router';
-import { Gift, ArrowRight, Check, Megaphone, Monitor } from 'lucide-react';
+import { ArrowRight, Check, Megaphone, Monitor } from 'lucide-react';
 import { ScrollReveal } from '../ScrollReveal';
 import './HomePricingSection.css';
-
-const SocialMediaIcon: React.FC = () => (
-  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#BA7C3D" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-    <circle cx="17.5" cy="6.5" r="1.5" fill="#BA7C3D" />
-  </svg>
-);
 
 const GbpIcon: React.FC = () => (
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -40,8 +32,8 @@ export const HomePricingSection: React.FC = () => {
       price: '₹500',
       period: '/month',
       features: [
-        'Profile setup & complete local verification',
-        'Local SEO ranking to reach Top 3 on Google Maps',
+        'Complete Google profile setup & local verification',
+        'Higher Google Maps ranking so nearby customers find you first',
       ],
       footnote: null,
       proofLink: '/proof-of-work?service=gbp',
@@ -57,53 +49,29 @@ export const HomePricingSection: React.FC = () => {
       price: '₹5,000',
       period: '/month',
       features: [
-        'AI-enabled high-speed website design & architecture',
-        'End-to-end technical & local SEO keyword optimization',
+        'Fast, modern, mobile-friendly website built for enquiries',
+        'Simple Google search optimization so locals discover your business',
       ],
       footnote: null,
       proofLink: '/proof-of-work?service=website',
       actionLabel: 'View Proof of Work',
     },
     {
-      id: 'social-media',
-      name: 'Social Media Management',
-      badge: 'META BUSINESS SUITE',
-      icon: <SocialMediaIcon />,
-      isDualPrice: false,
-      startsLabel: 'STARTS AT',
-      price: '₹15,000',
-      period: '/month',
-      features: [
-        '8 High-Impact Reels + 20 Branded Posts monthly',
-        'Content strategy, scriptwriting, hooks & caption optimization',
-      ],
-      complimentaryOffer: {
-        eyebrow: 'COMPLIMENTARY',
-        title: 'GBP Management',
-        highlight: 'FREE!',
-        savingsBadge: 'SAVE ₹500/MO',
-        description: 'Regular ₹500/mo value included at no extra cost.',
-      },
-      footnote: '* 20+ reels come under Motion (pricing may vary).',
-      proofLink: '/proof-of-work?service=social',
-      actionLabel: 'View Proof of Work',
-    },
-    {
       id: 'ads',
-      name: 'Meta & Google Ads',
+      name: 'Google Ads',
       badge: 'HIGH-INTENT LEADS',
       icon: <Megaphone size={22} strokeWidth={2.2} />,
       isDualPrice: true,
       startsLabel: 'STARTS AT',
       tier1Price: '₹2,000',
-      tier1Note: 'If you have a Meta/Google Business account',
+      tier1Note: 'If you have a Google Business account',
       tier2Price: '₹3,000',
-      tier2Note: "If you don't have a Meta/Google Business account",
+      tier2Note: "If you don't have a Google Business account",
       features: [
-        'Hyper-targeted Meta (Insta/FB) & Google Search campaigns',
-        'Transparent weekly analytics & ROAS tracking dashboard',
+        'Targeted Google Search & Google Maps ad campaigns',
+        'Simple weekly reports tracking calls, clicks & enquiries',
       ],
-      footnote: '* Client provides ad spend; our fee covers campaign management only.',
+      footnote: '* Client pays the ad budget directly; our fee covers campaign management.',
       proofLink: '/proof-of-work?service=ads',
       actionLabel: 'View Proof of Work',
     },
@@ -186,37 +154,7 @@ export const HomePricingSection: React.FC = () => {
                   ))}
                 </ul>
 
-                {/* Complimentary Offer Box (Social Media Management) */}
-                {plan.complimentaryOffer && (
-                  <div className="home-pricing-offer-box" role="note" aria-label="Complimentary Benefit">
-                    <div className="home-pricing-offer-header">
-                      <span className="home-pricing-offer-tag">
-                        <Gift size={13} strokeWidth={2.2} className="home-pricing-offer-icon" />
-                        <span className="home-pricing-offer-eyebrow">
-                          {plan.complimentaryOffer.eyebrow}
-                        </span>
-                      </span>
-                      <span className="home-pricing-offer-badge">
-                        {plan.complimentaryOffer.savingsBadge}
-                      </span>
-                    </div>
-
-                    <div className="home-pricing-offer-main">
-                      <span className="home-pricing-offer-title">
-                        {plan.complimentaryOffer.title}
-                      </span>{' '}
-                      <span className="home-pricing-offer-free">
-                        {plan.complimentaryOffer.highlight}
-                      </span>
-                    </div>
-
-                    <p className="home-pricing-offer-desc">
-                      {plan.complimentaryOffer.description}
-                    </p>
-                  </div>
-                )}
-
-                {/* Footnote if any (e.g. motion post / ad spend notice) */}
+                {/* Footnote if any (e.g. ad spend notice) */}
                 {plan.footnote && (
                   <div className="home-pricing-card-footnote">
                     {plan.footnote}

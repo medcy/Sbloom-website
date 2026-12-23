@@ -34,13 +34,13 @@ const EDUCATION_SERVICES: ServiceCardInfo[] = [
     icon: TrendingUp,
   },
   {
-    id: "smm",
-    title: "Social Media Management",
+    id: "reviews",
+    title: "Reviews & Trust Proof",
     icon: Users,
   },
   {
     id: "ads",
-    title: "Digital Advertising",
+    title: "Google Advertising",
     icon: Megaphone,
   },
 ];

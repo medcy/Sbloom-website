@@ -41,12 +41,12 @@ const SECTOR_PILLARS: SectorPillar[] = [
     badge: "✦ B2B Growth Engine",
     fullTitle: "Drive High-Value B2B Inquiries for IT & Tech Firms",
     description:
-      "We provide IT companies, SaaS startups, and software consultancies with our complete digital growth suite—technical B2B SEO, rapid-loading website architecture, and hyper-targeted Meta & Google ad funnels to predictably generate high-paying corporate client leads and revenue.",
+      "We provide IT companies, SaaS startups, and software consultancies with our complete digital growth suite—technical B2B SEO, fast website architecture, and targeted Google search ad funnels to reliably bring in corporate client enquiries.",
     capabilities: [
       "High-Performance B2B Website & Product Landing Pages",
       "Technical & Local SEO to Rank for High-Intent Tech Keywords",
-      "Hyper-Targeted Meta & Google Search Campaigns for B2B Leads",
-      "LinkedIn & Meta Social Media Management to Establish Authority",
+      "Targeted Google Search Campaigns for B2B Leads",
+      "Thought Leadership & Industry Authority Profiles",
     ],
     metricTag: "Client Inbound",
     metricBig: "2.8x",
@@ -63,11 +63,11 @@ const SECTOR_PILLARS: SectorPillar[] = [
     badge: "✦ Personal Branding & Growth",
     fullTitle: "Build a Real-World Portfolio & Grow Your Digital Presence",
     description:
-      "For individual professionals, developers, consultants, and career aspirants, we deliver custom digital solutions—building interactive portfolio websites, personal brand SEO, and social media presence that turns your skills into undeniable real-world proof to win clients and land top roles.",
+      "For individual professionals, developers, consultants, and career aspirants, we build interactive portfolio websites and personal Google search visibility that turn your real work into clear proof for clients and recruiters.",
     capabilities: [
       "Custom Interactive Portfolio Website Showcasing Real Projects",
       "Personal SEO to Rank on Google for Your Name & Domain Expertise",
-      "Social Media & LinkedIn Branding to Attract Recruiters & Clients",
+      "LinkedIn & Portfolio Positioning to Attract Recruiters & Clients",
       "Structured Project Case Studies & Proof of Competence Displays",
     ],
     metricTag: "Career Proof",
@@ -80,16 +80,16 @@ const SECTOR_PILLARS: SectorPillar[] = [
   {
     id: "empires",
     title: "Political & Empires",
-    tagline: "Multi-channel social media, verified Google presence, and geo-targeted ads.",
+    tagline: "Verified Google presence, video storytelling, and geo-targeted search campaigns.",
     icon: Crown,
     badge: "✦ Digital Dominance",
     fullTitle: "Build Digital Authority & Public Trust for Leaders and Empires",
     description:
-      "For prominent leaders, political figures, and multi-venture entrepreneurs, we engineer commanding digital authority. From managing multi-channel social media with high-impact video reels to Google Business Profiles and geo-targeted advertising, we expand reach, protect reputation, and scale empire revenue.",
+      "For prominent leaders, political figures, and multi-venture entrepreneurs, we build lasting digital authority—high-impact video storytelling, verified Google Business Profiles, and geo-targeted Google search campaigns that expand reach and protect reputation.",
     capabilities: [
-      "High-Impact Social Media Management with Viral Video & Reels",
+      "High-Impact Video Storytelling & Public Outreach Content",
       "Google Business Profile & Knowledge Panel Authority across Locations",
-      "Geo-Fenced Meta & Google Ad Campaigns for Focused Regional Impact",
+      "Geo-Fenced Google Ad Campaigns for Focused Regional Impact",
       "Cross-Venture Brand Positioning & Strategic Public Reputation Management",
     ],
     metricTag: "Targeted Reach",
@@ -102,17 +102,17 @@ const SECTOR_PILLARS: SectorPillar[] = [
   {
     id: "hospitality",
     title: "Hotels & Dining",
-    tagline: "Google Maps Top 3 ranking, viral social media, and direct booking funnels.",
+    tagline: "Google Maps Top 3 ranking, showcase videos, and direct booking funnels.",
     icon: Building2,
     badge: "✦ Footfall & Reservations",
-    fullTitle: "Pack Rooms & Tables with Local SEO, Reels & Targeted Ads",
+    fullTitle: "Pack Rooms & Tables with Local SEO & Direct Booking Websites",
     description:
-      "We help boutique hotels, resorts, and premier dining spots maximize footfall, direct bookings, and table reservations. With Google Business Profile dominance on Google Maps, mouth-watering Instagram reels, and zero-commission reservation funnels, we turn searches into paying customers.",
+      "We help boutique hotels, resorts, and premier dining spots increase footfall, direct bookings, and table reservations. With Google Maps Top 3 rankings, showcase videos, and zero-commission booking websites, searches turn into paying guests.",
     capabilities: [
       "Google Business Profile (GBP) Local SEO to Rank Top 3 on Google Maps",
-      "Mouth-Watering Instagram Reels & Video Content Showcasing Ambiance",
+      "High-Quality Showcase Videos Highlighting Rooms & Dining",
       "Direct Zero-Commission Booking & Reservation Website Architecture",
-      "Hyper-Local Meta & Google Ads Targeting Travelers and Diners",
+      "Hyper-Local Google Search Ads Targeting Travelers and Diners",
     ],
     metricTag: "Direct Revenue",
     metricBig: "+45%",
@@ -171,9 +171,9 @@ export const ConsultingProfessionalServicesPage: React.FC = () => {
               </h1>
 
               <p className="ps-hero-desc">
-                For everyone across these sectors, we provide S-BLOOM's core growth engine—high-performance websites,
-                technical SEO, Google Business Profile (GBP), Meta ads, and social media management—to generate qualified
-                leads, footfall, and measurable revenue.
+                For everyone across these sectors, we provide S-BLOOM's core growth engine—fast, clear websites,
+                technical SEO, Google Business Profile (GBP), and targeted Google Ads—to bring in qualified
+                leads, footfall, and steady revenue.
               </p>
             </div>
           </ScrollReveal>

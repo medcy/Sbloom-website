@@ -23,7 +23,33 @@ function ScrollToTop() {
   return null;
 }
 
+const INFLUENCER_PORTAL_PREFIXES = [
+  "/auth",
+  "/admin",
+  "/client",
+  "/dashboard",
+  "/campaigns",
+  "/applications",
+  "/collaborations",
+  "/deliverables",
+  "/earnings",
+  "/performance",
+  "/profile",
+  "/notifications",
+  "/settings",
+  "/support",
+];
+
+function isInfluencerPortalRoute(pathname: string): boolean {
+  return INFLUENCER_PORTAL_PREFIXES.some(
+    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
+  );
+}
+
 export function Layout({ children }: { children: React.ReactNode }) {
+  const { pathname } = useLocation();
+  const hideSbloomChrome = isInfluencerPortalRoute(pathname);
+
   return (
     <html lang="en">
       <head>
@@ -37,11 +63,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <BloomTransition />
         <GoldenLotusCursor />
         <div className="app-layout">
-          <Navbar />
+          {!hideSbloomChrome && <Navbar />}
           <main style={{ flex: 1 }}>
             {children}
           </main>
-          <Footer />
+          {!hideSbloomChrome && <Footer />}
         </div>
         <Scripts />
       </body>

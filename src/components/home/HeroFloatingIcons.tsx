@@ -319,7 +319,7 @@ export const HeroFloatingIcons: React.FC = () => {
 
       {/* --- ICON 10: GROWTH & SCALING TELEMETRY --- */}
       {/* 3D Ascending Growth Zig-zag Arrow in Muted Gold & Charcoal */}
-      <div className="floating-symbol-node node-growth anim-float-5" style={{ top: '71%', left: '78%', zIndex: 12 }}>
+      <div className="floating-symbol-node node-growth anim-float-5" style={{ top: '68%', left: '72%', zIndex: 12 }}>
         <svg width="74" height="74" viewBox="0 0 74 74" fill="none" className="free-floating-svg">
           <defs>
             <linearGradient id="growthGrad" x1="0%" y1="100%" x2="100%" y2="0%">
@@ -342,7 +342,7 @@ export const HeroFloatingIcons: React.FC = () => {
 
       {/* --- ICON 11: INSTAGRAM REELS / SHORT-FORM VIDEO --- */}
       {/* Dimensional Reels Camera Glyph in Espresso & Light Gold */}
-      <div className="floating-symbol-node node-reels anim-float-3" style={{ top: '42%', left: '91%', zIndex: 10 }}>
+      <div className="floating-symbol-node node-reels anim-float-3" style={{ top: '40%', left: '85%', zIndex: 10 }}>
         <svg width="68" height="68" viewBox="0 0 68 68" fill="none" className="free-floating-svg">
           <defs>
             <linearGradient id="reelsBody" x1="0%" y1="0%" x2="100%" y2="100%">

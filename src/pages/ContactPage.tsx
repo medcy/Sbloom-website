@@ -20,12 +20,13 @@ import {
   X,
 } from 'lucide-react';
 import { FORM_ENDPOINTS, submitToGoogleSheet } from '../config/forms';
+import { PROVIDER_PORTAL_URL } from '../data/contentData';
 import './ContactPage.css';
 
 const INDIVIDUAL_SERVICES = [
   'Field Sales Marketing (FSM)',
   'Affiliate Marketing',
-  'Core Digital Presence (Website, GBP & Social)',
+  'Core Digital Presence (Website, Google, SEO & Social Media Management)',
   'Influencer Partnerships',
 ] as const;
 
@@ -66,7 +67,7 @@ export const ContactPage: React.FC = () => {
         fsm: 'Field Sales Marketing (FSM)',
         advisors: 'Affiliate Marketing',
         affiliate: 'Affiliate Marketing',
-        digital: 'Core Digital Presence (Website, GBP & Social)',
+        digital: 'Core Digital Presence (Website, Google, SEO & Social Media Management)',
         influencers: 'Influencer Partnerships',
       };
       if (mapping[preselectedService]) {
@@ -739,7 +740,7 @@ export const ContactPage: React.FC = () => {
                     <p className="contact-affiliate-hint">
                       Want to join as an affiliate partner and earn referral commissions? Register directly at{' '}
                       <a
-                        href="https://sbloom.ottobon.in/provider"
+                        href={PROVIDER_PORTAL_URL}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="contact-affiliate-link"

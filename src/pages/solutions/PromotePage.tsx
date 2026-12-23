@@ -66,8 +66,8 @@ export const PromotePage = () => {
           <div className="sol-activities-list">
             <ScrollReveal delay={100}>
               <div className="sol-activity-item">
-                <h3>Meta Ads</h3>
-                <p>Targeted campaigns on Facebook and Instagram, ideal for demographic targeting in Education.</p>
+                <h3>Google Maps & Local Search</h3>
+                <p>Local visibility on Google Maps and search results so nearby students, patients, and buyers find you first.</p>
               </div>
             </ScrollReveal>
             <ScrollReveal delay={200}>

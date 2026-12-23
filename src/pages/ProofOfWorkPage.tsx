@@ -13,10 +13,6 @@ import {
   Smartphone, 
   Zap, 
   CheckCircle2, 
-  Image as ImageIcon, 
-  Film, 
-  Calendar, 
-  Heart, 
   Target, 
   BarChart3, 
   PhoneCall,
@@ -26,7 +22,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ScrollReveal } from '../components/ScrollReveal';
 import './ProofOfWorkPage.css';
 
-type POWCategory = 'gbp' | 'website' | 'social' | 'ads';
+type POWCategory = 'gbp' | 'website' | 'ads';
 
 interface POWCaseData {
   id: POWCategory;
@@ -151,61 +147,13 @@ const POW_CASES: Record<POWCategory, POWCaseData> = {
       },
     ],
   },
-  social: {
-    id: 'social',
-    tabLabel: 'Social Media',
-    eyebrow: 'PROOF OF WORK',
-    titlePrimary: 'From Inconsistent Posts to a',
-    titleAccent: 'Strong Social Presence.',
-    desc: 'We create and manage high-quality content that builds brand identity and increases engagement.',
-    ctaText: 'See More Results',
-    ctaLink: '/contact?interest=social',
-    visualImg: '/pow-visual-social.png',
-    fullBannerImg: '/pow-full-social.png',
-    highlights: [
-      {
-        label: 'Engaging Content',
-        icon: ImageIcon,
-      },
-      {
-        label: 'Consistent Posting',
-        icon: Users,
-      },
-      {
-        label: 'Better Engagement',
-        icon: TrendingUp,
-      },
-    ],
-    bottomFeatures: [
-      {
-        title: 'High-Quality Visuals',
-        desc: 'Professional graphics, photos, and branded layouts',
-        icon: ImageIcon,
-      },
-      {
-        title: 'Short-Form Video',
-        desc: 'Engaging Reels and video storytelling',
-        icon: Film,
-      },
-      {
-        title: 'Consistent Scheduling',
-        desc: 'Weekly content calendars planned in advance',
-        icon: Calendar,
-      },
-      {
-        title: 'Community Growth',
-        desc: 'Active follower engagement and brand reach',
-        icon: Heart,
-      },
-    ],
-  },
   ads: {
     id: 'ads',
-    tabLabel: 'Digital Advertising',
+    tabLabel: 'Google Ads',
     eyebrow: 'PROOF OF WORK',
     titlePrimary: 'From Limited Reach to More',
     titleAccent: 'Qualified Enquiries with Ads.',
-    desc: 'We plan and manage targeted ad campaigns to reach the right audience and generate more enquiries.',
+    desc: 'We plan and manage targeted Google ads to reach the right audience and generate more enquiries.',
     ctaText: 'See More Results',
     ctaLink: '/contact?interest=ads',
     visualImg: '/pow-visual-ads.png',
@@ -236,8 +184,8 @@ const POW_CASES: Record<POWCategory, POWCaseData> = {
         icon: TrendingUp,
       },
       {
-        title: 'Dual-Platform Scale',
-        desc: 'Synchronized Google Search Ads & Meta Ads',
+        title: 'Search & Maps Visibility',
+        desc: 'Targeted Google Search & Google Maps Campaigns',
         icon: Zap,
       },
       {
@@ -252,7 +200,7 @@ const POW_CASES: Record<POWCategory, POWCaseData> = {
 export const ProofOfWorkPage: React.FC = () => {
   const [searchParams] = useSearchParams();
   const serviceParam = searchParams.get('service') as POWCategory | null;
-  const initialCategory: POWCategory = (serviceParam && ['gbp', 'website', 'social', 'ads'].includes(serviceParam))
+  const initialCategory: POWCategory = (serviceParam && ['gbp', 'website', 'ads'].includes(serviceParam))
     ? serviceParam
     : 'gbp';
 
@@ -260,7 +208,7 @@ export const ProofOfWorkPage: React.FC = () => {
 
   useEffect(() => {
     const service = searchParams.get('service') as POWCategory | null;
-    if (service && ['gbp', 'website', 'social', 'ads'].includes(service)) {
+    if (service && ['gbp', 'website', 'ads'].includes(service)) {
       setActiveTab(service);
       setTimeout(() => {
         const target = document.querySelector('.proof-pill-nav-wrap');
@@ -296,7 +244,7 @@ export const ProofOfWorkPage: React.FC = () => {
 
       <div className="proof-main-container">
         {/* ===================================================================
-            1. PILL SWITCHER TABS (GBP, WEBSITE, SOCIAL MEDIA, ADS)
+            1. PILL SWITCHER TABS (GBP, WEBSITE, GOOGLE ADS)
             =================================================================== */}
         <div className="proof-pill-nav-wrap">
           <div className="proof-pill-nav" role="tablist" aria-label="Proof of Work Categories">

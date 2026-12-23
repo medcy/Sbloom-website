@@ -104,8 +104,15 @@
 }
 
 @media (max-width: 768px) {
+  .hiw-carousel-page {
+    padding: 76px 0 28px 0;
+    min-height: auto;
+  }
+  .hiw-carousel-container {
+    padding: 0 14px;
+  }
   .hiw-headline-main {
-    font-size: 1.85rem;
+    font-size: clamp(1.5rem, 6vw, 1.95rem);
     line-height: 1.2;
   }
   .hiw-header-centered {

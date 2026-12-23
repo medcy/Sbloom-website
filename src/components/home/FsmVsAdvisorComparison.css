@@ -72,6 +72,7 @@
   box-shadow: 0 14px 36px rgba(36, 33, 42, 0.05);
   display: flex;
   flex-direction: column;
+  height: 100%;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
   position: relative;
 }
@@ -225,36 +226,75 @@
 
 .fsm-card-footer {
   margin-top: auto;
-  padding-top: 14px;
+  padding-top: 18px;
+  display: flex;
 }
 
 .btn-fsm-link {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: #261A13;
+  color: #FFFFFF;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 700;
-  color: #BA7C3D;
-  transition: gap 0.2s ease, color 0.2s ease;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(38, 26, 19, 0.18);
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, gap 0.2s ease;
 }
 
 .btn-fsm-link:hover {
-  gap: 12px;
-  color: #935F2D;
+  background: #3D271D;
+  color: #FFFFFF;
+  gap: 11px;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(38, 26, 19, 0.28);
 }
 
 @media (max-width: 860px) {
   .fsm-adv-grid {
     grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+@media (max-width: 768px) {
+  .fsm-adv-section {
+    padding: 34px 0;
+  }
+  .fsm-adv-header {
+    margin-bottom: 20px;
+  }
+  .fsm-adv-title {
+    font-size: clamp(1.45rem, 5.4vw, 2rem);
+  }
+  .fsm-adv-subtitle {
+    font-size: 0.92rem;
   }
 }
 
 @media (max-width: 640px) {
   .fsm-adv-card {
-    padding: 22px 18px;
+    padding: 20px 16px;
+    border-radius: 16px;
   }
   .fsm-adv-section {
-    padding: 36px 0;
+    padding: 30px 0;
+  }
+  .fsm-card-header {
+    gap: 12px;
+  }
+  .fsm-icon-wrap {
+    width: 44px;
+    height: 44px;
+  }
+  .fsm-card-name {
+    font-size: 1.15rem;
   }
 }
 

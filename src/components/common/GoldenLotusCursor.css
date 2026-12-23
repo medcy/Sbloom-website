@@ -25,8 +25,8 @@ html.has-custom-lotus-cursor [contenteditable="true"] {
   position: fixed;
   top: 0;
   left: 0;
-  width: 40px;
-  height: 25px;
+  width: 28px;
+  height: 18px;
   pointer-events: none;
   z-index: 9999999;
   opacity: 0;

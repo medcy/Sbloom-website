@@ -34,13 +34,13 @@ const HEALTHCARE_SERVICES: ServiceCardInfo[] = [
     icon: TrendingUp,
   },
   {
-    id: "smm",
-    title: "Social Media Management",
+    id: "reviews",
+    title: "Patient Trust & Reviews",
     icon: Users,
   },
   {
     id: "ads",
-    title: "Digital Advertising",
+    title: "Google Advertising",
     icon: Megaphone,
   },
 ];

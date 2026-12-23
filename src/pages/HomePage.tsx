@@ -4,6 +4,7 @@ import { ScrollReveal } from '../components/ScrollReveal';
 import { HeroFloatingIcons } from '../components/home/HeroFloatingIcons';
 import { HeroSubtleCurves } from '../components/home/HeroSubtleCurves';
 import { ModularServicesExplorer } from '../components/home/ModularServicesExplorer';
+import { HomeGrowthStatement } from '../components/home/HomeGrowthStatement';
 import { FsmVsAdvisorComparison } from '../components/home/FsmVsAdvisorComparison';
 import { HomePricingSection } from '../components/home/HomePricingSection';
 import { ClientLogoMarquee } from '../components/home/ClientLogoMarquee';
@@ -107,6 +108,9 @@ export const HomePage: React.FC = () => {
       <div className="home-lower-silk-wrapper">
         {/* SECTION 2 - 4 Modular Ways We Bring You Revenue (FSM, Advisors, Core Digital, Influencers) */}
         <ModularServicesExplorer />
+
+        {/* SECTION 2.5 - Growth Statement Banner linking to How It Works */}
+        <HomeGrowthStatement />
 
         {/* SECTION 3 - FSM vs. Advisor Comparison (Inside Your Team vs. Outside in the Market) */}
         <FsmVsAdvisorComparison />

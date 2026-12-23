@@ -25,7 +25,8 @@ export default {
       "/about",
       "/contact",
       "/creative-workspace",
-      "/how-it-works"
+      "/how-it-works",
+      "/influencer"
     ];
   },
 } satisfies Config;
